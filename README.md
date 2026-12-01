@@ -4,7 +4,7 @@
 
 - **공연**: 2026.12.20 (일) 1회차 13:00 · 2회차 18:00
 - **장소**: 큐브컨벤션센터 CCC스테이지 (서울 마포구 상암산로 34)
-- **예매**: <https://ticket.yes24.com/Perf/61179>
+- **예매**: <https://ticket.yes24.com/Perf/61179> (모바일에서는 YES24 티켓 모바일 <https://m.ticket.yes24.com/Perf/61179> 으로 자동 연결)
 
 ## 라이브
 
@@ -15,18 +15,22 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 단일 페이지 (모바일 우선, 최대 폭 480px) |
-| `assets/poster.jpg` | 공식 팬콘 포스터 (클릭 시 YES24) |
+| `assets/poster.jpg` | 공식 팬콘 포스터 1080×1350 (클릭 시 YES24) |
 | `assets/dress_code.jpg` | 공식 드레스 코드 공지 이미지 (클릭 시 X 원문) |
 | `assets/everline_event.jpg` | 에버라인 팬콘 특전 이벤트 공지 이미지 (클릭 시 X 원문) |
-| `assets/album_*.jpg` | 공식 앨범 커버 5종 (Apple Music / Bugs 아트워크) |
-| `assets/fanchant_*.jpg` | 공식 응원법 영상 썸네일 |
+| `assets/album_*.jpg` | 공식 앨범 커버 7종 |
+| `assets/fanchant_medley.jpg` · `fanchant_friend.jpg` | 공식 응원법 영상 썸네일 |
+| `assets/fanchant_ii.jpg` · `fanchant_only1.jpg` · `fanchant_wanna.jpg` | 공식 X 응원법 이미지 (사이트 내 라이트박스로 열림) |
 
 ## 주요 기능
 
 - 공연 D-DAY 실시간 카운트다운 (2026-12-20 13:00 KST)
 - 에버라인 특전 판매 오픈 카운트다운 (2026-12-02 12:00 KST) → 오픈 후 판매 중 상태로 자동 전환
-- 장소 클릭 시 네이버 지도, 공지 이미지 클릭 시 X 공지 원문으로 이동
-- 최신 발매순 앨범 타임라인과 공식 유튜브 재생목록 연결
+- 모바일에서는 YES24 티켓 모바일 링크(앱 연결 페이지)로 자동 전환
+- 장소 옆 **네이버 지도 / 카카오맵** 버튼 분리 배치, 공지 이미지 클릭 시 X 공지 원문으로 이동
+- 응원법 이미지 3종은 사이트 안에서 어두운 배경의 라이트박스로 크게 보기 (X로 이동하지 않음)
+- 최신 발매순 앨범 7종 타임라인 — EP는 공식 재생목록, 싱글은 공식 MV(없으면 라이브 클립/스페셜 클립)
+- 생일 초대장 무드의 이중 보더 카드 · `Great Vibes` + `Playfair Display` 타이틀
 
 ## 참고
 

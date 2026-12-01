@@ -19,7 +19,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
 <script type="application/ld+json">
 {
@@ -59,6 +59,8 @@
     --blue:#2563EB;
     --blue-soft:#EFF6FF;
     --blue-line:#BFDBFE;
+    --ice:#EAF2FB;
+    --silver:#DCE5F0;
     --line:#E2E8F0;
     --line-soft:#F1F5F9;
     --radius:16px;
@@ -83,6 +85,7 @@
   img{display:block;max-width:100%;}
   a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;}
   ul,ol{margin:0;padding:0;list-style:none;}
+  button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;}
 
   .shell{
     position:relative;
@@ -128,21 +131,37 @@
     white-space:nowrap;
   }
 
-  /* ---------- hero ---------- */
-  .hero{padding:26px 18px 24px;text-align:center;}
+  /* ---------- hero / invitation ---------- */
+  .hero{padding:24px 16px 26px;text-align:center;position:relative;}
+  .hero::before,
+  .hero::after{
+    content:"✦";
+    position:absolute;
+    font-size:11px;color:#CFE0F5;
+    pointer-events:none;
+  }
+  .hero::before{top:36px;left:26px;}
+  .hero::after{top:96px;right:24px;font-size:8px;color:#DEBAC5;}
+
   .poster{
     position:relative;display:block;
-    border-radius:20px;overflow:hidden;
+    border-radius:22px;overflow:hidden;
     background:var(--white);
-    padding:7px;
-    border:1px solid var(--line);
-    box-shadow:0 22px 40px -26px rgba(30,41,59,.5);
+    padding:6px;
+    border:1px solid var(--silver);
+    box-shadow:0 26px 46px -28px rgba(30,41,59,.5);
     transition:transform .25s ease, box-shadow .25s ease;
   }
-  .poster img{border-radius:14px;width:100%;height:auto;}
+  .poster-in{
+    display:block;
+    border:1px solid rgba(226,232,240,.85);
+    border-radius:17px;
+    overflow:hidden;
+  }
+  .poster img{border-radius:16px;width:100%;height:auto;}
   .poster:active{transform:scale(.994);}
   .poster-hint{
-    position:absolute;right:15px;top:15px;
+    position:absolute;right:16px;top:16px;
     display:inline-flex;align-items:center;gap:5px;
     padding:7px 11px;border-radius:99px;
     background:rgba(255,255,255,.94);
@@ -154,42 +173,84 @@
     margin:9px 0 0;font-size:11px;color:#94A3B8;letter-spacing:0;
   }
 
-  .eyebrow{
-    margin:26px 0 8px;
-    font-size:10px;font-weight:600;letter-spacing:.28em;
-    color:var(--muted);text-transform:uppercase;
+  /* invitation card (double border) */
+  .invite{
+    position:relative;
+    margin:22px 0 0;
+    padding:5px;
+    border:1px solid var(--silver);
+    border-radius:24px;
+    background:linear-gradient(180deg,#FFFFFF 0%, #FCFDFF 100%);
+    box-shadow:0 26px 54px -44px rgba(30,41,59,.55);
   }
-  .hero h1{
+  .invite-inner{
+    position:relative;
+    border:1px solid #EDF3FA;
+    border-radius:19px;
+    padding:24px 16px 22px;
+    background:
+      radial-gradient(130% 80% at 50% 0%, #F5F9FF 0%, rgba(245,249,255,0) 64%);
+  }
+  .invite-kicker{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:0 0 12px;
+    font-size:8.5px;font-weight:700;letter-spacing:.34em;
+    color:#94A3B8;text-transform:uppercase;
+  }
+  .invite-kicker::before,
+  .invite-kicker::after{
+    content:"";width:30px;height:1px;flex:none;
+    background:linear-gradient(90deg,rgba(191,219,254,0),#CBD5E1);
+  }
+  .invite-kicker::after{background:linear-gradient(90deg,#CBD5E1,rgba(191,219,254,0));}
+
+  .title{margin:0;}
+  .title .t-script{
+    display:block;
+    font-family:'Great Vibes',cursive;
+    font-weight:400;
+    font-size:clamp(42px,13.5vw,58px);
+    line-height:1.02;
+    color:var(--ink);
+    letter-spacing:.005em;
+    padding-left:.06em;
+  }
+  .title .t-display{
+    display:block;
+    margin-top:2px;
+    font-family:'Playfair Display',Georgia,serif;
+    font-weight:700;
+    font-size:clamp(29px,9.2vw,38px);
+    line-height:1.08;
+    letter-spacing:-0.005em;
+    color:var(--ink);
+  }
+  .invite-orn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:13px 0 12px;
+    color:#B9CCE4;
+  }
+  .invite-orn::before,
+  .invite-orn::after{
+    content:"";width:52px;height:1px;
+    background:linear-gradient(90deg,rgba(220,229,240,0),#DCE5F0);
+  }
+  .invite-orn::after{background:linear-gradient(90deg,#DCE5F0,rgba(220,229,240,0));}
+  .invite-orn span{font-size:9px;letter-spacing:.1em;}
+  .invite-sub{
     margin:0;
-    font-family:'Cormorant Garamond',Georgia,serif;
-    font-weight:600;
-    color:var(--ink);
-    line-height:.98;
-    letter-spacing:-0.015em;
+    font-size:9.5px;font-weight:700;letter-spacing:.26em;color:var(--muted);
+    text-transform:uppercase;
   }
-  .hero h1 .line1{
-    display:block;
-    font-style:italic;font-weight:500;
-    font-size:clamp(30px,9vw,38px);
-    color:var(--ink);
+  .invite-when{
+    margin:9px 0 0;
+    font-size:12.5px;color:#475569;font-weight:500;letter-spacing:0;
   }
-  .hero h1 .line2{
-    display:block;
-    font-size:clamp(42px,13.5vw,56px);
-    letter-spacing:-0.03em;
-    margin-top:-2px;
-  }
-  .hero h1 .line2 .spark{color:var(--blue);}
-  .hero-sub{
-    margin:14px 0 0;
-    font-size:12.5px;color:var(--muted);font-weight:500;
-    letter-spacing:0;
-  }
-  .hero-sub b{color:var(--ink);font-weight:600;}
+  .invite-when b{color:var(--ink);font-weight:700;}
 
   /* ---------- countdown ---------- */
   .count{
-    margin:22px 0 0;
+    margin:20px 0 0;
     background:linear-gradient(180deg,#FFFFFF 0%,var(--paper) 100%);
     border:1px solid var(--line);
     border-radius:var(--radius);
@@ -269,9 +330,6 @@
     font-size:19px;font-weight:700;letter-spacing:-0.03em;color:var(--ink);
     line-height:1.35;
   }
-  .sec-head .desc{
-    margin:7px 0 0;font-size:12px;color:var(--muted);letter-spacing:0;
-  }
 
   /* ---------- show info ---------- */
   .info{
@@ -297,15 +355,43 @@
     font-size:11.5px;font-weight:400;color:var(--muted);line-height:1.5;
     margin-top:2px;
   }
-  .row .v .perk{display:block;font-size:12.5px;font-weight:500;color:#334155;}
-  .row .v .perk + .perk{margin-top:2px;}
-  .place-link{
-    display:inline-flex;align-items:center;gap:5px;
-    margin-top:7px;padding:5px 10px;
-    border-radius:99px;
-    background:var(--blue-soft);border:1px solid var(--blue-line);
-    color:var(--blue);font-size:11px;font-weight:700;
+  .row .v .perk{
+    display:flex;align-items:flex-start;gap:7px;
+    font-size:12.5px;font-weight:500;color:#334155;line-height:1.6;
   }
+  .row .v .perk + .perk{margin-top:5px;}
+  .row .v .perk .who{
+    flex:none;
+    margin-top:2px;
+    padding:2px 7px;
+    border-radius:6px;
+    font-size:9.5px;font-weight:700;letter-spacing:.02em;
+    background:var(--line-soft);color:var(--muted);
+    white-space:nowrap;
+  }
+  .row .v .perk .who.vip{
+    background:var(--blue-soft);color:var(--blue);
+    border:1px solid var(--blue-line);
+  }
+
+  .maps{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;}
+  .map-btn{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:6px 11px;
+    border-radius:99px;
+    font-size:11px;font-weight:700;
+    border:1px solid var(--line);
+    background:var(--white);
+    color:var(--ink);
+    transition:border-color .18s ease, background .18s ease;
+  }
+  .map-btn:active{background:var(--paper);}
+  .map-btn .dot{
+    width:6px;height:6px;border-radius:50%;flex:none;
+  }
+  .map-btn.naver .dot{background:#03C75A;}
+  .map-btn.kakao .dot{background:#F7E600;border:1px solid #E5D400;}
+  .map-btn .out{color:#94A3B8;font-size:10px;}
 
   /* ---------- notice frames ---------- */
   .frames{display:flex;flex-direction:column;gap:14px;margin-top:16px;}
@@ -492,6 +578,7 @@
   .fc-list{display:flex;flex-direction:column;gap:9px;}
   .fc{
     display:flex;align-items:center;gap:12px;
+    width:100%;text-align:left;
     padding:10px;
     border:1px solid var(--line);border-radius:13px;background:#fff;
     transition:border-color .18s ease, background .18s ease;
@@ -515,6 +602,14 @@
     color:var(--blue);
     font-weight:700;font-size:15px;
   }
+  .fc .thumb.paper{
+    background:#fff;border:1px solid var(--line-soft);
+  }
+  .fc .thumb.paper img{object-fit:cover;object-position:50% 4%;}
+  .fc .thumb .zoom{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(15,23,42,.22);color:#fff;font-size:11px;
+  }
   .fc .body{min-width:0;flex:1;}
   .fc .body strong{
     display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
@@ -532,6 +627,72 @@
   }
   .kind.yt{color:#B91C1C;background:#FEF2F2;}
   .kind.x{color:var(--ink);background:var(--line-soft);}
+  .kind.img{color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);}
+
+  /* ---------- lightbox ---------- */
+  .lb{
+    position:fixed;inset:0;z-index:120;
+    display:none;
+  }
+  .lb.show{display:block;}
+  body.lb-open{overflow:hidden;}
+  .lb-bg{
+    position:absolute;inset:0;
+    background:rgba(12,20,32,.78);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    animation:lbFade .2s ease both;
+  }
+  @keyframes lbFade{from{opacity:0}to{opacity:1}}
+  .lb-panel{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    padding:calc(12px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+    animation:lbRise .24s cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes lbRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .lb-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:0 2px 10px;
+  }
+  .lb-bar .cap{
+    font-size:12px;font-weight:700;color:#fff;letter-spacing:0;
+    display:flex;align-items:center;gap:7px;
+  }
+  .lb-bar .cap i{
+    font-style:normal;font-size:9px;font-weight:700;letter-spacing:.14em;
+    color:#BFDBFE;
+  }
+  .lb-x{
+    flex:none;
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.24);
+    color:#fff;font-size:15px;line-height:1;
+    cursor:pointer;
+  }
+  .lb-scroll{
+    flex:1;min-height:0;
+    overflow:auto;-webkit-overflow-scrolling:touch;
+    border-radius:14px;
+    background:rgba(255,255,255,.04);
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    overscroll-behavior:contain;
+  }
+  .lb-scroll img{
+    width:100%;max-width:720px;height:auto;
+    border-radius:12px;
+    background:#fff;
+  }
+  .lb-foot{
+    padding:9px 4px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:10px;color:#CBD5E1;letter-spacing:0;
+  }
+  .lb-foot .src{color:#94A3B8;}
 
   /* ---------- timeline ---------- */
   .timeline{
@@ -591,8 +752,9 @@
     background:var(--paper);
   }
   .footer .f1{
-    font-family:'Cormorant Garamond',Georgia,serif;
-    font-size:15px;font-weight:600;color:var(--ink);letter-spacing:.01em;
+    font-family:'Great Vibes',cursive;
+    font-size:24px;font-weight:400;color:var(--ink);letter-spacing:.01em;
+    line-height:1.2;
   }
   .footer .f2{
     margin:7px 0 0;font-size:10px;color:#94A3B8;line-height:1.7;letter-spacing:0;
@@ -637,25 +799,31 @@
 
   <div class="topbar">
     <div class="mark"><span class="diamond"></span>HANEUM'S BIRTHDAY DREAM</div>
-    <a class="mini-book" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">예매하기 <span aria-hidden="true">↗</span></a>
+    <a class="mini-book book-link" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">예매하기 <span aria-hidden="true">↗</span></a>
   </div>
 
-  <!-- ================= HERO ================= -->
+  <!-- ================= HERO / INVITATION ================= -->
   <header class="hero">
-    <a class="poster" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener" aria-label="공식 포스터 — YES24 티켓 예매 페이지 열기">
-      <img src="assets/poster.jpg" width="430" height="602" alt="2026 JANG HANEUM FAN-CON [Haneum's Birthday Dream] 공식 포스터" />
+    <a class="poster book-link" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener" aria-label="공식 포스터 — YES24 티켓 예매 페이지 열기">
+      <span class="poster-in">
+        <img src="assets/poster.jpg" width="1080" height="1350" alt="2026 JANG HANEUM FAN-CON [Haneum's Birthday Dream] 공식 포스터" />
+      </span>
       <span class="poster-hint">예매 <span aria-hidden="true">↗</span></span>
     </a>
     <p class="poster-note">포스터를 누르면 YES24 예매 페이지로 이동합니다</p>
 
-    <p class="eyebrow">2026 JANG HANEUM FAN-CON</p>
-    <h1>
-      <span class="line1">Haneum's</span>
-      <span class="line2">Birthday <span class="spark">D</span>ream</span>
-    </h1>
-    <p class="hero-sub">
-      <b>2026.12.20 (일)</b> · 큐브컨벤션센터 CCC스테이지
-    </p>
+    <div class="invite">
+      <div class="invite-inner">
+        <p class="invite-kicker">You are invited to</p>
+        <h1 class="title">
+          <span class="t-script">Haneum's</span>
+          <span class="t-display">Birthday Dream</span>
+        </h1>
+        <div class="invite-orn" aria-hidden="true"><span>✦</span></div>
+        <p class="invite-sub">2026 JANG HANEUM FAN-CON</p>
+        <p class="invite-when"><b>2026.12.20 (일)</b> · 큐브컨벤션센터 CCC스테이지</p>
+      </div>
+    </div>
 
     <div class="count">
       <div class="count-head">
@@ -671,7 +839,7 @@
       <p class="count-foot">2026.12.20 (일) 13:00 1회차 · 18:00 2회차 (KST)</p>
     </div>
 
-    <a class="btn btn-primary" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">
+    <a class="btn btn-primary book-link" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">
       YES24 티켓 예매 페이지 보기 <span class="arrow" aria-hidden="true">↗</span>
     </a>
   </header>
@@ -681,7 +849,6 @@
     <div class="sec-head">
       <span class="kicker">01 · Show Guide</span>
       <h2>공연 정보 &amp; 공식 공지</h2>
-      <p class="desc">일정·장소·특전부터 공식 공지 원문까지 한 번에 확인하세요.</p>
     </div>
 
     <div class="info">
@@ -695,19 +862,30 @@
       <div class="row">
         <span class="k">장소</span>
         <span class="v">
-          <a href="https://map.naver.com/p/search/%ED%81%90%EB%B8%8C%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0%20%EC%83%81%EC%95%94%EC%82%B0%EB%A1%9C%2034" target="_blank" rel="noopener">
-            큐브컨벤션센터 CCC스테이지
-            <span class="sm">서울 마포구 상암산로 34</span>
-            <span class="place-link">네이버 지도로 보기 <span aria-hidden="true">↗</span></span>
-          </a>
+          큐브컨벤션센터 CCC스테이지
+          <span class="sm">서울 마포구 상암산로 34</span>
+          <span class="maps">
+            <a class="map-btn naver" href="https://map.naver.com/p/search/%ED%81%90%EB%B8%8C%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0%20%EC%83%81%EC%95%94%EC%82%B0%EB%A1%9C%2034" target="_blank" rel="noopener">
+              <span class="dot" aria-hidden="true"></span>네이버 지도 <span class="out" aria-hidden="true">↗</span>
+            </a>
+            <a class="map-btn kakao" href="https://map.kakao.com/link/search/%ED%81%90%EB%B8%8C%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0%20%EC%83%81%EC%95%94%EC%82%B0%EB%A1%9C%2034" target="_blank" rel="noopener">
+              <span class="dot" aria-hidden="true"></span>카카오맵 <span class="out" aria-hidden="true">↗</span>
+            </a>
+          </span>
         </span>
       </div>
       <div class="row">
         <span class="k">관람 특전</span>
         <span class="v">
-          <span class="perk">전원 포토카드 (회차별 상이)</span>
-          <span class="perk">전 관객 하이바이</span>
-          <span class="perk">VIP 스페셜 기프트</span>
+          <span class="perk"><span class="who">전원</span><span>포토카드 (회차별 상이) · 하이바이</span></span>
+          <span class="perk"><span class="who vip">Birth석 한정</span><span>VIP 스페셜 기프트</span></span>
+        </span>
+      </div>
+      <div class="row">
+        <span class="k">티켓</span>
+        <span class="v">
+          Birth석 121,000원 · Day석 99,000원
+          <span class="sm">YES24 티켓 · 전석 매진</span>
         </span>
       </div>
     </div>
@@ -786,7 +964,6 @@
     <div class="sec-head">
       <span class="kicker">02 · Sing Along</span>
       <h2>After the Dream 떼창 가사</h2>
-      <p class="desc">공연 전에 미리 익혀 두면 더 좋은 순간이 됩니다.</p>
     </div>
 
     <span class="badge">12.20 함께 부르는 곡</span>
@@ -857,34 +1034,43 @@
         </a>
       </li>
       <li>
-        <a class="fc" href="https://x.com/haneum_Official/status/2079499122042671243" target="_blank" rel="noopener">
-          <span class="thumb icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 2h4.6l4.6 6.2L17.6 2H21l-6.9 8L21.4 22h-4.6l-5-6.7L6 22H2.6l7.2-8.4L3 2z"/></svg></span>
+        <button type="button" class="fc" data-lb="assets/fanchant_ii.jpg" data-cap="i&amp;i 응원법" aria-label="'i&amp;i' 공식 응원법 이미지 크게 보기">
+          <span class="thumb paper">
+            <img src="assets/fanchant_ii.jpg" width="1400" height="2289" alt="'i&amp;i' 공식 응원법 이미지" loading="lazy" />
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </span>
           <span class="body">
             <strong>'i&amp;i' 공식 응원법</strong>
             <span>공식 X 이미지 · @haneum_Official</span>
           </span>
-          <span class="kind x">IMAGE</span>
-        </a>
+          <span class="kind img">IMAGE</span>
+        </button>
       </li>
       <li>
-        <a class="fc" href="https://x.com/haneum_Official/status/2038951327653625918" target="_blank" rel="noopener">
-          <span class="thumb icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 2h4.6l4.6 6.2L17.6 2H21l-6.9 8L21.4 22h-4.6l-5-6.7L6 22H2.6l7.2-8.4L3 2z"/></svg></span>
+        <button type="button" class="fc" data-lb="assets/fanchant_only1.jpg" data-cap="Only 1 응원법" aria-label="'Only 1' 공식 응원법 이미지 크게 보기">
+          <span class="thumb paper">
+            <img src="assets/fanchant_only1.jpg" width="1400" height="2110" alt="'Only 1' 공식 응원법 이미지" loading="lazy" />
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </span>
           <span class="body">
             <strong>'Only 1' 공식 응원법</strong>
             <span>공식 X 이미지 · @haneum_Official</span>
           </span>
-          <span class="kind x">IMAGE</span>
-        </a>
+          <span class="kind img">IMAGE</span>
+        </button>
       </li>
       <li>
-        <a class="fc" href="https://x.com/haneum_Official/status/2038951082546901449" target="_blank" rel="noopener">
-          <span class="thumb icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 2h4.6l4.6 6.2L17.6 2H21l-6.9 8L21.4 22h-4.6l-5-6.7L6 22H2.6l7.2-8.4L3 2z"/></svg></span>
+        <button type="button" class="fc" data-lb="assets/fanchant_wanna.jpg" data-cap="WANNA 응원법" aria-label="'WANNA' 공식 응원법 이미지 크게 보기">
+          <span class="thumb paper">
+            <img src="assets/fanchant_wanna.jpg" width="1400" height="2289" alt="'WANNA' 공식 응원법 이미지" loading="lazy" />
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </span>
           <span class="body">
             <strong>'WANNA' 공식 응원법</strong>
             <span>공식 X 이미지 · @haneum_Official</span>
           </span>
-          <span class="kind x">IMAGE</span>
-        </a>
+          <span class="kind img">IMAGE</span>
+        </button>
       </li>
     </ul>
   </section>
@@ -894,17 +1080,16 @@
     <div class="sec-head">
       <span class="kicker">03 · Discography</span>
       <h2>공식 유튜브 앨범 모아보기</h2>
-      <p class="desc">최신 발매순으로 정리했습니다. 앨범을 누르면 공식 재생목록이 열립니다.</p>
     </div>
 
     <ol class="timeline">
       <li class="tl-item">
-        <a href="https://www.youtube.com/playlist?list=PLE94c_7UK_XE" target="_blank" rel="noopener">
+        <a href="https://www.youtube.com/watch?v=IBZiFpgW9zw" target="_blank" rel="noopener">
           <span class="cover"><img src="assets/album_friend.jpg" width="480" height="480" alt="5TH DIGITAL SINGLE [친구에게 떨릴 수는 없는 거잖아] 앨범 커버" loading="lazy" /></span>
           <span class="meta">
             <span class="line"><span class="date">2026.07.02</span><span class="type">5TH DIGITAL SINGLE</span></span>
             <span class="name">친구에게 떨릴 수는 없는 거잖아</span>
-            <span class="go">공식 재생목록 <span aria-hidden="true">↗</span></span>
+            <span class="go">공식 MV <span aria-hidden="true">↗</span></span>
           </span>
         </a>
       </li>
@@ -919,32 +1104,52 @@
         </a>
       </li>
       <li class="tl-item">
-        <a href="https://www.youtube.com/playlist?list=PL5kzEmOHM0D5cluJWvZqzQEPIFW0Ks-SO" target="_blank" rel="noopener">
+        <a href="https://www.youtube.com/watch?v=85lziDBAIeM" target="_blank" rel="noopener">
+          <span class="cover"><img src="assets/album_omnibus.jpg" width="480" height="480" alt="4TH DIGITAL SINGLE [Omnibus] 앨범 커버" loading="lazy" /></span>
+          <span class="meta">
+            <span class="line"><span class="date">2025.10.28</span><span class="type">4TH DIGITAL SINGLE</span></span>
+            <span class="name">Omnibus</span>
+            <span class="go">공식 라이브 클립 <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="tl-item">
+        <a href="https://www.youtube.com/playlist?list=OLAK5uy_lghYv_oE_SDzrt17dYo5LQP5EYeB7nEDY" target="_blank" rel="noopener">
+          <span class="cover"><img src="assets/album_lucid.jpg" width="480" height="480" alt="1ST EP ALBUM [LUCID DREAM] 앨범 커버" loading="lazy" /></span>
+          <span class="meta">
+            <span class="line"><span class="date">2025.05.01</span><span class="type">1ST EP ALBUM</span></span>
+            <span class="name">LUCID DREAM</span>
+            <span class="go">공식 재생목록 <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      </li>
+      <li class="tl-item">
+        <a href="https://www.youtube.com/watch?v=7i09mr-5i1M" target="_blank" rel="noopener">
           <span class="cover"><img src="assets/album_escape.jpg" width="480" height="480" alt="3RD DIGITAL SINGLE [기분내러가자] 앨범 커버" loading="lazy" /></span>
           <span class="meta">
             <span class="line"><span class="date">2024.11.04</span><span class="type">3RD DIGITAL SINGLE</span></span>
             <span class="name">기분내러가자</span>
-            <span class="go">공식 재생목록 <span aria-hidden="true">↗</span></span>
+            <span class="go">공식 스페셜 클립 <span aria-hidden="true">↗</span></span>
           </span>
         </a>
       </li>
       <li class="tl-item">
-        <a href="https://www.youtube.com/playlist?list=PL5kzEmOHM0D7A38LrJbEVIYPvo8JPBsIX" target="_blank" rel="noopener">
+        <a href="https://www.youtube.com/watch?v=1DkhgToJ7-0" target="_blank" rel="noopener">
           <span class="cover"><img src="assets/album_florist.jpg" width="480" height="480" alt="2ND DIGITAL SINGLE [Florist] 앨범 커버" loading="lazy" /></span>
           <span class="meta">
             <span class="line"><span class="date">2024.03.27</span><span class="type">2ND DIGITAL SINGLE</span></span>
             <span class="name">Florist</span>
-            <span class="go">공식 재생목록 <span aria-hidden="true">↗</span></span>
+            <span class="go">공식 MV <span aria-hidden="true">↗</span></span>
           </span>
         </a>
       </li>
       <li class="tl-item">
-        <a href="https://www.youtube.com/playlist?list=PL5kzEmOHM0D4cUK3XjUo8ecsx_CmfoJDq" target="_blank" rel="noopener">
+        <a href="https://www.youtube.com/watch?v=DJloA_MbzAQ" target="_blank" rel="noopener">
           <span class="cover"><img src="assets/album_firstlove.jpg" width="480" height="480" alt="1ST DIGITAL SINGLE [첫사랑 (First Love)] 앨범 커버" loading="lazy" /></span>
           <span class="meta">
             <span class="line"><span class="date">2023.04.29</span><span class="type">1ST DIGITAL SINGLE</span></span>
             <span class="name">첫사랑 (First Love)</span>
-            <span class="go">공식 재생목록 <span aria-hidden="true">↗</span></span>
+            <span class="go">공식 MV <span aria-hidden="true">↗</span></span>
           </span>
         </a>
       </li>
@@ -962,6 +1167,24 @@
   </footer>
 </div>
 
+<!-- fanchant lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="공식 응원법 이미지 크게 보기">
+  <div class="lb-bg" data-lb-close></div>
+  <div class="lb-panel">
+    <div class="lb-bar">
+      <span class="cap"><i>CHEERING GUIDE</i><span id="lbCap">공식 응원법</span></span>
+      <button type="button" class="lb-x" id="lbX" aria-label="닫기">✕</button>
+    </div>
+    <div class="lb-scroll" id="lbScroll">
+      <img id="lbImg" alt="" />
+    </div>
+    <div class="lb-foot">
+      <span>바깥을 누르거나 ✕ 로 닫기</span>
+      <span class="src">@haneum_Official</span>
+    </div>
+  </div>
+</div>
+
 <!-- mobile sticky booking -->
 <div class="dock" id="dock">
   <div class="dock-inner">
@@ -969,7 +1192,7 @@
       <b>2026 JANG HANEUM FAN-CON</b>
       <span>12.20 (일) · 1회차 13:00 / 2회차 18:00</span>
     </div>
-    <a class="btn btn-primary" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">예매하기 <span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="btn btn-primary book-link" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">예매하기 <span class="arrow" aria-hidden="true">↗</span></a>
   </div>
 </div>
 
@@ -978,6 +1201,9 @@
   var SHOW_AT   = new Date('2026-12-20T13:00:00+09:00').getTime();
   var SALE_OPEN = new Date('2026-12-02T12:00:00+09:00').getTime();
   var SALE_CLOSE= new Date('2026-12-17T23:59:00+09:00').getTime();
+
+  var DESKTOP_BOOK = 'https://ticket.yes24.com/Perf/61179';
+  var MOBILE_BOOK  = 'https://m.ticket.yes24.com/Perf/61179';
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -1064,6 +1290,73 @@
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ---------- booking links: YES24 mobile app / mobile web on phones ---------- */
+  (function () {
+    var isPhone = false;
+    try {
+      isPhone = window.matchMedia('(max-width: 639px)').matches ||
+        /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent);
+    } catch (e) {
+      isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    }
+    if (!isPhone) return;
+    var links = document.querySelectorAll('a.book-link');
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute('href', MOBILE_BOOK);
+      links[i].setAttribute('data-book', 'mobile');
+    }
+  })();
+
+  /* ---------- fanchant image lightbox ---------- */
+  (function () {
+    var lb      = document.getElementById('lb');
+    var bg      = lb ? lb.querySelector('.lb-bg') : null;
+    var img     = document.getElementById('lbImg');
+    var cap     = document.getElementById('lbCap');
+    var scroll  = document.getElementById('lbScroll');
+    var closeEl = document.getElementById('lbX');
+    var lastFocus = null;
+
+    if (!lb) return;
+
+    function open(src, title) {
+      lastFocus = document.activeElement;
+      img.setAttribute('src', src);
+      img.setAttribute('alt', (title || '공식 응원법') + ' 이미지');
+      cap.textContent = title || '공식 응원법';
+      scroll.scrollTop = 0;
+      lb.classList.add('show');
+      document.body.classList.add('lb-open');
+      if (closeEl) closeEl.focus({ preventScroll: true });
+    }
+
+    function close() {
+      lb.classList.remove('show');
+      document.body.classList.remove('lb-open');
+      img.removeAttribute('src');
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+
+    var triggers = document.querySelectorAll('[data-lb]');
+    for (var i = 0; i < triggers.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          open(btn.getAttribute('data-lb'), btn.getAttribute('data-cap'));
+        });
+      })(triggers[i]);
+    }
+
+    if (bg) bg.addEventListener('click', close);
+    if (closeEl) closeEl.addEventListener('click', close);
+    if (lb) lb.addEventListener('click', function (ev) {
+      if (ev.target === lb) close();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && lb.classList.contains('show')) close();
+    });
+  })();
 })();
 </script>
 </body>
