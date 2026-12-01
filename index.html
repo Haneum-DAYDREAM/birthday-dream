@@ -835,7 +835,9 @@
     box-shadow:0 26px 40px -34px rgba(30,41,59,.5);
   }
   .env-card{
-    position:absolute;left:7%;bottom:6%;width:86%;height:130%;z-index:3;
+    /* 봉투 위로 나온 카드: 높이를 +14px 키워 두 칸의 세로 여백을 늘려도
+       '2026.12.20'이 포켓(46%) 위로 ~34px 여유를 유지한다 */
+    position:absolute;left:7%;bottom:6%;width:86%;height:calc(130% + 14px);z-index:3;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
     padding:26px 12px 0;
     background:linear-gradient(180deg,#FFFFFF 0%,#FCFDFF 100%);
@@ -845,9 +847,11 @@
   }
   .opening.on .env-card{animation:opCard 1.05s cubic-bezier(.2,.72,.24,1) 1.05s both;}
   .env-kicker{font-size:7.5px;font-weight:700;letter-spacing:.3em;color:#9AA9BC;text-transform:uppercase;}
-  .env-script{font-family:'Great Vibes',cursive;font-size:33px;line-height:1.05;color:var(--ink);margin-top:13px;}
+  /* 세로 여백 확대: YOU ARE INVITED TO ↔ Haneum's(+14px), Birthday Dream ↔ 2026.12.20(+16px)
+     좁은 화면(360px 이하)에서는 clamp로 자동 축소 — 포켓과 겹치지 않게 */
+  .env-script{font-family:'Great Vibes',cursive;font-size:33px;line-height:1.05;color:var(--ink);margin-top:clamp(15px,6.7vw,27px);}
   .env-display{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15.5px;letter-spacing:.02em;color:var(--ink);margin-top:7px;}
-  .env-date{margin-top:16px;font-size:7.5px;letter-spacing:.26em;color:#A7B5C6;}
+  .env-date{margin-top:clamp(17px,7.9vw,32px);font-size:7.5px;letter-spacing:.26em;color:#A7B5C6;}
   .env-pocket{
     position:absolute;left:0;bottom:0;width:100%;height:46%;z-index:4;
     background:linear-gradient(180deg,#F8FBFF 0%,#EEF5FD 100%);
