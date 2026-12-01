@@ -908,6 +908,19 @@
     html{scroll-behavior:auto;}
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
   }
+
+  /* ---------- gentle snow (살짝 내리는 눈) ---------- */
+  #snowCanvas{
+    position:fixed;inset:0;
+    width:100%;height:100%;
+    display:block;
+    /* 상단 바(30)·예매 독(40)보다 위, 라이트박스(120)·오프닝 초대장(300)보다 아래 */
+    z-index:45;
+    pointer-events:none;      /* 터치·스크롤·링크 클릭을 절대 가로막지 않는다 */
+  }
+  @media (prefers-reduced-motion:reduce){
+    #snowCanvas{display:none !important;}
+  }
 </style>
 </head>
 <body>
@@ -1602,6 +1615,161 @@
       if (ev.key === 'Escape' && lb.classList.contains('show')) close();
     });
   })();
+})();
+</script>
+<!-- gentle snow overlay : 화면 전체에 아주 옅게 내리는 눈 -->
+<canvas id="snowCanvas" aria-hidden="true" role="presentation"></canvas>
+
+<script>
+(function () {
+  var cvs = document.getElementById('snowCanvas');
+  if (!cvs || !cvs.getContext) return;
+
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq && mq.matches) { cvs.style.display = 'none'; return; }   // 동작 줄이기 설정이면 눈 없음
+
+  var ctx = cvs.getContext('2d');
+  var W = 0, H = 0, dpr = 1;
+  var flakes = [];
+  var raf = 0, last = 0, running = false;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  /* 눈송이 스프라이트 — 흰 코어에 아주 옅은 아이스블루 헤일로를 입혀
+     흰 배경 위에서도 윤곽이 부드럽게 잡히도록 미리 한 번만 그려 둔다 */
+  function sprite(core, halo) {
+    var S = 64, c = document.createElement('canvas');
+    c.width = S; c.height = S;
+    var g = c.getContext('2d');
+    var grd = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    grd.addColorStop(0, core);
+    grd.addColorStop(0.14, core);
+    grd.addColorStop(0.32, 'rgba(' + halo + ',.52)');
+    grd.addColorStop(0.58, 'rgba(' + halo + ',.16)');
+    grd.addColorStop(1, 'rgba(' + halo + ',0)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, S, S);
+    return c;
+  }
+  var SP = [
+    sprite('rgba(255,255,255,1)', '196,219,247'),   // 흰 눈송이 · 아이스 헤일로
+    sprite('rgba(255,255,255,1)', '207,226,250'),   // 흰 눈송이 · #CFE2FA 기운
+    sprite('rgba(220,235,251,1)', '207,226,250'),   // #DCEBFB
+    sprite('rgba(207,226,250,1)', '207,226,250')    // #CFE2FA
+  ];
+  function pickSprite() {
+    var p = Math.random();
+    if (p < 0.46) return 0;
+    if (p < 0.70) return 1;
+    if (p < 0.88) return 2;
+    return 3;
+  }
+
+  function makeFlake(scattered) {
+    return {
+      x: rnd(-10, W + 10),
+      y: scattered ? rnd(-H * 0.15, H) : rnd(-70, -8),
+      r: rnd(1.2, 3.2),
+      v: rnd(12, 30),                 // px/s — 아주 천천히
+      swayA: rnd(6, 18),              // 좌우 살랑임 폭
+      swayF: rnd(0.00035, 0.0010),    // 주기 약 6~18초
+      phase: rnd(0, Math.PI * 2),
+      alpha: rnd(0.35, 0.75),
+      sp: pickSprite()
+    };
+  }
+
+  function sizeUp() {
+    var pW = W, pH = H;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cvs.width = Math.round(W * dpr);
+    cvs.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    if (!pW || !pH) return;
+    var kx = W / pW, ky = H / pH;
+    for (var i = 0; i < flakes.length; i++) {
+      flakes[i].x *= kx;
+      flakes[i].y *= ky;
+    }
+  }
+
+  function frame(ts) {
+    if (!running) return;
+    var t = ts || 0;
+    var dt = last ? Math.min(t - last, 48) : 16;
+    last = t;
+
+    ctx.clearRect(0, 0, W, H);
+    var wind = Math.sin(t * 0.00018) * 5;   // 아주 느린 바람
+
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v * dt / 1000;
+      f.x += wind * dt / 1000;
+
+      if (f.y - 10 > H) {
+        f.y = -10 - Math.random() * 40;
+        f.x = rnd(-10, W + 10);
+      }
+      if (f.x < -50) f.x = W + 40;
+      else if (f.x > W + 50) f.x = -40;
+
+      var x = f.x + Math.sin(t * f.swayF + f.phase) * f.swayA;
+      var s = f.r * 5;
+      ctx.globalAlpha = f.alpha;
+      ctx.drawImage(SP[f.sp], x - s / 2, f.y - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+    raf = window.requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (running || (mq && mq.matches)) return;
+    running = true; last = 0;
+    cvs.style.display = '';
+    raf = window.requestAnimationFrame(frame);
+  }
+  function stop() {
+    running = false;
+    if (raf) window.cancelAnimationFrame(raf);
+    raf = 0;
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  /* 처음 배치 */
+  sizeUp();
+  var n = Math.round(rnd(28, 39));    // 28~38개만
+  for (var i = 0; i < n; i++) flakes.push(makeFlake(true));
+  start();
+
+  /* 화면 크기 변화 */
+  var rt = 0;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(rt);
+    rt = window.setTimeout(sizeUp, 140);
+  }, { passive: true });
+  window.addEventListener('orientationchange', function () {
+    window.clearTimeout(rt);
+    rt = window.setTimeout(sizeUp, 260);
+  }, { passive: true });
+
+  /* 탭이 가려지면 멈춰 배터리를 아낀다 */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
+
+  /* 동작 줄이기 설정이 도중에 바뀌는 경우 */
+  function onMq() {
+    if (mq && mq.matches) { stop(); cvs.style.display = 'none'; }
+    else start();
+  }
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
 })();
 </script>
 </body>
