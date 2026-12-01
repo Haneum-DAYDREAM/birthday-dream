@@ -1016,6 +1016,12 @@
   var want     = false;   // 사용자가 켜기를 바라는 상태
   var on       = false;   // 실제로 소리가 난 상태
   var watchdog = null;
+  var trace    = [];      // 최근 상태 변화 (진단용)
+
+  function log(s, extra) {
+    trace.push({ t: Math.round(performance.now()), s: s, m: extra });
+    if (trace.length > 12) trace.shift();
+  }
 
   function paint() {
     if (!btn) return;
@@ -1048,17 +1054,19 @@
           if (want) playNow();
         },
         onStateChange: function (e) {
+          var muted = null;
+          try { muted = player.isMuted(); } catch (err) {}
+          log('state', e.data + (muted ? '/muted' : ''));
           if (e.data === 1) {                       // playing
-            var muted = false;
-            try { muted = player.isMuted(); } catch (err) {}
             if (!muted) { on = true; want = true; paint(); }
           } else if (e.data === 2) {                // paused
             on = false; want = false; paint();
-          } else if (e.data === 0) {                // ended (loop 보정)
+          } else if (e.data === 0) {                // ended (loop 보조)
             try { player.seekTo(0); player.playVideo(); } catch (err) {}
           }
         },
-        onError: function () {
+        onError: function (e) {
+          log('error', e.data);
           on = false; want = false; paint();
           if (btn) btn.title = 'BGM을 불러오지 못했어요';
         }
@@ -1103,11 +1111,14 @@
   window.HBD_BGM = {
     start: start,
     stop: stop,
-    isOn: function () { return on; }
+    isOn: function () { return on; },
+    player: function () { return player; },
+    trace: function () { return trace.slice(); }
   };
 
   window.onYouTubeIframeAPIReady = function () {
     apiReady = true;
+    log('api-ready');
     build();
     if (want) playNow();
   };
