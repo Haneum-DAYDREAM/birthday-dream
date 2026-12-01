@@ -1635,47 +1635,102 @@
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
-  /* 눈송이 스프라이트 — 흰 코어에 아주 옅은 아이스블루 헤일로를 입혀
-     흰 배경 위에서도 윤곽이 부드럽게 잡히도록 미리 한 번만 그려 둔다 */
-  function sprite(core, halo) {
-    var S = 64, c = document.createElement('canvas');
-    c.width = S; c.height = S;
+  /* 눈송이 스프라이트 — 반딧불이처럼 뭉근한 원형 점 대신,
+     섬세한 6각 눈 결정을 얇은 선으로 직접 그려 오프스크린 캔버스에 캐싱한다.
+     옅은 아이스블루(#93C5FD·#BFDBFE) 선을 조금 넓게 깔고 그 위에 흰 선(#FFFFFF)을
+     얹어 '파란 테두리 + 흰 심지'를 만든다 — 흰 배경에서도 윤곽이 읽히고,
+     색이 있는 배경에서는 흰 심지가 결정처럼 반짝인다. */
+  var CR = 128;                    // 스프라이트 해상도 (화면에는 6~20px로 그려짐)
+
+  /* 6개 가지 + V자 곁가지 선분 목록. shape 3은 곁가지 없는 작은 얼음 별. */
+  function flakeSegments(R, shape) {
+    var seg = [], sides = [], k, s, d, a, cx, cy, f, len, bx, by, ba;
+    if (shape === 0)      sides = [[0.44, 0.33], [0.70, 0.23]];              // 기본 결정
+    else if (shape === 1) sides = [[0.34, 0.30], [0.56, 0.26], [0.78, 0.16]]; // 촘촘한 잎눈
+    else if (shape === 2) sides = [[0.58, 0.34]];                            // 별 모양(짧은 V 하나)
+    for (k = 0; k < 6; k++) {
+      a = -Math.PI / 2 + k * Math.PI / 3;
+      cx = Math.cos(a); cy = Math.sin(a);
+      seg.push([cx * R * (shape === 3 ? 0 : 0.18), cy * R * (shape === 3 ? 0 : 0.18), cx * R, cy * R]);
+      for (s = 0; s < sides.length; s++) {
+        f = sides[s][0] * R; len = sides[s][1] * R;
+        bx = cx * f; by = cy * f;
+        for (d = -1; d <= 1; d += 2) {
+          ba = a + d * 1.06;               // 가지에서 약 60° 벌어진 V자 곁가지
+          seg.push([bx, by, bx + Math.cos(ba) * len, by + Math.sin(ba) * len]);
+        }
+      }
+    }
+    return seg;
+  }
+
+  function strokeFlake(g, R, shape, seg) {
+    var i;
+    g.beginPath();
+    for (i = 0; i < seg.length; i++) {
+      g.moveTo(seg[i][0], seg[i][1]);
+      g.lineTo(seg[i][2], seg[i][3]);
+    }
+    if (shape !== 3) {                        // 중심의 작은 육각형
+      var hr = R * (shape === 2 ? 0.11 : 0.16);
+      for (i = 0; i <= 6; i++) {
+        var ha = -Math.PI / 2 + i * Math.PI / 3;
+        var hx = Math.cos(ha) * hr, hy = Math.sin(ha) * hr;
+        if (i === 0) g.moveTo(hx, hy); else g.lineTo(hx, hy);
+      }
+    }
+    g.stroke();
+  }
+
+  function crystal(shape, blue, core) {
+    var c = document.createElement('canvas');
+    c.width = CR; c.height = CR;
     var g = c.getContext('2d');
-    var grd = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-    grd.addColorStop(0, core);
-    grd.addColorStop(0.16, core);
-    grd.addColorStop(0.40, 'rgba(' + halo + ',.88)');
-    grd.addColorStop(0.70, 'rgba(' + halo + ',.26)');
-    grd.addColorStop(1, 'rgba(' + halo + ',0)');
-    g.fillStyle = grd;
-    g.fillRect(0, 0, S, S);
+    g.translate(CR / 2, CR / 2);
+    var R = CR / 2 - 9;
+    var seg = flakeSegments(R, shape);
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.strokeStyle = blue;                     // 1) 옅은 아이스블루 테두리
+    g.lineWidth = 8.2;
+    strokeFlake(g, R, shape, seg);
+    g.strokeStyle = core;                     // 2) 흰 심지
+    g.lineWidth = 3.8;
+    strokeFlake(g, R, shape, seg);
     return c;
   }
+
   var SP = [
-    sprite('rgba(255,255,255,1)', '207,226,250'),   // 흰 눈송이 · #CFE2FA 테
-    sprite('rgba(255,255,255,1)', '220,235,251'),   // 흰 눈송이 · #DCEBFB 테
-    sprite('rgba(220,235,251,1)', '207,226,250'),   // #DCEBFB
-    sprite('rgba(207,226,250,1)', '207,226,250')    // #CFE2FA
+    crystal(0, 'rgba(147,197,253,.92)', 'rgba(255,255,255,.98)'),  // 기본 결정 · #93C5FD
+    crystal(1, 'rgba(147,197,253,.92)', 'rgba(255,255,255,.98)'),  // 잎눈 결정 · #93C5FD
+    crystal(2, 'rgba(191,219,254,.95)', 'rgba(255,255,255,.98)'),  // 별 결정 · #BFDBFE
+    crystal(1, 'rgba(191,219,254,.95)', 'rgba(255,255,255,.94)'),  // 잎눈 결정 · #BFDBFE
+    crystal(3, 'rgba(219,234,254,.98)', 'rgba(255,255,255,.96)')   // 작은 얼음 별 · #DBEAFE
   ];
   function pickSprite() {
     var p = Math.random();
-    if (p < 0.46) return 0;
-    if (p < 0.70) return 1;
-    if (p < 0.88) return 2;
-    return 3;
+    if (p < 0.30) return 0;
+    if (p < 0.54) return 1;
+    if (p < 0.68) return 2;
+    if (p < 0.82) return 3;
+    return 4;                                  // 작은 보조 얼음 별
   }
 
   function makeFlake(scattered) {
+    var sp = pickSprite();
+    var tiny = sp === 4;
     return {
       x: rnd(-10, W + 10),
       y: scattered ? rnd(-H * 0.15, H) : rnd(-70, -8),
-      r: rnd(1.2, 3.2),
-      v: rnd(12, 30),                 // px/s — 아주 천천히
+      r: tiny ? rnd(2.8, 4.2) : rnd(4.5, 10),   // 눈 결정 반지름 4.5~10px
+      v: tiny ? rnd(17, 36) : rnd(11, 28),      // px/s — 아주 천천히
       swayA: rnd(6, 18),              // 좌우 살랑임 폭
       swayF: rnd(0.00035, 0.0010),    // 주기 약 6~18초
       phase: rnd(0, Math.PI * 2),
-      alpha: rnd(0.35, 0.75),
-      sp: pickSprite()
+      alpha: rnd(0.40, 0.78),
+      rot: rnd(0, Math.PI * 2),
+      vr: rnd(-0.42, 0.42),           // rad/s — 아주 천천히 회전(최대 ~24°/s)
+      sp: sp
     };
   }
 
@@ -1710,17 +1765,23 @@
       f.y += f.v * dt / 1000;
       f.x += wind * dt / 1000;
 
-      if (f.y - 10 > H) {
-        f.y = -10 - Math.random() * 40;
+      if (f.y - 14 > H) {
+        f.y = -14 - Math.random() * 40;
         f.x = rnd(-10, W + 10);
       }
       if (f.x < -50) f.x = W + 40;
       else if (f.x > W + 50) f.x = -40;
 
+      f.rot += f.vr * dt / 1000;      // 6각 결정이 천천히 돌아가며 떨어진다
+
       var x = f.x + Math.sin(t * f.swayF + f.phase) * f.swayA;
-      var s = f.r * 5;
+      var s = f.r * 2;
+      ctx.save();
       ctx.globalAlpha = f.alpha;
-      ctx.drawImage(SP[f.sp], x - s / 2, f.y - s / 2, s, s);
+      ctx.translate(x, f.y);
+      ctx.rotate(f.rot);
+      ctx.drawImage(SP[f.sp], -s / 2, -s / 2, s, s);
+      ctx.restore();
     }
     ctx.globalAlpha = 1;
     raf = window.requestAnimationFrame(frame);
