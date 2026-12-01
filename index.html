@@ -130,6 +130,10 @@
     border:1px solid var(--blue-line);
     white-space:nowrap;
   }
+  @media (max-width:379px){
+    .topbar{padding:12px 14px;gap:8px;}
+    .topbar .mark{font-size:9.5px;letter-spacing:.1em;}
+  }
 
   /* ---------- hero / invitation ---------- */
   .hero{padding:24px 16px 26px;text-align:center;position:relative;}
@@ -552,23 +556,31 @@
   }
   .lyrics-body p:last-child{margin-bottom:16px;}
   .lyrics-foot{
-    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;
     padding:0 16px 14px;
     font-size:10px;color:#94A3B8;letter-spacing:0;
   }
   .lyrics-foot > span{min-width:0;}
-  .lyrics-am{
+  .listen{
+    display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:2px;
+  }
+  .listen-btn{
     display:inline-flex;align-items:center;gap:5px;flex:none;
-    padding:5px 9px;border-radius:99px;
+    padding:5px 10px;border-radius:99px;
     border:1px solid var(--line);background:#FFFFFF;
     color:#475569;font-size:10px;font-weight:700;letter-spacing:-0.01em;
     white-space:nowrap;
     box-shadow:0 1px 2px rgba(30,41,59,.03);
-    transition:border-color .18s ease, color .18s ease;
+    transition:border-color .18s ease, color .18s ease, background .18s ease;
   }
-  .lyrics-am:hover{border-color:var(--blue-line);color:var(--blue);}
-  .lyrics-am .note{font-size:11px;line-height:1;color:#7C93AE;}
-  .lyrics-am .arrow{color:var(--blue);font-size:10px;}
+  .listen-btn:active{background:var(--paper);}
+  .listen-btn:hover{border-color:var(--blue-line);color:var(--blue);}
+  .listen-btn .dot{width:6px;height:6px;border-radius:50%;flex:none;}
+  .listen-btn.am .dot{background:#FB5A72;}
+  .listen-btn.melon .dot{background:#00CD3C;}
+  .listen-btn.genie .dot{background:#4A2FC4;}
+  .listen-btn.ytm .dot{background:#FF0033;}
+  .listen-btn .out{color:#94A3B8;font-size:9px;}
 
   /* ---------- fanchant ---------- */
   .fc-title{
@@ -802,14 +814,14 @@
   }
   .opening.on{
     display:flex;
-    animation:opFailsafe .01s linear 2.6s forwards;
+    animation:opFailsafe .01s linear 4.5s forwards;
   }
-  .opening.out{animation:opOut .42s ease forwards;}
+  .opening.out{animation:opOut .6s ease forwards;}
   .op-scene{
     display:flex;flex-direction:column;align-items:center;gap:24px;
     transform:translateY(-3vh);
   }
-  .opening.on .op-scene{animation:opScene .5s ease both;}
+  .opening.on .op-scene{animation:opScene .55s ease both;}
   .env{
     position:relative;
     width:min(300px,74vw);height:min(192px,47.5vw);
@@ -822,7 +834,7 @@
     box-shadow:0 26px 40px -34px rgba(30,41,59,.5);
   }
   .env-card{
-    position:absolute;left:7%;bottom:6%;width:86%;height:130%;z-index:2;
+    position:absolute;left:7%;bottom:6%;width:86%;height:130%;z-index:3;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
     padding:20px 12px 0;
     background:linear-gradient(180deg,#FFFFFF 0%,#FCFDFF 100%);
@@ -830,13 +842,13 @@
     box-shadow:0 20px 32px -26px rgba(30,41,59,.5);
     opacity:0;transform:translateY(16%) scale(.975);
   }
-  .opening.on .env-card{animation:opCard .62s cubic-bezier(.22,.68,.24,1) .38s both;}
+  .opening.on .env-card{animation:opCard 1.05s cubic-bezier(.2,.72,.24,1) 1.05s both;}
   .env-kicker{font-size:7.5px;font-weight:700;letter-spacing:.3em;color:#9AA9BC;text-transform:uppercase;}
   .env-script{font-family:'Great Vibes',cursive;font-size:33px;line-height:1.05;color:var(--ink);margin-top:7px;}
   .env-display{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15.5px;letter-spacing:.02em;color:var(--ink);margin-top:1px;}
   .env-date{margin-top:10px;font-size:7.5px;letter-spacing:.26em;color:#A7B5C6;}
   .env-pocket{
-    position:absolute;left:0;bottom:0;width:100%;height:46%;z-index:3;
+    position:absolute;left:0;bottom:0;width:100%;height:46%;z-index:4;
     background:linear-gradient(180deg,#F8FBFF 0%,#EEF5FD 100%);
     border:1px solid #DFE9F6;border-top:1px solid #E6EFF9;
     border-radius:0 0 11px 11px;
@@ -854,7 +866,12 @@
     transform-origin:top center;
     box-shadow:0 10px 18px -16px rgba(30,41,59,.4);
   }
-  .opening.on .env-flap{animation:opFlap .58s cubic-bezier(.36,.06,.24,1) .2s both;}
+  /* 플랩은 열리는 동안에만 카드 앞(z4)에 있고, 거의 모서리를 지나는 순간 카드 뒤(z1)로 내려간다.
+     z-index는 step-end로 끊어서 전환해 모바일 Safari에서도 레이어가 튀지 않게 한다. */
+  .opening.on .env-flap{
+    animation:opFlap .92s cubic-bezier(.33,.05,.35,1) .42s both,
+              opFlapZ .92s step-end .42s both;
+  }
   .env-seal{
     position:absolute;left:50%;top:57%;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:5;
     display:flex;align-items:center;justify-content:center;
@@ -865,12 +882,36 @@
     font-family:'Great Vibes',cursive;font-size:24px;line-height:1;color:#5B7FA8;
     padding-bottom:2px;
   }
-  .opening.on .env-seal{animation:opSeal .5s ease .18s both;}
+  .opening.on .env-seal{animation:opSeal .42s ease .15s both;}
   .op-skip{font-size:9px;letter-spacing:.18em;color:#AAB8C9;text-transform:uppercase;}
+
+  /* ---------- BGM toggle + hidden YouTube player ---------- */
+  .topbar-act{display:flex;align-items:center;gap:6px;flex:none;}
+  .bgm-btn{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:6px 10px 6px 9px;border-radius:99px;
+    background:var(--white);color:var(--muted);
+    border:1px solid var(--line);
+    font-size:10.5px;font-weight:700;letter-spacing:.04em;
+    white-space:nowrap;cursor:pointer;
+    transition:color .22s ease,background .22s ease,border-color .22s ease;
+  }
+  .bgm-btn .ico{font-size:11.5px;line-height:1;display:inline-block;transform-origin:center;}
+  .bgm-btn .lbl{letter-spacing:.1em;}
+  .bgm-btn.on{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-line);}
+  .bgm-btn.on .ico{animation:bgmPulse 2.6s ease-in-out infinite;}
+  @keyframes bgmPulse{0%,100%{opacity:.5;transform:scale(.94);}50%{opacity:1;transform:scale(1.08);}}
+  @media (max-width:359px){ .bgm-btn .lbl{display:none;} }
+  .bgm-host{
+    position:fixed;left:0;top:0;width:1px;height:1px;
+    opacity:0;pointer-events:none;overflow:hidden;z-index:1;
+  }
+  .bgm-host iframe{width:1px !important;height:1px !important;border:0 !important;}
   @keyframes opScene{from{opacity:0;transform:translateY(calc(-3vh + 12px)) scale(.99);}to{opacity:1;transform:translateY(-3vh) scale(1);}}
   @keyframes opFlap{from{transform:rotateX(0deg);}to{transform:rotateX(-168deg);}}
+  @keyframes opFlapZ{0%,45%{z-index:4;}45.01%,100%{z-index:1;}}
   @keyframes opSeal{0%{opacity:1;transform:scale(1);}55%{opacity:.75;transform:scale(.96);}100%{opacity:0;transform:scale(.8);}}
-  @keyframes opCard{from{opacity:0;transform:translateY(16%) scale(.975);}60%{opacity:1;}to{opacity:1;transform:translateY(-7%) scale(1);}}
+  @keyframes opCard{0%{opacity:0;transform:translateY(15%) scale(.972);}45%{opacity:1;}100%{opacity:1;transform:translateY(-8%) scale(1);}}
   @keyframes opOut{to{opacity:0;}}
   @keyframes opFailsafe{to{opacity:0;visibility:hidden;pointer-events:none;}}
   @media (prefers-reduced-motion:no-preference){
@@ -917,7 +958,7 @@
 
   var started = (window.performance && performance.now) ? performance.now() : 0;
   var done = false;
-  var tEnd = window.setTimeout(finish, 1500);
+  var tEnd = window.setTimeout(finish, 3150);  // 실링 .15s → 플랩 1.34s → 카드 2.10s → 페이드 3.15s
 
   ov.classList.add('on');
 
@@ -933,17 +974,26 @@
     var host = ov;
     window.setTimeout(function () {
       if (host && host.parentNode) host.parentNode.removeChild(host);
-    }, 480);
+    }, 680);
   }
 
   function early() {
     var now = (window.performance && performance.now) ? performance.now() : started + 999;
-    return (now - started) < 380;
+    return (now - started) < 500;
+  }
+  function bgmWake() {
+    try { if (window.HBD_BGM && window.HBD_BGM.start) window.HBD_BGM.start(); } catch (err) {}
   }
   function onTap() { if (early()) return; finish(); }
-  function onKey(e) { if (e.key === 'Tab' || early()) return; finish(); }
+  function onKey(e) { if (e.key === 'Tab' || early()) return; bgmWake(); finish(); }
 
-  ov.addEventListener('click', function (e) { if (early()) return; e.preventDefault(); finish(); });
+  // 탭/클릭 = 오프닝 스킵 + BGM 재생 트리거 (iOS Safari는 사용자 제스처 안에서만 소리 재생 허용)
+  ov.addEventListener('click', function (e) {
+    bgmWake();
+    if (early()) return;
+    e.preventDefault();
+    finish();
+  });
   window.addEventListener('keydown', onKey, true);
   window.addEventListener('pointerdown', onTap, true);
   window.addEventListener('touchstart', onTap, true);
@@ -952,11 +1002,135 @@
 })();
 </script>
 
+<!-- ============ BGM: JANG HANEUM - Topic · 'After the dream' (공식 음원) ============ -->
+<div class="bgm-host" aria-hidden="true"><div id="ytBgm"></div></div>
+<script src="https://www.youtube.com/iframe_api" async></script>
+<script>
+(function () {
+  var VIDEO_ID = '2iJ_tbRQwIw';   // JANG HANEUM - Topic · After the dream (2ND EP [DAYDREAM] Track 08)
+  var VOLUME   = 42;
+
+  var btn = document.getElementById('bgmBtn');
+  var apiReady = false;
+  var player   = null;
+  var want     = false;   // 사용자가 켜기를 바라는 상태
+  var on       = false;   // 실제로 소리가 난 상태
+  var watchdog = null;
+
+  function paint() {
+    if (!btn) return;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+  }
+
+  function build() {
+    if (player || !apiReady || !window.YT || !window.YT.Player) return;
+    if (!document.getElementById('ytBgm')) return;
+    player = new window.YT.Player('ytBgm', {
+      videoId: VIDEO_ID,
+      host: 'https://www.youtube-nocookie.com',
+      playerVars: {
+        playsinline: 1,
+        controls: 0,
+        loop: 1,
+        playlist: VIDEO_ID,
+        rel: 0,
+        fs: 0,
+        disablekb: 1,
+        iv_load_policy: 3,
+        modestbranding: 1,
+        origin: location.origin
+      },
+      events: {
+        onReady: function (e) {
+          try { e.target.setVolume(VOLUME); } catch (err) {}
+          if (want) playNow();
+        },
+        onStateChange: function (e) {
+          if (e.data === 1) {                       // playing
+            var muted = false;
+            try { muted = player.isMuted(); } catch (err) {}
+            if (!muted) { on = true; want = true; paint(); }
+          } else if (e.data === 2) {                // paused
+            on = false; want = false; paint();
+          } else if (e.data === 0) {                // ended (loop 보정)
+            try { player.seekTo(0); player.playVideo(); } catch (err) {}
+          }
+        },
+        onError: function () {
+          on = false; want = false; paint();
+          if (btn) btn.title = 'BGM을 불러오지 못했어요';
+        }
+      }
+    });
+  }
+
+  function playNow() {
+    if (!player || !player.unMute) { build(); return; }
+    try {
+      player.unMute();
+      player.setVolume(VOLUME);
+      player.playVideo();
+    } catch (err) {}
+    window.clearTimeout(watchdog);
+    watchdog = window.setTimeout(function () {
+      var s = -1;
+      try { s = player.getPlayerState(); } catch (err) {}
+      if (s === -1 || s === 5) { on = false; want = false; paint(); }   // 재생 시작 실패 → UI 되돌림
+    }, 3000);
+  }
+
+  function start() {
+    want = true; on = true; paint();          // 즉시 피드백
+    if (apiReady) { build(); playNow(); }
+    else { setTimeout(function () { if (want) { build(); playNow(); } }, 400); }
+  }
+
+  function stop() {
+    want = false; on = false; paint();
+    window.clearTimeout(watchdog);
+    try { player.pauseVideo(); } catch (err) {}
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (on) stop(); else start();
+    });
+  }
+
+  window.HBD_BGM = {
+    start: start,
+    stop: stop,
+    isOn: function () { return on; }
+  };
+
+  window.onYouTubeIframeAPIReady = function () {
+    apiReady = true;
+    build();
+    if (want) playNow();
+  };
+
+  // API 스크립트가 늦거나 막혔을 때 한 번 더 시도
+  window.setTimeout(function () {
+    if (!apiReady && window.YT && window.YT.Player) {
+      apiReady = true; build(); if (want) playNow();
+    }
+  }, 4000);
+})();
+</script>
+
 <div class="shell" id="top">
 
   <div class="topbar">
     <div class="mark"><span class="diamond"></span>HANEUM'S BIRTHDAY DREAM</div>
-    <a class="mini-book book-link" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">예매하기 <span aria-hidden="true">↗</span></a>
+    <div class="topbar-act">
+      <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+        <span class="ico" aria-hidden="true">♪</span><span class="lbl">BGM</span>
+      </button>
+      <a class="mini-book book-link" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">예매하기 <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 
   <!-- ================= HERO / INVITATION ================= -->
@@ -1022,10 +1196,10 @@
           큐브컨벤션센터 CCC스테이지
           <span class="sm">서울 마포구 상암산로 34</span>
           <span class="maps">
-            <a class="map-btn naver" href="https://map.naver.com/p/search/%ED%81%90%EB%B8%8C%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0%20%EC%83%81%EC%95%94%EC%82%B0%EB%A1%9C%2034" target="_blank" rel="noopener">
+            <a class="map-btn naver" href="https://map.naver.com/p/search/%ED%81%90%EB%B8%8C%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0%20%EC%83%81%EC%95%94%EC%82%B0%EB%A1%9C%2034" data-app="nmap://place?lat=37.5762103&amp;lng=126.8892405&amp;name=%ED%81%90%EB%B8%8C%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0%20CCC%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80&amp;appname=haneum.birthdaydream" target="_blank" rel="noopener">
               <span class="dot" aria-hidden="true"></span>네이버 지도 <span class="out" aria-hidden="true">↗</span>
             </a>
-            <a class="map-btn kakao" href="https://map.kakao.com/link/search/%ED%81%90%EB%B8%8C%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0%20%EC%83%81%EC%95%94%EC%82%B0%EB%A1%9C%2034" target="_blank" rel="noopener">
+            <a class="map-btn kakao" href="https://map.kakao.com/link/search/%ED%81%90%EB%B8%8C%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0%20%EC%83%81%EC%95%94%EC%82%B0%EB%A1%9C%2034" data-app="kakaomap://place?id=1727426605" target="_blank" rel="noopener">
               <span class="dot" aria-hidden="true"></span>카카오맵 <span class="out" aria-hidden="true">↗</span>
             </a>
           </span>
@@ -1120,7 +1294,6 @@
   <section class="sec" id="singalong">
     <div class="sec-head">
       <span class="kicker">02 · Sing Along</span>
-      <h2>After the Dream 떼창 가사</h2>
     </div>
 
     <article class="lyrics">
@@ -1155,7 +1328,20 @@
       </div>
       <div class="lyrics-foot">
         <span>가사 · 장한음 (JANG HANEUM) · ES NATION</span>
-        <a class="lyrics-am" href="https://music.apple.com/kr/song/after-the-dream/1888138287" target="_blank" rel="noopener"><span class="note" aria-hidden="true">♪</span>Apple Music에서 듣기 <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="listen">
+          <a class="listen-btn am" href="https://music.apple.com/kr/song/after-the-dream/1888138287" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>Apple Music
+          </a>
+          <a class="listen-btn melon" href="https://www.melon.com/song/detail.htm?songId=601671501" data-app-ios="meloniphone://S5002/command=songDetail&amp;param1=601671501" data-app-android="melonapp://details/song/601671501" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>멜론
+          </a>
+          <a class="listen-btn genie" href="https://www.genie.co.kr/detail/songInfo?xgnm=114457648" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>지니
+          </a>
+          <a class="listen-btn ytm" href="https://music.youtube.com/watch?v=2iJ_tbRQwIw" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>YouTube Music
+          </a>
+        </div>
       </div>
     </article>
 
@@ -1460,6 +1646,52 @@
     for (var i = 0; i < links.length; i++) {
       links[i].setAttribute('href', MOBILE_BOOK);
       links[i].setAttribute('data-book', 'mobile');
+    }
+  })();
+
+  /* ---------- 앱 연결: 지도·음악 앱 스킴 우선, 앱 미설치면 웹으로 ---------- */
+  (function () {
+    var ua = navigator.userAgent;
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/i.test(ua);
+    var isMobile = isIOS || isAndroid || /Windows Phone|Mobile/i.test(ua);
+    if (!isMobile) return;   // 데스크톱은 기존 웹 URL을 새 탭으로 그대로 연다
+
+    var links = document.querySelectorAll('a[data-app], a[data-app-ios], a[data-app-android]');
+    if (!links.length) return;
+
+    var timer = null;
+    function cancel() { if (timer) { window.clearTimeout(timer); timer = null; } }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) cancel();   // 앱이 열렸다 → fallback 취소
+    });
+    window.addEventListener('pagehide', cancel);
+
+    for (var i = 0; i < links.length; i++) {
+      (function (a) {
+        a.addEventListener('click', function (ev) {
+          var scheme = (isIOS && a.getAttribute('data-app-ios')) ||
+                       (isAndroid && a.getAttribute('data-app-android')) ||
+                       a.getAttribute('data-app');
+          var web = a.getAttribute('href');
+          if (!scheme) return;             // 해당 플랫폼 스킴이 없으면 웹으로
+          if (!web || web.charAt(0) === '#') return;
+          ev.preventDefault();
+          cancel();
+          timer = window.setTimeout(function () {
+            timer = null;
+            if (document.hidden) return;   // 이미 앱으로 전환됨
+            window.location.href = web;    // 900ms 안에 전환 없으면 → 앱 미설치
+          }, 900);
+          try {
+            window.location.href = scheme;
+          } catch (err) {
+            cancel();
+            window.location.href = web;
+          }
+        });
+      })(links[i]);
     }
   })();
 
