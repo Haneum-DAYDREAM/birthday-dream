@@ -516,13 +516,6 @@
   .buy .arrow{color:var(--blue);}
 
   /* ---------- lyrics ---------- */
-  .badge{
-    display:inline-flex;align-items:center;gap:6px;
-    padding:5px 10px;border-radius:99px;
-    background:var(--blue-soft);color:var(--blue);
-    border:1px solid var(--blue-line);
-    font-size:10.5px;font-weight:700;letter-spacing:0;
-  }
   .lyrics{
     margin-top:14px;
     border:1px solid var(--line);border-radius:var(--radius);
@@ -559,9 +552,23 @@
   }
   .lyrics-body p:last-child{margin-bottom:16px;}
   .lyrics-foot{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;
     padding:0 16px 14px;
     font-size:10px;color:#94A3B8;letter-spacing:0;
   }
+  .lyrics-foot > span{min-width:0;}
+  .lyrics-am{
+    display:inline-flex;align-items:center;gap:5px;flex:none;
+    padding:5px 9px;border-radius:99px;
+    border:1px solid var(--line);background:#FFFFFF;
+    color:#475569;font-size:10px;font-weight:700;letter-spacing:-0.01em;
+    white-space:nowrap;
+    box-shadow:0 1px 2px rgba(30,41,59,.03);
+    transition:border-color .18s ease, color .18s ease;
+  }
+  .lyrics-am:hover{border-color:var(--blue-line);color:var(--blue);}
+  .lyrics-am .note{font-size:11px;line-height:1;color:#7C93AE;}
+  .lyrics-am .arrow{color:var(--blue);font-size:10px;}
 
   /* ---------- fanchant ---------- */
   .fc-title{
@@ -787,6 +794,90 @@
   @media (min-width:640px){ .dock{display:none;} }
   @media (max-width:639px){ .footer{padding-bottom:calc(30px + 68px + env(safe-area-inset-bottom));} }
 
+  /* ---------- opening envelope ---------- */
+  .opening{
+    position:fixed;inset:0;z-index:300;
+    display:none;align-items:center;justify-content:center;
+    background:radial-gradient(88% 58% at 50% 40%, #FFFFFF 0%, #F5F9FF 48%, #EAF2FB 100%);
+  }
+  .opening.on{
+    display:flex;
+    animation:opFailsafe .01s linear 2.6s forwards;
+  }
+  .opening.out{animation:opOut .42s ease forwards;}
+  .op-scene{
+    display:flex;flex-direction:column;align-items:center;gap:24px;
+    transform:translateY(-3vh);
+  }
+  .opening.on .op-scene{animation:opScene .5s ease both;}
+  .env{
+    position:relative;
+    width:min(300px,74vw);height:min(192px,47.5vw);
+    perspective:900px;
+  }
+  .env-base{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,#FBFDFF 0%,#F4F9FF 100%);
+    border:1px solid #DFE9F6;border-radius:11px;
+    box-shadow:0 26px 40px -34px rgba(30,41,59,.5);
+  }
+  .env-card{
+    position:absolute;left:7%;bottom:6%;width:86%;height:86%;z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FCFDFF 100%);
+    border:1px solid #E7EFF9;border-radius:11px;
+    box-shadow:0 20px 32px -26px rgba(30,41,59,.5);
+    opacity:0;transform:translateY(16%) scale(.975);
+  }
+  .opening.on .env-card{animation:opCard .62s cubic-bezier(.22,.68,.24,1) .38s both;}
+  .env-kicker{font-size:7.5px;font-weight:700;letter-spacing:.3em;color:#9AA9BC;text-transform:uppercase;}
+  .env-script{font-family:'Great Vibes',cursive;font-size:33px;line-height:1.05;color:var(--ink);margin-top:7px;}
+  .env-display{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:15.5px;letter-spacing:.02em;color:var(--ink);margin-top:1px;}
+  .env-date{margin-top:10px;font-size:7.5px;letter-spacing:.26em;color:#A7B5C6;}
+  .env-pocket{
+    position:absolute;left:0;bottom:0;width:100%;height:46%;z-index:3;
+    background:linear-gradient(180deg,#F8FBFF 0%,#EEF5FD 100%);
+    border:1px solid #DFE9F6;border-top:1px solid #E6EFF9;
+    border-radius:0 0 11px 11px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 -8px 16px -14px rgba(30,41,59,.32);
+  }
+  .env-pocket::before{
+    content:"";position:absolute;inset:0;border-radius:0 0 10px 10px;
+    background:linear-gradient(150deg, rgba(226,238,251,.8), rgba(255,255,255,0) 58%);
+  }
+  .env-flap{
+    position:absolute;left:0;top:0;width:100%;height:60%;z-index:4;
+    background:linear-gradient(168deg,#FFFFFF 0%,#F2F8FE 62%,#E9F1FB 100%);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    border-radius:11px 11px 0 0;
+    transform-origin:top center;
+    box-shadow:0 10px 18px -16px rgba(30,41,59,.4);
+  }
+  .opening.on .env-flap{animation:opFlap .58s cubic-bezier(.36,.06,.24,1) .2s both;}
+  .env-seal{
+    position:absolute;left:50%;top:57%;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:5;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    background:radial-gradient(circle at 34% 28%, #FFFFFF 0%, #EAF2FB 42%, #D3E3F6 100%);
+    border:1px solid #C7DAEF;
+    box-shadow:0 8px 16px -10px rgba(30,41,59,.45), inset 0 0 0 3px rgba(255,255,255,.72);
+    font-family:'Great Vibes',cursive;font-size:24px;line-height:1;color:#5B7FA8;
+    padding-bottom:2px;
+  }
+  .opening.on .env-seal{animation:opSeal .5s ease .18s both;}
+  .op-skip{font-size:9px;letter-spacing:.18em;color:#AAB8C9;text-transform:uppercase;}
+  @keyframes opScene{from{opacity:0;transform:translateY(calc(-3vh + 12px)) scale(.99);}to{opacity:1;transform:translateY(-3vh) scale(1);}}
+  @keyframes opFlap{from{transform:rotateX(0deg);}to{transform:rotateX(-168deg);}}
+  @keyframes opSeal{0%{opacity:1;transform:scale(1);}55%{opacity:.75;transform:scale(.96);}100%{opacity:0;transform:scale(.8);}}
+  @keyframes opCard{from{opacity:0;transform:translateY(16%) scale(.975);}60%{opacity:1;}to{opacity:1;transform:translateY(-7%) scale(1);}}
+  @keyframes opOut{to{opacity:0;}}
+  @keyframes opFailsafe{to{opacity:0;visibility:hidden;pointer-events:none;}}
+  @media (prefers-reduced-motion:no-preference){
+    .hero .poster{animation:opRise .8s cubic-bezier(.22,.68,.24,1) .05s both;}
+    .hero .invite{animation:opRise .8s cubic-bezier(.22,.68,.24,1) .18s both;}
+    @keyframes opRise{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
@@ -794,6 +885,71 @@
 </style>
 </head>
 <body>
+
+<!-- opening envelope (auto-plays once per page load, tap/scroll to skip) -->
+<div class="opening" id="opening" aria-hidden="true">
+  <div class="op-scene">
+    <div class="env">
+      <div class="env-base"></div>
+      <div class="env-card">
+        <span class="env-kicker">You are invited to</span>
+        <span class="env-script">Haneum's</span>
+        <span class="env-display">Birthday Dream</span>
+        <span class="env-date">2026.12.20</span>
+      </div>
+      <div class="env-pocket"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">H</div>
+    </div>
+    <p class="op-skip">tap to skip</p>
+  </div>
+</div>
+<script>
+(function () {
+  var ov = document.getElementById('opening');
+  if (!ov) return;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq && mq.matches) {
+    if (ov.parentNode) ov.parentNode.removeChild(ov);
+    return;
+  }
+
+  var started = (window.performance && performance.now) ? performance.now() : 0;
+  var done = false;
+  var tEnd = window.setTimeout(finish, 1500);
+
+  ov.classList.add('on');
+
+  function finish() {
+    if (done) return;
+    done = true;
+    window.clearTimeout(tEnd);
+    window.removeEventListener('keydown', onKey, true);
+    window.removeEventListener('pointerdown', onTap, true);
+    window.removeEventListener('touchstart', onTap, true);
+    window.removeEventListener('wheel', onTap, true);
+    ov.classList.add('out');
+    var host = ov;
+    window.setTimeout(function () {
+      if (host && host.parentNode) host.parentNode.removeChild(host);
+    }, 480);
+  }
+
+  function early() {
+    var now = (window.performance && performance.now) ? performance.now() : started + 999;
+    return (now - started) < 380;
+  }
+  function onTap() { if (early()) return; finish(); }
+  function onKey(e) { if (e.key === 'Tab' || early()) return; finish(); }
+
+  ov.addEventListener('click', function (e) { if (early()) return; e.preventDefault(); finish(); });
+  window.addEventListener('keydown', onKey, true);
+  window.addEventListener('pointerdown', onTap, true);
+  window.addEventListener('touchstart', onTap, true);
+  window.addEventListener('wheel', onTap, true);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) finish(); });
+})();
+</script>
 
 <div class="shell" id="top">
 
@@ -966,8 +1122,6 @@
       <h2>After the Dream 떼창 가사</h2>
     </div>
 
-    <span class="badge">12.20 함께 부르는 곡</span>
-
     <article class="lyrics">
       <div class="lyrics-head">
         <div class="t"><small>LYRICS</small>After the Dream</div>
@@ -998,7 +1152,10 @@
 너의 진심을 꺼내지 않아도 돼
 너는 그저 홀로 네 안에 불씰 밝혀내</p>
       </div>
-      <div class="lyrics-foot">가사 · 장한음 (JANG HANEUM) · ES NATION</div>
+      <div class="lyrics-foot">
+        <span>가사 · 장한음 (JANG HANEUM) · ES NATION</span>
+        <a class="lyrics-am" href="https://music.apple.com/kr/song/after-the-dream/1888138287" target="_blank" rel="noopener"><span class="note" aria-hidden="true">♪</span>Apple Music에서 듣기 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
     </article>
 
     <div class="fc-title">
@@ -1079,7 +1236,7 @@
   <section class="sec" id="albums">
     <div class="sec-head">
       <span class="kicker">03 · Discography</span>
-      <h2>공식 유튜브 앨범 모아보기</h2>
+      <h2>앨범 모아보기</h2>
     </div>
 
     <ol class="timeline">
@@ -1104,12 +1261,12 @@
         </a>
       </li>
       <li class="tl-item">
-        <a href="https://www.youtube.com/watch?v=85lziDBAIeM" target="_blank" rel="noopener">
+        <a href="https://www.youtube.com/playlist?list=OLAK5uy_nPzpgtKlIZdrM-PErya3iyTSRDuYfDiRE" target="_blank" rel="noopener">
           <span class="cover"><img src="assets/album_omnibus.jpg" width="480" height="480" alt="4TH DIGITAL SINGLE [Omnibus] 앨범 커버" loading="lazy" /></span>
           <span class="meta">
             <span class="line"><span class="date">2025.10.28</span><span class="type">4TH DIGITAL SINGLE</span></span>
             <span class="name">Omnibus</span>
-            <span class="go">공식 라이브 클립 <span aria-hidden="true">↗</span></span>
+            <span class="go">공식 재생목록 <span aria-hidden="true">↗</span></span>
           </span>
         </a>
       </li>
@@ -1134,12 +1291,12 @@
         </a>
       </li>
       <li class="tl-item">
-        <a href="https://www.youtube.com/watch?v=1DkhgToJ7-0" target="_blank" rel="noopener">
+        <a href="https://www.youtube.com/playlist?list=PL5kzEmOHM0D7A38LrJbEVIYPvo8JPBsIX" target="_blank" rel="noopener">
           <span class="cover"><img src="assets/album_florist.jpg" width="480" height="480" alt="2ND DIGITAL SINGLE [Florist] 앨범 커버" loading="lazy" /></span>
           <span class="meta">
             <span class="line"><span class="date">2024.03.27</span><span class="type">2ND DIGITAL SINGLE</span></span>
             <span class="name">Florist</span>
-            <span class="go">공식 MV <span aria-hidden="true">↗</span></span>
+            <span class="go">공식 재생목록 <span aria-hidden="true">↗</span></span>
           </span>
         </a>
       </li>
@@ -1155,9 +1312,6 @@
       </li>
     </ol>
 
-    <a class="btn btn-outline" href="https://www.youtube.com/playlist?list=PL5kzEmOHM0D6-dcNLzChyWARz06_h8O5O" target="_blank" rel="noopener">
-      공식 유튜브 전체 앨범 모아보기 <span class="arrow" aria-hidden="true">↗</span>
-    </a>
   </section>
 
   <footer class="footer">
