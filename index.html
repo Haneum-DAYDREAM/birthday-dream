@@ -1637,9 +1637,9 @@
 
   /* 눈송이 스프라이트 — 반딧불이처럼 뭉근한 원형 점 대신,
      섬세한 6각 눈 결정을 얇은 선으로 직접 그려 오프스크린 캔버스에 캐싱한다.
-     옅은 아이스블루(#93C5FD·#BFDBFE) 선을 조금 넓게 깔고 그 위에 흰 선(#FFFFFF)을
-     얹어 '파란 테두리 + 흰 심지'를 만든다 — 흰 배경에서도 윤곽이 읽히고,
-     색이 있는 배경에서는 흰 심지가 결정처럼 반짝인다. */
+     아주 연한 실버블루(#BFDBFE·#DBEAFE) 선을 얇게 깔고 그 위에 부드러운 흰 선을
+     얹어 '옅은 테두리 + 흰 심지'를 만든다 — 흰 배경이나 사진 위에서도 튀지 않고
+     수채화처럼 여리게 번지며, 색이 있는 배경에서는 흰 심지가 결정처럼 반짝인다. */
   var CR = 128;                    // 스프라이트 해상도 (화면에는 6~20px로 그려짐)
 
   /* 6개 가지 + V자 곁가지 선분 목록. shape 3은 곁가지 없는 작은 얼음 별. */
@@ -1691,21 +1691,25 @@
     var seg = flakeSegments(R, shape);
     g.lineCap = 'round';
     g.lineJoin = 'round';
-    g.strokeStyle = blue;                     // 1) 옅은 아이스블루 테두리
-    g.lineWidth = 8.6;
+    g.strokeStyle = blue;                     // 1) 아주 옅은 실버블루 테두리
+    g.lineWidth = 5.8;                        // 얇고 부드럽게 (기존 8.6)
+    g.shadowColor = 'rgba(191,219,254,.45)';  // 살짝 번지는 수채화 느낌
+    g.shadowBlur = 4;
     strokeFlake(g, R, shape, seg);
-    g.strokeStyle = core;                     // 2) 흰 심지
-    g.lineWidth = 3.9;
+    g.shadowColor = 'rgba(0,0,0,0)';
+    g.shadowBlur = 0;
+    g.strokeStyle = core;                     // 2) 부드러운 흰 심지
+    g.lineWidth = 3.0;                        // 가늘고 섬세하게 (기존 3.9)
     strokeFlake(g, R, shape, seg);
     return c;
   }
 
   var SP = [
-    crystal(0, 'rgba(147,197,253,.98)', 'rgba(255,255,255,1)'),    // 기본 결정 · #93C5FD
-    crystal(1, 'rgba(147,197,253,.98)', 'rgba(255,255,255,1)'),    // 잎눈 결정 · #93C5FD
-    crystal(2, 'rgba(191,219,254,1)', 'rgba(255,255,255,1)'),      // 별 결정 · #BFDBFE
-    crystal(1, 'rgba(191,219,254,1)', 'rgba(255,255,255,.96)'),    // 잎눈 결정 · #BFDBFE
-    crystal(3, 'rgba(191,219,254,1)', 'rgba(255,255,255,1)')       // 작은 얼음 별 · #BFDBFE
+    crystal(0, 'rgba(191,219,254,.30)', 'rgba(255,255,255,.85)'),  // 기본 결정 · #BFDBFE
+    crystal(1, 'rgba(191,219,254,.28)', 'rgba(255,255,255,.85)'),  // 잎눈 결정 · #BFDBFE
+    crystal(2, 'rgba(219,234,254,.35)', 'rgba(255,255,255,.85)'),  // 별 결정 · #DBEAFE
+    crystal(1, 'rgba(219,234,254,.32)', 'rgba(255,255,255,.82)'),  // 잎눈 결정 · #DBEAFE
+    crystal(3, 'rgba(219,234,254,.35)', 'rgba(255,255,255,.85)')   // 작은 얼음 별 · #DBEAFE
   ];
   function pickSprite() {
     var p = Math.random();
@@ -1727,7 +1731,7 @@
       swayA: rnd(6, 18),              // 좌우 살랑임 폭
       swayF: rnd(0.00035, 0.0010),    // 주기 약 6~18초
       phase: rnd(0, Math.PI * 2),
-      alpha: rnd(0.40, 0.78),
+      alpha: rnd(0.30, 0.62),         // 한 톤 더 은은하게
       rot: rnd(0, Math.PI * 2),
       vr: rnd(-0.42, 0.42),           // rad/s — 아주 천천히 회전(최대 ~24°/s)
       sp: sp
