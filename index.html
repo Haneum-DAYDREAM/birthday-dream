@@ -2311,6 +2311,21 @@
   var st = null;
   var timers = [], intervals = [];
 
+  /* 결과 카드 캐시 — iOS Safari 는 클릭 제스처 안에서 비동기 대기 없이
+     navigator.share 를 불러야 하므로 결과 확정 시점(showResult)에 미리 만들어 둔다. */
+  var CARD_FILE_NAME = 'haneum-rps-result.png';
+  var cachedCardBlob = null;
+  var cachedCardFile = null;
+  var cardBuildPromise = null;
+  var cardBuildToken = 0;
+
+  function clearCardCache() {
+    cardBuildToken++;
+    cachedCardBlob = null;
+    cachedCardFile = null;
+    cardBuildPromise = null;
+  }
+
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function stopAll() {
     timers.forEach(clearTimeout); timers = [];
@@ -2363,6 +2378,7 @@
 
   function newGame(total) {
     stopAll();
+    clearCardCache();
     var n = total || (st && st.total) || MAX;
     st = { total: n, round: 1, wins: 0, losses: 0, ties: 0, hist: [], pocas: [], locked: false, over: false };
     clearFx();
@@ -2515,6 +2531,9 @@
 
     el.play.hidden = true;
     el.over.classList.add('show');
+
+    /* 공유 시트를 위해 카드 PNG/File 을 미리 캐시해 둔다 */
+    prepareResultCardCache();
   }
 
   /* ---------- 결과 이미지 (canvas) ---------- */
@@ -2702,8 +2721,8 @@
     return cv;
   }
 
-  /* 결과 카드 PNG 생성 + 즉시 다운로드 */
-  function downloadCard() {
+  /* 결과 카드 PNG Blob 생성 */
+  function renderCardBlob() {
     return new Promise(function (resolve, reject) {
       var kinds = [];
       st.pocas.forEach(function (k) { if (kinds.indexOf(k) < 0) kinds.push(k); });
@@ -2720,19 +2739,75 @@
           if (!cv || !cv.toBlob) { reject(new Error('canvas unavailable')); return; }
           cv.toBlob(function (blob) {
             if (!blob) { reject(new Error('blob failed')); return; }
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = 'haneum-rps-result.png';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-            resolve(true);
+            resolve(blob);
           }, 'image/png');
         })
         .catch(reject);
     });
+  }
+
+  function blobToFile(blob) {
+    if (!blob) return null;
+    try {
+      return new File([blob], CARD_FILE_NAME, { type: 'image/png' });
+    } catch (e) {
+      return null;   /* File 생성자를 못 쓰는 브라우저 */
+    }
+  }
+
+  /* 결과 확정 시 미리 카드 Blob·File 을 만들어 캐시한다 */
+  function prepareResultCardCache() {
+    clearCardCache();
+    var token = cardBuildToken;
+    cardBuildPromise = renderCardBlob().then(function (blob) {
+      if (token !== cardBuildToken) return null;   /* 그 사이 새 판이 시작됐으면 버린다 */
+      cachedCardBlob = blob;
+      cachedCardFile = blobToFile(blob);
+      cardBuildPromise = null;
+      return blob;
+    }).catch(function () {
+      if (token === cardBuildToken) {
+        cachedCardBlob = null;
+        cachedCardFile = null;
+        cardBuildPromise = null;
+      }
+      return null;
+    });
+    return cardBuildPromise;
+  }
+
+  function ensureCardBlob() {
+    if (cachedCardBlob) return Promise.resolve(cachedCardBlob);
+    if (cardBuildPromise) return cardBuildPromise.then(function () { return cachedCardBlob; });
+    return prepareResultCardCache().then(function () { return cachedCardBlob; });
+  }
+
+  function ensureCardFile() {
+    if (cachedCardFile) return Promise.resolve(cachedCardFile);
+    if (cardBuildPromise) return cardBuildPromise.then(function () { return cachedCardFile; });
+    return ensureCardBlob().then(function () { return cachedCardFile || blobToFile(cachedCardBlob); });
+  }
+
+  function saveCardBlob(blob) {
+    return new Promise(function (resolve, reject) {
+      if (!blob) { reject(new Error('blob failed')); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = CARD_FILE_NAME;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      resolve(true);
+    });
+  }
+
+  /* 결과 카드 PNG 생성 + 즉시 다운로드 (캐시가 있으면 재사용) */
+  function downloadCard() {
+    return ensureCardBlob()
+      .then(function (blob) { return blob || renderCardBlob(); })
+      .then(saveCardBlob);
   }
 
   var toastTimer = null;
@@ -2762,11 +2837,24 @@
     });
   });
 
-  /* X 공유: 이미지 먼저 저장 -> 토스트 안내 -> 트윗 작성창 열기 */
-  el.tweet.addEventListener('click', function (ev) {
-    ev.preventDefault();
-    if (!st || !st.over) return;
+  /* ---------- X 공유: iOS 기본 공유 시트(Web Share) 우선 ---------- */
+  function tweetTextWithUrl() {
+    return tweetText() + '\n' + SITE;
+  }
 
+  /* 파일 공유(Web Share Level 2) 지원 여부 — 판정은 한 번만 */
+  var canShareFiles = (function () {
+    try {
+      if (!navigator || typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') return false;
+      var probe = blobToFile(new Blob([''], { type: 'image/png' }));
+      return !!(probe && navigator.canShare({ files: [probe] }));
+    } catch (e) {
+      return false;
+    }
+  })();
+
+  /* 미지원 환경(PC 데스크톱 등): 결과 이미지 저장 -> 안내 -> X 작성창 열기 */
+  function fallbackTweetShare() {
     var url = tweetUrl();
     var win = null;
     try { win = window.open('', '_blank'); } catch (e) { win = null; }
@@ -2780,6 +2868,43 @@
       if (win && !win.closed) win.location.href = url;
       else window.open(url, '_blank', 'noopener');
     });
+  }
+
+  var sharing = false;
+
+  /* 기본 공유 시트에 카드 파일과 글을 넘긴다 (클릭 제스처 안에서 즉시 호출) */
+  function shareToSystemSheet(file) {
+    if (!file) { sharing = false; fallbackTweetShare(); return; }
+    try {
+      navigator.share({ files: [file], text: tweetTextWithUrl() }).then(function () {
+        sharing = false;
+        showToast('📸 공유가 완료되었어요!', 5000);
+      }).catch(function (err) {
+        sharing = false;
+        /* 사용자가 공유 시트를 그냥 닫은 경우: 에러 없이 조용히 끝낸다 */
+        if (err && (err.name === 'AbortError' || String(err.message || '').toLowerCase().indexOf('cancel') >= 0)) return;
+        fallbackTweetShare();
+      });
+    } catch (e) {
+      sharing = false;
+      fallbackTweetShare();
+    }
+  }
+
+  el.tweet.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    if (!st || !st.over || sharing) return;
+
+    if (canShareFiles) {
+      sharing = true;
+      /* 캐시된 File 이 있으면 비동기 대기 없이 곧바로 share (iOS 제스처 유지) */
+      if (cachedCardFile) { shareToSystemSheet(cachedCardFile); return; }
+      /* 캐시가 아직 만드는 중일 때만 기다렸다 시도 */
+      ensureCardFile().then(shareToSystemSheet);
+      return;
+    }
+
+    fallbackTweetShare();
   });
 
   btns.forEach(function (b) {
