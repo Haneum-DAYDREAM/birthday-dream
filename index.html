@@ -999,7 +999,7 @@
   }
   .rps-opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
   .rps-round{
-    display:inline-flex;align-items:center;
+    display:inline-flex;align-items:center;white-space:nowrap;flex:none;
     padding:7px 9px 6px;border-radius:7px;
     background:#fff;border:1.5px solid #DCE5F0;
     color:#334155;
@@ -1171,6 +1171,8 @@
     background:#fff;border:1px solid #E2E8F0;border-radius:11px;
     box-shadow:0 14px 22px -18px rgba(30,41,59,.5);
   }
+  .rps-pocas.single .rps-pocas-row.k2 .rps-poca{width:calc((100% - 7px) / 2);max-width:148px;}
+  .rps-pocas.single .rps-pocas-row.k1 .rps-poca{width:60%;max-width:168px;}
   .rps-poca-in{
     position:relative;overflow:hidden;border-radius:7px;
     aspect-ratio:68 / 104;background:#EDF3FA;
@@ -1193,14 +1195,23 @@
     text-align:center;
   }
   .rps-poca-tag.win{color:#7E9FC4;}
-  .rps-poca-count{
-    margin:10px 0 0;
-    font-size:11px;font-weight:700;color:#64748B;letter-spacing:-0.01em;line-height:1.6;
+  .rps-toast{
+    position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));
+    z-index:90;
+    width:max-content;max-width:min(330px,86vw);
+    padding:11px 15px;
+    border-radius:14px;
+    background:rgba(30,41,59,.95);
+    color:#fff;
+    font-size:11.5px;font-weight:600;letter-spacing:-0.01em;line-height:1.6;
+    text-align:center;
+    box-shadow:0 18px 32px -20px rgba(15,23,42,.9);
+    opacity:0;pointer-events:none;
+    transform:translate(-50%,14px);
+    transition:opacity .24s ease, transform .24s ease;
   }
-  .rps-comment{
-    margin:9px 0 0;padding:0 4px;
-    font-size:11.5px;line-height:1.75;color:#64748B;letter-spacing:0;
-  }
+  .rps-toast.show{opacity:1;transform:translate(-50%,0);}
+  @media (min-width:640px){ .rps-toast{bottom:30px;} }
   .rps-actions{display:flex;flex-direction:column;gap:8px;margin:15px 0 2px;}
   .rps-act{
     display:flex;align-items:center;justify-content:center;gap:6px;
@@ -1219,6 +1230,14 @@
   .rps-note{
     margin:11px 2px 0;
     font-size:10.5px;line-height:1.7;color:#A9B7C9;letter-spacing:0;
+  }
+
+  @media (max-width:379px){
+    .rps-setup{gap:5px;}
+    .rps-setup-lb{font-size:8.5px;}
+    .rps-opts{gap:3px;}
+    .rps-opt{width:21px;height:21px;font-size:7.5px;border-radius:7px;}
+    .rps-round{font-size:7px;padding:6px 7px 5px;}
   }
 
   @media (max-width:359px){
@@ -1547,9 +1566,6 @@
 
         <p class="rps-pocas-lb">획득한 포카</p>
         <div class="rps-pocas" id="rpsPocas"></div>
-        <p class="rps-poca-count" id="rpsPocaCount"></p>
-
-        <p class="rps-comment" id="rpsComment"></p>
 
         <div class="rps-actions">
           <button type="button" class="rps-act primary" id="rpsSave">결과 이미지 저장 (PNG)</button>
@@ -1797,6 +1813,9 @@
     </div>
   </div>
 </div>
+
+<!-- 결과 이미지 저장 토스트 -->
+<div class="rps-toast" id="rpsToast" role="status" aria-live="polite"></div>
 
 <!-- mobile sticky booking -->
 <div class="dock" id="dock">
@@ -2270,7 +2289,7 @@
     say: $('rpsSay'), hist: $('rpsHist'), choices: $('rpsChoices'),
     opts: $('rpsOpts'),
     over: $('rpsOver'), overTitle: $('rpsOverTitle'), rec: $('rpsRec'),
-    pocas: $('rpsPocas'), pocaCount: $('rpsPocaCount'), comment: $('rpsComment'),
+    pocas: $('rpsPocas'), toast: $('rpsToast'),
     save: $('rpsSave'), tweet: $('rpsTweet'), again: $('rpsAgain'), reset: $('rpsReset')
   };
   if (!el.round || !el.choices) return;
@@ -2421,15 +2440,9 @@
     return { lose: l, win: w };
   }
 
-  function pocaCountText() {
-    var c = counts(), parts = [];
-    if (c.lose) parts.push('아티스트 LOSE 포카 ' + c.lose + '장');
-    if (c.win) parts.push('아티스트 WIN 포카 ' + c.win + '장');
-    return parts.join(' · ');
-  }
-
   /* 더 많이 획득한 쪽 포카를 앞에 모아 보여준다 (승>패 -> LOSE 포카 먼저, 패>승 -> WIN 포카 먼저) */
   function orderedPocas() {
+    if (st.wins === st.losses) return st.pocas.slice();   /* 동점이면 획득 순서 그대로 */
     var dom = st.wins > st.losses ? 'artistLose' : 'artistWin';
     var front = [], back = [], i;
     for (i = 0; i < st.pocas.length; i++) {
@@ -2441,10 +2454,11 @@
   function renderPocas() {
     var list = orderedPocas();
     var n = list.length;
+    el.pocas.classList.toggle('single', n <= 3);
     var rows = n <= 3 ? [n] : (n === 4 ? [2, 2] : [3, 2]);
     var html = '', i = 0, r, j, k, p;
     for (r = 0; r < rows.length; r++) {
-      html += '<div class="rps-pocas-row">';
+      html += '<div class="rps-pocas-row k' + rows[r] + '">';
       for (j = 0; j < rows[r]; j++) {
         k = list[i++];
         if (!k) continue;
@@ -2459,30 +2473,32 @@
     el.pocas.innerHTML = html;
   }
 
-  function tweetText(win) {
-    var c = counts();
-    var head = '2026 JANG HANEUM FAN-CON 1:1 가위바위보';
-    return head + ' ' + st.wins + '승 ' + st.losses + '패!' +
-      (c.lose ? ' 아티스트 LOSE 포카 ' + c.lose + '장' : '') +
-      (c.win ? (c.lose ? ' · ' : ' ') + '아티스트 WIN 포카 ' + c.win + '장' : '') +
-      (win ? ' 획득 ✌️' : ' 획득 🫠');
+  /* '3승 2패 (무승부 1회)' · 동점이면 '1승 1패 (무승부)' */
+  function recordText() {
+    var base = st.wins + '승 ' + st.losses + '패';
+    if (st.wins === st.losses) return base + ' (무승부' + (st.ties ? ' ' + st.ties + '회' : '') + ')';
+    return base + (st.ties ? ' (무승부 ' + st.ties + '회)' : '');
+  }
+
+  function tweetText() {
+    return '한음이와의 1:1 가위바위보 대결 결과! ✌️✊🖐️\n' +
+      '결과: ' + recordText() + '\n' +
+      '#장한음 #JANGHANEUM #HaneumsBirthdayDream';
+  }
+  function tweetUrl() {
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(tweetText()) +
+      '&url=' + encodeURIComponent(SITE);
   }
 
   function showResult() {
     var win = st.wins > st.losses;
-    var c = counts();
-    var rec = st.wins + '승 ' + st.losses + '패' + (st.ties ? ' · 무승부 ' + st.ties + '회' : '');
+    var tie = st.wins === st.losses;
 
-    el.overTitle.textContent = win ? '최종 승리!' : '최종 패배...';
-    el.overTitle.style.color = win ? '#1E293B' : '#64748B';
-    el.rec.textContent = rec;
+    el.overTitle.textContent = tie ? '무승부!' : (win ? '최종 승리!' : '최종 패배...');
+    el.overTitle.style.color = tie ? '#334155' : (win ? '#1E293B' : '#64748B');
+    el.rec.textContent = recordText();
     renderPocas();
-    el.pocaCount.textContent = pocaCountText();
-    el.comment.textContent = win
-      ? '이번 판은 내 승리! 받은 포카는 12.20 팬콘 현장에서 확인해요 🎂'
-      : '한음이 더 셌다… 그래도 포카는 받았어요. 다음 판엔 꼭 이기자!';
-    el.tweet.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(tweetText(win)) +
-      '&url=' + encodeURIComponent(SITE);
+    el.tweet.href = tweetUrl();
 
     el.play.hidden = true;
     el.over.classList.add('show');
@@ -2532,6 +2548,7 @@
     if (!g) return null;
 
     var win = st.wins > st.losses;
+    var tie = st.wins === st.losses;
     var c = counts();
 
     var bg = g.createLinearGradient(0, 0, 0, H);
@@ -2563,11 +2580,11 @@
     g.fillText('1:1 가위바위보', W / 2, 276);
 
     /* 결과 배지 */
-    var badge = win ? 'BAMBIZ WIN' : 'BAMBIZ LOSE';
+    var badge = tie ? 'BAMBIZ DRAW' : (win ? 'BAMBIZ WIN' : 'BAMBIZ LOSE');
     g.font = '12px "Press Start 2P", monospace';
     var bw = g.measureText(badge).width + 58, bh = 44;
     var bx = (W - bw) / 2, by = 302;
-    g.fillStyle = win ? '#2563EB' : '#0F172A';
+    g.fillStyle = tie ? '#334155' : (win ? '#2563EB' : '#0F172A');
     roundRect(g, bx, by, bw, bh, 22);
     g.fill();
     g.fillStyle = '#FFFFFF';
@@ -2630,7 +2647,7 @@
     /* 전적 */
     g.fillStyle = '#1E293B';
     g.font = '800 44px "Noto Sans KR", sans-serif';
-    g.fillText(st.wins + '승 ' + st.losses + '패' + (st.ties ? ' · 무승부 ' + st.ties + '회' : ''), W / 2, yEnd + 66);
+    g.fillText(recordText(), W / 2, yEnd + 66);
 
     g.fillStyle = '#64748B';
     g.font = '600 24px "Noto Sans KR", sans-serif';
@@ -2670,45 +2687,82 @@
     return cv;
   }
 
+  /* 결과 카드 PNG 생성 + 즉시 다운로드 */
+  function downloadCard() {
+    return new Promise(function (resolve, reject) {
+      var kinds = [];
+      st.pocas.forEach(function (k) { if (kinds.indexOf(k) < 0) kinds.push(k); });
+
+      var jobs = kinds.map(function (k) {
+        return loadImage(POCA[k].src).then(function (im) { return { kind: k, img: im }; });
+      });
+
+      Promise.all([Promise.all(jobs), fontsReady()])
+        .then(function (res) {
+          var map = {};
+          res[0].forEach(function (o) { map[o.kind] = o.img; });
+          var cv = buildCard(map);
+          if (!cv || !cv.toBlob) { reject(new Error('canvas unavailable')); return; }
+          cv.toBlob(function (blob) {
+            if (!blob) { reject(new Error('blob failed')); return; }
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'haneum-rps-result.png';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+            resolve(true);
+          }, 'image/png');
+        })
+        .catch(reject);
+    });
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 4200);
+  }
+
   el.save.addEventListener('click', function () {
     if (el.save.disabled || !st || !st.over) return;
     var label = el.save.textContent;
     el.save.disabled = true;
     el.save.textContent = '이미지 만드는 중…';
 
-    var kinds = [];
-    st.pocas.forEach(function (k) { if (kinds.indexOf(k) < 0) kinds.push(k); });
-
-    var jobs = kinds.map(function (k) {
-      return loadImage(POCA[k].src).then(function (im) { return { kind: k, img: im }; });
+    downloadCard().then(function () {
+      el.save.disabled = false;
+      el.save.textContent = '이미지 저장 완료 ✓';
+      setTimeout(function () { el.save.textContent = label; }, 1900);
+    }).catch(function () {
+      el.save.disabled = false;
+      el.save.textContent = '저장이 안 됐어요 · 다시 눌러 주세요';
+      setTimeout(function () { el.save.textContent = label; }, 2600);
     });
+  });
 
-    Promise.all([Promise.all(jobs), fontsReady()])
-      .then(function (res) {
-        var map = {};
-        res[0].forEach(function (o) { map[o.kind] = o.img; });
-        var cv = buildCard(map);
-        if (!cv || !cv.toBlob) throw new Error('canvas unavailable');
-        cv.toBlob(function (blob) {
-          if (!blob) throw new Error('blob failed');
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = 'haneum-rps-result.png';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-          el.save.disabled = false;
-          el.save.textContent = '이미지 저장 완료 ✓';
-          setTimeout(function () { el.save.textContent = label; }, 1900);
-        }, 'image/png');
-      })
-      .catch(function () {
-        el.save.disabled = false;
-        el.save.textContent = '저장이 안 됐어요 · 다시 눌러 주세요';
-        setTimeout(function () { el.save.textContent = label; }, 2600);
-      });
+  /* X 공유: 이미지 먼저 저장 -> 토스트 안내 -> 트윗 작성창 열기 */
+  el.tweet.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    if (!st || !st.over) return;
+
+    var url = tweetUrl();
+    var win = null;
+    try { win = window.open('', '_blank'); } catch (e) { win = null; }
+
+    downloadCard().then(function () {
+      showToast('📸 결과 이미지가 저장되었어요! 트윗에 사진을 첨부해 보세요');
+    }).catch(function () {
+      showToast('📸 이미지 저장은 실패했어요 · 트윗 창에서 링크를 공유해 주세요');
+    }).then(function () {
+      if (win && !win.closed) win.location.href = url;
+      else window.open(url, '_blank', 'noopener');
+    });
   });
 
   btns.forEach(function (b) {
