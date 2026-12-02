@@ -518,6 +518,17 @@
     font-size:12px;font-weight:700;color:var(--ink);
   }
   .buy .arrow{color:var(--blue);}
+  .item-meta{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;}
+  /* 품절 배지 — 작고 담백하게 */
+  .badge-sold{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:2px 6px;border-radius:99px;
+    background:#FDF3F2;border:1px solid #F3D9D5;color:#B4553F;
+    font-size:9px;font-weight:700;letter-spacing:.01em;line-height:1.5;
+    white-space:nowrap;vertical-align:middle;
+  }
+  .game-tab .badge-sold{padding:1px 5px;font-size:8.5px;line-height:1.45;}
+  .rps-note .badge-sold{margin:0 1px;}
 
   /* ---------- lyrics ---------- */
   .lyrics{
@@ -1738,13 +1749,13 @@
         <li class="item">
           <div class="item-head">
             <strong>1:1 가위바위보 이벤트</strong>
-            <span class="price">15,000원</span>
+            <span class="item-meta"><span class="badge-sold">에버라인 품절</span><span class="price">15,000원</span></span>
           </div>
           <p class="item-desc">
             회차별 <b>1인 5매</b> 구매 제한 / 회차별 <b>200매</b> 선착순<br />
             1회차 15:30~ · 2회차 20:30~ (팬콘 종료 후)
           </p>
-          <a class="buy" href="https://everlineshop.com/s/82beLwW" target="_blank" rel="noopener">구매 페이지 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="buy" href="https://everlineshop.com/s/82beLwW" target="_blank" rel="noopener" aria-label="1:1 가위바위보 구매 페이지 (에버라인 품절)">구매 페이지 <span class="arrow" aria-hidden="true">↗</span></a>
         </li>
         <li class="item">
           <div class="item-head">
@@ -1773,7 +1784,7 @@
     </div>
 
     <div class="game-tabs" role="tablist" aria-label="미니게임 선택">
-      <button type="button" class="game-tab on" role="tab" id="tabRps" aria-selected="true" aria-controls="panelRps" data-game="rps"><span aria-hidden="true">✊</span>1:1 가위바위보</button>
+      <button type="button" class="game-tab on" role="tab" id="tabRps" aria-selected="true" aria-controls="panelRps" data-game="rps"><span aria-hidden="true">✊</span>1:1 가위바위보<span class="badge-sold">품절</span></button>
       <button type="button" class="game-tab" role="tab" id="tabLucky" aria-selected="false" aria-controls="panelLucky" data-game="lucky" tabindex="-1"><span aria-hidden="true">🍀</span>럭키드로우</button>
     </div>
 
@@ -1855,7 +1866,7 @@
       </div>
     </div>
 
-    <p class="rps-note">※ 실제 1:1 가위바위보 이벤트는 12.20 팬콘 현장에서 진행돼요.</p>
+    <p class="rps-note">※ 실제 1:1 가위바위보 이벤트는 12.20 팬콘 현장에서 진행돼요 · 에버라인 온라인 판매는 <span class="badge-sold">품절</span>이지만 미니게임은 계속 즐길 수 있어요.</p>
     </div>
 
     <div class="game-panel" id="panelLucky" role="tabpanel" aria-labelledby="tabLucky" hidden>
