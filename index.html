@@ -975,14 +975,29 @@
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     margin:1px 2px 9px;
   }
-  .rps-badge{
-    display:inline-flex;align-items:center;
-    padding:7px 8px 6px;border-radius:7px;
-    background:var(--blue);color:#fff;
-    font-family:'Press Start 2P',ui-monospace,monospace;
-    font-size:8px;line-height:1;letter-spacing:.02em;
-    box-shadow:0 3px 0 #1D4ED8;
+  .rps-setup{display:flex;align-items:center;gap:7px;min-width:0;}
+  .rps-setup-lb{
+    font-size:9.5px;font-weight:700;color:#94A3B8;letter-spacing:.02em;
+    white-space:nowrap;
   }
+  .rps-opts{display:flex;gap:4px;}
+  .rps-opt{
+    width:25px;height:25px;padding:0;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:8px;
+    background:#fff;border:1.5px solid #E0E8F2;
+    color:#64748B;
+    font-family:'Press Start 2P',ui-monospace,monospace;
+    font-size:8.5px;line-height:1;
+    cursor:pointer;
+    transition:all .14s ease;
+  }
+  .rps-opt:hover{border-color:var(--blue-line);color:var(--blue);}
+  .rps-opt.on{
+    background:var(--blue);border-color:var(--blue);color:#fff;
+    box-shadow:0 2px 0 #1D4ED8;
+  }
+  .rps-opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
   .rps-round{
     display:inline-flex;align-items:center;
     padding:7px 9px 6px;border-radius:7px;
@@ -1142,32 +1157,45 @@
     font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;
     font-variant-numeric:tabular-nums;
   }
+  .rps-pocas-lb{
+    margin:16px 0 0;
+    font-size:9px;font-weight:700;letter-spacing:.16em;color:#94A3B8;
+    text-transform:uppercase;
+  }
+  .rps-pocas{display:flex;flex-direction:column;gap:7px;margin-top:9px;}
+  .rps-pocas-row{display:flex;justify-content:center;gap:7px;}
   .rps-poca{
-    margin:13px auto 0;
-    width:min(240px,62%);
-    padding:7px;
-    background:#fff;border:1px solid #E2E8F0;border-radius:15px;
-    box-shadow:0 24px 40px -30px rgba(30,41,59,.6);
+    flex:0 0 auto;
+    width:calc((100% - 14px) / 3);max-width:120px;
+    padding:5px 5px 4px;
+    background:#fff;border:1px solid #E2E8F0;border-radius:11px;
+    box-shadow:0 14px 22px -18px rgba(30,41,59,.5);
   }
   .rps-poca-in{
-    position:relative;overflow:hidden;border-radius:9px;
+    position:relative;overflow:hidden;border-radius:7px;
     aspect-ratio:68 / 104;background:#EDF3FA;
   }
   .rps-poca-in img{width:100%;height:100%;object-fit:cover;}
   .rps-poca-in::after{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(115deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.5) 45%,rgba(191,219,254,.34) 52%,rgba(255,255,255,0) 62%);
-    animation:rpsSheen 4.2s ease-in-out infinite;
+    background:linear-gradient(115deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.5) 45%,rgba(191,219,254,.34) 52%,rgba(255,255,255,0) 64%);
+    animation:rpsSheen 5.4s ease-in-out infinite;
   }
   @keyframes rpsSheen{
-    0%,58%{transform:translateX(-38%);opacity:0;}
+    0%,58%{transform:translateX(-40%);opacity:0;}
     66%{opacity:1;}
-    100%{transform:translateX(38%);opacity:0;}
+    100%{transform:translateX(40%);opacity:0;}
   }
-  .rps-poca-cap{
-    margin:8px 0 0;
+  .rps-poca-tag{
+    display:block;margin-top:3px;
     font-family:'Press Start 2P',ui-monospace,monospace;
-    font-size:7px;letter-spacing:.06em;color:#93A5BA;line-height:1.6;
+    font-size:6px;line-height:1.6;letter-spacing:.04em;color:#93A5BA;
+    text-align:center;
+  }
+  .rps-poca-tag.win{color:#7E9FC4;}
+  .rps-poca-count{
+    margin:10px 0 0;
+    font-size:11px;font-weight:700;color:#64748B;letter-spacing:-0.01em;line-height:1.6;
   }
   .rps-comment{
     margin:9px 0 0;padding:0 4px;
@@ -1452,14 +1480,23 @@
       <span class="kicker">Play · Mini Game</span>
       <h2>한음과 1:1 가위바위보</h2>
       <p class="rps-lead">
-        최대 <b>5판</b>까지 · 무승부는 <b>다시 한 판</b> (카운트 X)<br />
-        이기면 <b>아티스트 LOSE</b> 포카, 지면 <b>아티스트 WIN</b> 포카!
+        도전할 판수를 고르고 · 무승부는 <b>다시 한 판</b> (카운트 X)<br />
+        이길 때마다 <b>아티스트 LOSE</b> 포카, 질 때마다 <b>아티스트 WIN</b> 포카 1장씩!
       </p>
     </div>
 
     <div class="rps-cab" id="rpsGame">
       <div class="rps-bar">
-        <span class="rps-badge">1:1 RPS</span>
+        <div class="rps-setup">
+          <span class="rps-setup-lb">도전 판수</span>
+          <div class="rps-opts" id="rpsOpts" role="group" aria-label="도전 판수 선택">
+            <button type="button" class="rps-opt" data-rounds="1" aria-pressed="false">1</button>
+            <button type="button" class="rps-opt" data-rounds="2" aria-pressed="false">2</button>
+            <button type="button" class="rps-opt" data-rounds="3" aria-pressed="false">3</button>
+            <button type="button" class="rps-opt" data-rounds="4" aria-pressed="false">4</button>
+            <button type="button" class="rps-opt on" data-rounds="5" aria-pressed="true">5</button>
+          </div>
+        </div>
         <span class="rps-round" id="rpsRound">ROUND 1 / 5</span>
       </div>
 
@@ -1472,7 +1509,7 @@
       <div id="rpsPlay">
         <div class="rps-stage">
           <div class="rps-player me">
-            <span class="who">나 <i>FAN</i></span>
+            <span class="who">나 <i>BAMBIZ</i></span>
             <div class="rps-hand" id="rpsMe"><span class="ph" aria-hidden="true">?</span><img alt="" hidden /></div>
           </div>
           <div class="rps-vs"><b>VS</b></div>
@@ -1508,12 +1545,10 @@
         <h3 id="rpsOverTitle">최종 승리!</h3>
         <p class="rps-rec" id="rpsRec">3승 2패</p>
 
-        <div class="rps-poca">
-          <div class="rps-poca-in">
-            <img id="rpsPoca" src="assets/poca_win.jpg" width="335" height="520" alt="아티스트 LOSE 포토카드" />
-          </div>
-        </div>
-        <p class="rps-poca-cap" id="rpsPocaCap">ARTIST LOSE POCA</p>
+        <p class="rps-pocas-lb">획득한 포카</p>
+        <div class="rps-pocas" id="rpsPocas"></div>
+        <p class="rps-poca-count" id="rpsPocaCount"></p>
+
         <p class="rps-comment" id="rpsComment"></p>
 
         <div class="rps-actions">
@@ -1524,7 +1559,7 @@
       </div>
     </div>
 
-    <p class="rps-note">※ 실제 1:1 가위바위보 이벤트는 12.20 팬콘 현장에서 진행돼요. 이 게임은 팬 재미용이에요!</p>
+    <p class="rps-note">※ 실제 1:1 가위바위보 이벤트는 12.20 팬콘 현장에서 진행돼요.</p>
   </section>
 
   <!-- ================= 02 SING ALONG ================= -->
@@ -2206,6 +2241,7 @@
 
 <!-- 1:1 가위바위보 미니게임 -->
 <script>
+/* ===== 1:1 가위바위보 미니게임 ===== */
 (function () {
   var root = document.getElementById('rpsGame');
   if (!root) return;
@@ -2220,6 +2256,11 @@
     paper: 'assets/rps_paper.png'
   };
   var BEATS = { scissors: 'paper', paper: 'rock', rock: 'scissors' };
+  /* 이기면 아티스트 LOSE 포카, 지면 아티스트 WIN 포카 */
+  var POCA = {
+    artistLose: { src: 'assets/poca_win.jpg', tag: 'LOSE', alt: '아티스트 LOSE 포토카드' },
+    artistWin: { src: 'assets/poca_lose.jpg', tag: 'WIN', alt: '아티스트 WIN 포토카드' }
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var el = {
@@ -2227,13 +2268,15 @@
     w: $('rpsW'), l: $('rpsL'), d: $('rpsD'),
     play: $('rpsPlay'), me: $('rpsMe'), him: $('rpsHim'),
     say: $('rpsSay'), hist: $('rpsHist'), choices: $('rpsChoices'),
+    opts: $('rpsOpts'),
     over: $('rpsOver'), overTitle: $('rpsOverTitle'), rec: $('rpsRec'),
-    poca: $('rpsPoca'), pocaCap: $('rpsPocaCap'), comment: $('rpsComment'),
+    pocas: $('rpsPocas'), pocaCount: $('rpsPocaCount'), comment: $('rpsComment'),
     save: $('rpsSave'), tweet: $('rpsTweet'), again: $('rpsAgain'), reset: $('rpsReset')
   };
   if (!el.round || !el.choices) return;
 
   var btns = [].slice.call(el.choices.querySelectorAll('.rps-btn'));
+  var optBtns = [].slice.call(el.opts.querySelectorAll('.rps-opt'));
   var st = null;
   var timers = [], intervals = [];
 
@@ -2256,9 +2299,17 @@
   }
   function setDisabled(v) { btns.forEach(function (b) { b.disabled = v; }); }
 
+  function renderOpts() {
+    optBtns.forEach(function (b) {
+      var on = parseInt(b.getAttribute('data-rounds'), 10) === st.total;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function renderHist() {
     var html = '', i, r, cls;
-    for (i = 0; i < MAX; i++) {
+    for (i = 0; i < st.total; i++) {
       r = st.hist[i];
       cls = 'dot';
       if (r === 'win') cls += ' win';
@@ -2273,14 +2324,16 @@
     el.w.textContent = st.wins;
     el.l.textContent = st.losses;
     el.d.textContent = st.ties;
-    el.round.textContent = st.over ? 'FINAL' : 'ROUND ' + Math.min(st.round, MAX) + ' / ' + MAX;
+    el.round.textContent = st.over ? 'FINAL' : 'ROUND ' + Math.min(st.round, st.total) + ' / ' + st.total;
     el.round.classList.toggle('is-final', !!st.over);
     renderHist();
+    renderOpts();
   }
 
-  function newGame() {
+  function newGame(total) {
     stopAll();
-    st = { round: 1, wins: 0, losses: 0, ties: 0, hist: [], locked: false, over: false };
+    var n = total || (st && st.total) || MAX;
+    st = { total: n, round: 1, wins: 0, losses: 0, ties: 0, hist: [], pocas: [], locked: false, over: false };
     clearFx();
     setHand(el.me, null);
     setHand(el.him, null);
@@ -2336,16 +2389,17 @@
 
   function decided(res) {
     st.hist.push(res);
-    if (res === 'win') st.wins++; else st.losses++;
+    if (res === 'win') { st.wins++; st.pocas.push('artistLose'); }
+    else { st.losses++; st.pocas.push('artistWin'); }
     st.round = st.hist.length + 1;
 
     el.me.classList.add('is-' + res);
     el.him.classList.add('is-' + (res === 'win' ? 'lose' : 'win'));
     el.say.innerHTML = res === 'win'
-      ? '<b class="w">이겼다!</b> 아티스트 LOSE 포카 확정 ✌️'
-      : '<b class="l">졌다…</b> 아티스트 WIN 포카를 받게 되었어요';
+      ? '<b class="w">이겼다!</b> 아티스트 LOSE 포카 <b>+1</b> ✌️'
+      : '<b class="l">졌다…</b> 아티스트 WIN 포카 <b>+1</b>';
 
-    if (st.hist.length >= MAX) {
+    if (st.hist.length >= st.total) {
       st.over = true;
       renderScore();
       later(showResult, 1150);
@@ -2359,26 +2413,74 @@
     }
   }
 
+  function counts() {
+    var l = 0, w = 0, i;
+    for (i = 0; i < st.pocas.length; i++) {
+      if (st.pocas[i] === 'artistLose') l++; else w++;
+    }
+    return { lose: l, win: w };
+  }
+
+  function pocaCountText() {
+    var c = counts(), parts = [];
+    if (c.lose) parts.push('아티스트 LOSE 포카 ' + c.lose + '장');
+    if (c.win) parts.push('아티스트 WIN 포카 ' + c.win + '장');
+    return parts.join(' · ');
+  }
+
+  /* 더 많이 획득한 쪽 포카를 앞에 모아 보여준다 (승>패 -> LOSE 포카 먼저, 패>승 -> WIN 포카 먼저) */
+  function orderedPocas() {
+    var dom = st.wins > st.losses ? 'artistLose' : 'artistWin';
+    var front = [], back = [], i;
+    for (i = 0; i < st.pocas.length; i++) {
+      if (st.pocas[i] === dom) front.push(st.pocas[i]); else back.push(st.pocas[i]);
+    }
+    return front.concat(back);
+  }
+
+  function renderPocas() {
+    var list = orderedPocas();
+    var n = list.length;
+    var rows = n <= 3 ? [n] : (n === 4 ? [2, 2] : [3, 2]);
+    var html = '', i = 0, r, j, k, p;
+    for (r = 0; r < rows.length; r++) {
+      html += '<div class="rps-pocas-row">';
+      for (j = 0; j < rows[r]; j++) {
+        k = list[i++];
+        if (!k) continue;
+        p = POCA[k];
+        html += '<div class="rps-poca">' +
+          '<div class="rps-poca-in"><img src="' + p.src + '" alt="' + p.alt + '" /></div>' +
+          '<span class="rps-poca-tag' + (k === 'artistWin' ? ' win' : '') + '">' + p.tag + '</span>' +
+          '</div>';
+      }
+      html += '</div>';
+    }
+    el.pocas.innerHTML = html;
+  }
+
   function tweetText(win) {
+    var c = counts();
     var head = '2026 JANG HANEUM FAN-CON 1:1 가위바위보';
-    return win
-      ? head + '에서 ' + st.wins + '승 ' + st.losses + '패로 이겼다! ✌️ 아티스트 LOSE 포카 받는 날'
-      : head + ' ' + st.wins + '승 ' + st.losses + '패… 아티스트 WIN 포카 받았습니다 🫠';
+    return head + ' ' + st.wins + '승 ' + st.losses + '패!' +
+      (c.lose ? ' 아티스트 LOSE 포카 ' + c.lose + '장' : '') +
+      (c.win ? (c.lose ? ' · ' : ' ') + '아티스트 WIN 포카 ' + c.win + '장' : '') +
+      (win ? ' 획득 ✌️' : ' 획득 🫠');
   }
 
   function showResult() {
     var win = st.wins > st.losses;
+    var c = counts();
     var rec = st.wins + '승 ' + st.losses + '패' + (st.ties ? ' · 무승부 ' + st.ties + '회' : '');
 
     el.overTitle.textContent = win ? '최종 승리!' : '최종 패배...';
     el.overTitle.style.color = win ? '#1E293B' : '#64748B';
     el.rec.textContent = rec;
-    el.poca.src = win ? 'assets/poca_win.jpg' : 'assets/poca_lose.jpg';
-    el.poca.alt = win ? '아티스트 LOSE 포토카드' : '아티스트 WIN 포토카드';
-    el.pocaCap.textContent = win ? 'ARTIST LOSE POCA' : 'ARTIST WIN POCA';
+    renderPocas();
+    el.pocaCount.textContent = pocaCountText();
     el.comment.textContent = win
-      ? '5판의 주인공은 바로 나! 아티스트 LOSE 포카는 12.20 팬콘 현장에서 받아요 🎂'
-      : '한음이 더 셌다… 아티스트 WIN 포카를 받게 되었어요. 다음 판엔 꼭 이기자!';
+      ? '이번 판은 내 승리! 받은 포카는 12.20 팬콘 현장에서 확인해요 🎂'
+      : '한음이 더 셌다… 그래도 포카는 받았어요. 다음 판엔 꼭 이기자!';
     el.tweet.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(tweetText(win)) +
       '&url=' + encodeURIComponent(SITE);
 
@@ -2422,12 +2524,15 @@
     g.restore();
   }
 
-  function buildCard(win, img) {
+  function buildCard(imgMap) {
     var W = 1080, H = 1350;
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var g = cv.getContext('2d');
     if (!g) return null;
+
+    var win = st.wins > st.losses;
+    var c = counts();
 
     var bg = g.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, '#FFFFFF');
@@ -2447,107 +2552,142 @@
     g.fillStyle = '#2563EB';
     g.font = '700 24px "Noto Sans KR", sans-serif';
     if (canSpace) g.letterSpacing = '5px';
-    g.fillText('2026 JANG HANEUM FAN-CON', W / 2, 118);
+    g.fillText('2026 JANG HANEUM FAN-CON', W / 2, 112);
     if (canSpace) g.letterSpacing = '0px';
 
     g.fillStyle = '#1E293B';
-    g.font = '400 56px "Great Vibes", cursive';
-    g.fillText("Haneum's Birthday Dream", W / 2, 196);
+    g.font = '400 54px "Great Vibes", cursive';
+    g.fillText("Haneum's Birthday Dream", W / 2, 186);
 
-    g.font = '800 60px "Noto Sans KR", sans-serif';
-    g.fillText('1:1 가위바위보', W / 2, 292);
+    g.font = '800 58px "Noto Sans KR", sans-serif';
+    g.fillText('1:1 가위바위보', W / 2, 276);
 
     /* 결과 배지 */
-    var badge = win ? 'FAN WIN' : 'FAN LOSE';
+    var badge = win ? 'BAMBIZ WIN' : 'BAMBIZ LOSE';
     g.font = '12px "Press Start 2P", monospace';
-    var bw = g.measureText(badge).width + 58, bh = 46;
-    var bx = (W - bw) / 2, by = 322;
+    var bw = g.measureText(badge).width + 58, bh = 44;
+    var bx = (W - bw) / 2, by = 302;
     g.fillStyle = win ? '#2563EB' : '#0F172A';
-    roundRect(g, bx, by, bw, bh, 23);
+    roundRect(g, bx, by, bw, bh, 22);
     g.fill();
     g.fillStyle = '#FFFFFF';
     g.textBaseline = 'middle';
     g.fillText(badge, W / 2, by + bh / 2 + 1);
     g.textBaseline = 'alphabetic';
 
-    /* 포카 */
-    var pw = 392, ph = 600;
-    var px = (W - pw) / 2 - 14, py = 392;
-    g.save();
-    g.shadowColor = 'rgba(30,41,59,.26)';
-    g.shadowBlur = 44;
-    g.shadowOffsetY = 18;
-    g.fillStyle = '#FFFFFF';
-    roundRect(g, px, py, pw + 28, ph + 28, 24);
-    g.fill();
-    g.restore();
+    /* 획득한 포카들 (많이 받은 쪽이 앞) */
+    var list = orderedPocas();
+    var n = list.length;
+    var rows = n <= 3 ? [n] : (n === 4 ? [2, 2] : [3, 2]);
+    var cardW = n <= 3 ? (n === 1 ? 320 : (n === 2 ? 252 : 212)) : 186;
+    var cardH = Math.round(cardW * 104 / 68);
+    var gap = 24, capH = 28;
+    var areaH = rows.length * (cardH + capH) + (rows.length - 1) * 20;
+    var y = 386;
+    var idx = 0, r, j, k, p, rowW, x0, cx;
 
-    drawCover(g, img, px + 14, py + 14, pw, ph, 14);
+    for (r = 0; r < rows.length; r++) {
+      rowW = rows[r] * cardW + (rows[r] - 1) * gap;
+      x0 = (W - rowW) / 2;
+      for (j = 0; j < rows[r]; j++) {
+        k = list[idx++];
+        if (!k) continue;
+        p = POCA[k];
+        cx = x0 + j * (cardW + gap);
 
-    var holo = g.createLinearGradient(px + 14, py + 14, px + 14 + pw, py + 14 + ph);
-    holo.addColorStop(0.32, 'rgba(255,255,255,0)');
-    holo.addColorStop(0.45, 'rgba(255,255,255,.40)');
-    holo.addColorStop(0.54, 'rgba(191,219,254,.28)');
-    holo.addColorStop(0.68, 'rgba(255,255,255,0)');
-    g.save();
-    roundRect(g, px + 14, py + 14, pw, ph, 14);
-    g.clip();
-    g.fillStyle = holo;
-    g.fillRect(px + 14, py + 14, pw, ph);
-    g.restore();
+        g.save();
+        g.shadowColor = 'rgba(30,41,59,.24)';
+        g.shadowBlur = 30;
+        g.shadowOffsetY = 12;
+        g.fillStyle = '#FFFFFF';
+        roundRect(g, cx, y, cardW, cardH, 16);
+        g.fill();
+        g.restore();
 
-    /* 판별 칩 */
-    var chip = 44, gap = 10, i, x, r;
-    var total = MAX * chip + (MAX - 1) * gap;
-    var cx0 = (W - total) / 2, cy = 1052;
-    for (i = 0; i < MAX; i++) {
-      r = st.hist[i];
-      x = cx0 + i * (chip + gap);
-      g.fillStyle = r === 'win' ? '#2563EB' : (r === 'lose' ? '#FDF3F5' : '#F4F7FB');
-      roundRect(g, x, cy, chip, chip, 12);
-      g.fill();
-      if (r === 'lose') {
-        g.strokeStyle = '#F2D5DC';
-        g.lineWidth = 2;
-        roundRect(g, x, cy, chip, chip, 12);
-        g.stroke();
+        var im = imgMap[k];
+        if (im) drawCover(g, im, cx + 9, y + 9, cardW - 18, cardH - 18, 10);
+
+        g.save();
+        roundRect(g, cx + 9, y + 9, cardW - 18, cardH - 18, 10);
+        g.clip();
+        var holo = g.createLinearGradient(cx, y, cx + cardW, y + cardH);
+        holo.addColorStop(0.34, 'rgba(255,255,255,0)');
+        holo.addColorStop(0.46, 'rgba(255,255,255,.34)');
+        holo.addColorStop(0.56, 'rgba(191,219,254,.24)');
+        holo.addColorStop(0.70, 'rgba(255,255,255,0)');
+        g.fillStyle = holo;
+        g.fillRect(cx + 9, y + 9, cardW - 18, cardH - 18);
+        g.restore();
+
+        g.fillStyle = '#93A5BA';
+        g.font = '12px "Press Start 2P", monospace';
+        g.fillText(p.tag, cx + cardW / 2, y + cardH + 22);
       }
-      g.fillStyle = r === 'win' ? '#FFFFFF' : (r === 'lose' ? '#B4536B' : '#C3CFDC');
-      g.font = '700 20px "Noto Sans KR", sans-serif';
-      g.fillText(r === 'win' ? '승' : (r === 'lose' ? '패' : '·'), x + chip / 2, cy + 30);
+      y += cardH + capH + 20;
     }
+    var yEnd = y - 20;
 
     /* 전적 */
     g.fillStyle = '#1E293B';
-    g.font = '800 46px "Noto Sans KR", sans-serif';
-    g.fillText(st.wins + '승 ' + st.losses + '패' + (st.ties ? ' · 무승부 ' + st.ties + '회' : ''), W / 2, 1158);
+    g.font = '800 44px "Noto Sans KR", sans-serif';
+    g.fillText(st.wins + '승 ' + st.losses + '패' + (st.ties ? ' · 무승부 ' + st.ties + '회' : ''), W / 2, yEnd + 66);
 
     g.fillStyle = '#64748B';
-    g.font = '500 25px "Noto Sans KR", sans-serif';
-    g.fillText(win ? '아티스트 LOSE 포카 · 2026.12.20 팬콘 현장 수령'
-                   : '아티스트 WIN 포카 · 2026.12.20 팬콘 현장 수령', W / 2, 1204);
+    g.font = '600 24px "Noto Sans KR", sans-serif';
+    g.fillText((c.lose ? '아티스트 LOSE ' + c.lose + '장' : '') +
+               (c.lose && c.win ? ' · ' : '') +
+               (c.win ? '아티스트 WIN ' + c.win + '장' : ''), W / 2, yEnd + 110);
+
+    /* 판별 칩 */
+    var chip = 40, cgap = 10, i, cx2;
+    var total = st.total * chip + (st.total - 1) * cgap;
+    var cx0 = (W - total) / 2, cy2 = yEnd + 146;
+    for (i = 0; i < st.total; i++) {
+      var hres = st.hist[i];
+      cx2 = cx0 + i * (chip + cgap);
+      g.fillStyle = hres === 'win' ? '#2563EB' : (hres === 'lose' ? '#FDF3F5' : '#F4F7FB');
+      roundRect(g, cx2, cy2, chip, chip, 11);
+      g.fill();
+      if (hres === 'lose') {
+        g.strokeStyle = '#F2D5DC';
+        g.lineWidth = 2;
+        roundRect(g, cx2, cy2, chip, chip, 11);
+        g.stroke();
+      }
+      g.fillStyle = hres === 'win' ? '#FFFFFF' : (hres === 'lose' ? '#B4536B' : '#C3CFDC');
+      g.font = '700 17px "Noto Sans KR", sans-serif';
+      g.fillText(hres === 'win' ? '승' : (hres === 'lose' ? '패' : '·'), cx2 + chip / 2, cy2 + 27);
+    }
 
     /* 푸터 */
     g.fillStyle = '#94A3B8';
     g.font = '600 22px "Noto Sans KR", sans-serif';
-    g.fillText('haneum-daydream.github.io/birthday-dream', W / 2, 1270);
+    g.fillText('haneum-daydream.github.io/birthday-dream', W / 2, 1262);
     g.fillStyle = '#B6C2D1';
     g.font = '500 17px "Noto Sans KR", sans-serif';
-    g.fillText('UNOFFICIAL FAN GUIDE · HANEUM’S BIRTHDAY DREAM', W / 2, 1304);
+    g.fillText('UNOFFICIAL FAN GUIDE · HANEUM’S BIRTHDAY DREAM', W / 2, 1298);
 
     return cv;
   }
 
   el.save.addEventListener('click', function () {
     if (el.save.disabled || !st || !st.over) return;
-    var win = st.wins > st.losses;
     var label = el.save.textContent;
     el.save.disabled = true;
     el.save.textContent = '이미지 만드는 중…';
 
-    Promise.all([loadImage(win ? 'assets/poca_win.jpg' : 'assets/poca_lose.jpg'), fontsReady()])
+    var kinds = [];
+    st.pocas.forEach(function (k) { if (kinds.indexOf(k) < 0) kinds.push(k); });
+
+    var jobs = kinds.map(function (k) {
+      return loadImage(POCA[k].src).then(function (im) { return { kind: k, img: im }; });
+    });
+
+    Promise.all([Promise.all(jobs), fontsReady()])
       .then(function (res) {
-        var cv = buildCard(win, res[0]);
+        var map = {};
+        res[0].forEach(function (o) { map[o.kind] = o.img; });
+        var cv = buildCard(map);
         if (!cv || !cv.toBlob) throw new Error('canvas unavailable');
         cv.toBlob(function (blob) {
           if (!blob) throw new Error('blob failed');
@@ -2574,10 +2714,18 @@
   btns.forEach(function (b) {
     b.addEventListener('click', function () { choose(b.getAttribute('data-hand')); });
   });
-  el.again.addEventListener('click', newGame);
-  el.reset.addEventListener('click', newGame);
+  optBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = parseInt(b.getAttribute('data-rounds'), 10);
+      if (!n || !st || n === st.total) return;
+      newGame(n);
+      el.say.innerHTML = n + '판으로 새로 시작! 손을 골라 주세요';
+    });
+  });
+  el.again.addEventListener('click', function () { newGame(); });
+  el.reset.addEventListener('click', function () { newGame(); });
 
-  newGame();
+  newGame(MAX);
 })();
 </script>
 </body>
