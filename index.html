@@ -1233,7 +1233,6 @@
   }
   .rps-act:active{transform:translateY(2px);box-shadow:0 1px 0 #E9F0F8;}
   .rps-act.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 #1D4ED8;}
-  .rps-act.x{background:#0F172A;border-color:#0F172A;color:#fff;box-shadow:0 3px 0 #020617;}
   .rps-act.ghost{background:#F8FAFC;color:#64748B;box-shadow:none;}
   .rps-act:disabled{opacity:.6;cursor:default;}
 
@@ -1580,8 +1579,7 @@
         <p class="rps-inline-note" id="rpsInlineNote" hidden>📸 결과 이미지가 저장되었어요! 트윗에 사진을 첨부해 보세요</p>
 
         <div class="rps-actions">
-          <button type="button" class="rps-act primary" id="rpsSave">결과 이미지 저장 (PNG)</button>
-          <a class="rps-act x" id="rpsTweet" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">X(트위터)에 공유하기</a>
+          <button type="button" class="rps-act primary" id="rpsSave">공유 · 저장하기</button>
           <button type="button" class="rps-act ghost" id="rpsAgain">다시 하기 (NEW GAME)</button>
         </div>
       </div>
@@ -2302,7 +2300,7 @@
     opts: $('rpsOpts'),
     over: $('rpsOver'), overTitle: $('rpsOverTitle'), rec: $('rpsRec'),
     pocas: $('rpsPocas'), toast: $('rpsToast'), inlineNote: $('rpsInlineNote'),
-    save: $('rpsSave'), tweet: $('rpsTweet'), again: $('rpsAgain'), reset: $('rpsReset')
+    save: $('rpsSave'), again: $('rpsAgain'), reset: $('rpsReset')
   };
   if (!el.round || !el.choices) return;
 
@@ -2526,7 +2524,6 @@
     el.overTitle.style.color = tie ? '#334155' : (win ? '#1E293B' : '#64748B');
     el.rec.textContent = recordText();
     renderPocas();
-    el.tweet.href = tweetUrl();
 
     el.play.hidden = true;
     el.over.classList.add('show');
@@ -2818,71 +2815,8 @@
     toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, ms || 4000);
   }
 
-  /* 결과 이미지 저장 — 공유 지원 환경(아이폰 사파리 등)에서는 공유 시트에 이미지만 넘긴다 */
-  function shareImageOnly(file, label) {
-    el.save.disabled = true;
-    el.save.textContent = '공유 시트를 여는 중…';
-    try {
-      /* 트윗 문구 없이 파일만 — 공유 시트에서 [이미지 저장]을 바로 고를 수 있다 */
-      navigator.share({ files: [file] }).then(function () {
-        el.save.disabled = false;
-        el.save.textContent = '공유 완료 ✓';
-        showToast('📸 이미지가 저장·공유되었어요', 5000);
-        setTimeout(function () { el.save.textContent = label; }, 1900);
-      }).catch(function (err) {
-        el.save.disabled = false;
-        el.save.textContent = label;
-        /* 사용자가 공유 시트를 그냥 닫은 경우: 에러 없이 조용히 끝낸다 */
-        if (err && (err.name === 'AbortError' || String(err.message || '').toLowerCase().indexOf('cancel') >= 0)) return;
-        downloadForSave(label);
-      });
-    } catch (e) {
-      el.save.disabled = false;
-      el.save.textContent = label;
-      downloadForSave(label);
-    }
-  }
-
-  /* 미지원 환경(PC 등) 또는 공유 실패 시: 기존 파일 다운로드 */
-  function downloadForSave(label) {
-    el.save.disabled = true;
-    el.save.textContent = '이미지 만드는 중…';
-
-    downloadCard().then(function () {
-      el.save.disabled = false;
-      el.save.textContent = '이미지 저장 완료 ✓';
-      showToast('📸 결과 이미지가 저장되었어요!', 5000);
-      setTimeout(function () { el.save.textContent = label; }, 1900);
-    }).catch(function () {
-      el.save.disabled = false;
-      el.save.textContent = '저장이 안 됐어요 · 다시 눌러 주세요';
-      setTimeout(function () { el.save.textContent = label; }, 2600);
-    });
-  }
-
-  el.save.addEventListener('click', function () {
-    if (el.save.disabled || !st || !st.over) return;
-    var label = el.save.textContent;
-
-    if (canShareFiles) {
-      /* 캐시된 File 이 있으면 비동기 대기 없이 곧바로 공유 시트 (iOS 제스처 유지) */
-      if (cachedCardFile) { shareImageOnly(cachedCardFile, label); return; }
-      el.save.disabled = true;
-      el.save.textContent = '이미지 만드는 중…';
-      ensureCardFile().then(function (file) {
-        if (file) { el.save.disabled = false; shareImageOnly(file, label); return; }
-        downloadForSave(label);
-      });
-      return;
-    }
-
-    downloadForSave(label);
-  });
-
-  /* ---------- X 공유: iOS 기본 공유 시트(Web Share) 우선 ---------- */
-  function tweetTextWithUrl() {
-    return tweetText() + '\n' + SITE;
-  }
+  /* ---------- 결과 공유·저장: iOS 기본 공유 시트(Web Share) 우선 ---------- */
+  var SHARE_LABEL = '공유 · 저장하기';
 
   /* 파일 공유(Web Share Level 2) 지원 여부 — 판정은 한 번만 */
   var canShareFiles = (function () {
@@ -2914,13 +2848,14 @@
 
   var sharing = false;
 
-  /* 기본 공유 시트에 카드 파일과 글을 넘긴다 (클릭 제스처 안에서 즉시 호출) */
-  function shareToSystemSheet(file) {
+  /* 공유 시트에 카드 파일과 결과 문구(해시태그·링크 없음)를 넘긴다 */
+  function shareResultCard(file) {
     if (!file) { sharing = false; fallbackTweetShare(); return; }
     try {
-      navigator.share({ files: [file], text: tweetTextWithUrl() }).then(function () {
+      /* 공유 시트 하나에서 [이미지 저장]도, [X] 등 다른 앱 공유도 고를 수 있다 */
+      navigator.share({ files: [file], text: tweetText() }).then(function () {
         sharing = false;
-        showToast('📸 공유가 완료되었어요!', 5000);
+        showToast('📸 이미지가 저장·공유되었어요', 5000);
       }).catch(function (err) {
         sharing = false;
         /* 사용자가 공유 시트를 그냥 닫은 경우: 에러 없이 조용히 끝낸다 */
@@ -2933,20 +2868,23 @@
     }
   }
 
-  el.tweet.addEventListener('click', function (ev) {
-    ev.preventDefault();
-    if (!st || !st.over || sharing) return;
+  /* 공유 · 저장하기 — 모바일은 공유 시트(저장·공유를 한 번에), PC 는 저장 + X 작성창 */
+  el.save.addEventListener('click', function () {
+    if (el.save.disabled || !st || !st.over || sharing) return;
 
-    if (canShareFiles) {
-      sharing = true;
-      /* 캐시된 File 이 있으면 비동기 대기 없이 곧바로 share (iOS 제스처 유지) */
-      if (cachedCardFile) { shareToSystemSheet(cachedCardFile); return; }
-      /* 캐시가 아직 만드는 중일 때만 기다렸다 시도 */
-      ensureCardFile().then(shareToSystemSheet);
-      return;
-    }
+    if (!canShareFiles) { fallbackTweetShare(); return; }
 
-    fallbackTweetShare();
+    sharing = true;
+    /* 캐시된 File 이 있으면 비동기 대기 없이 곧바로 share (iOS 제스처 유지) */
+    if (cachedCardFile) { shareResultCard(cachedCardFile); return; }
+
+    el.save.disabled = true;
+    el.save.textContent = '이미지 만드는 중…';
+    ensureCardFile().then(function (file) {
+      el.save.disabled = false;
+      el.save.textContent = SHARE_LABEL;
+      shareResultCard(file);   /* File 이 없으면 내부에서 저장 경로로 */
+    });
   });
 
   btns.forEach(function (b) {
