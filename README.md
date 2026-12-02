@@ -21,6 +21,8 @@
 | `assets/album_*.jpg` | 공식 앨범 커버 7종 |
 | `assets/fanchant_medley.jpg` · `fanchant_friend.jpg` | 공식 응원법 영상 썸네일 |
 | `assets/fanchant_ii.jpg` · `fanchant_only1.jpg` · `fanchant_wanna.jpg` | 공식 X 응원법 이미지 (사이트 내 라이트박스로 열림) |
+| `assets/rps_rock.png` · `rps_paper.png` · `rps_scissors.png` | 1:1 가위바위보 손 일러스트 3종 (에버라인 공지에서 추출, 투명 배경) |
+| `assets/poca_win.jpg` · `poca_lose.jpg` | 이기면 받는 `아티스트 LOSE` / 지면 받는 `아티스트 WIN` 포카 (에버라인 공지 미리보기) |
 
 ## 주요 기능
 
@@ -31,6 +33,8 @@
 - 응원법 이미지 3종은 사이트 안에서 어두운 배경의 라이트박스로 크게 보기 (X로 이동하지 않음)
 - 최신 발매순 앨범 7종 타임라인 — EP는 공식 재생목록, 싱글은 공식 MV(없으면 라이브 클립/스페셜 클립)
 - 생일 초대장 무드의 이중 보더 카드 · `Great Vibes` + `Playfair Display` 타이틀
+- **1:1 가위바위보 미니게임** (`#rps-game`) — 최대 5판, 무승부는 카운트 없이 재대결, 5판 마친 뒤 승패에 따라 아티스트 포카 공개 · 결과 이미지(PNG) 저장 · X 공유
+- 상단 퀵탭(공연 정보 / 가위바위보 / 떼창 가사 / 앨범)으로 바로 이동
 
 ## 참고
 

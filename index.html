@@ -19,7 +19,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
 
 <script type="application/ld+json">
 {
@@ -921,6 +921,284 @@
   @media (prefers-reduced-motion:reduce){
     #snowCanvas{display:none !important;}
   }
+
+  /* ================= quick jump nav ================= */
+  .quicknav{
+    display:flex;gap:6px;
+    padding:9px 16px;
+    overflow-x:auto;overflow-y:hidden;
+    background:rgba(255,255,255,.72);
+    border-bottom:1px solid var(--line-soft);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .quicknav::-webkit-scrollbar{display:none;}
+  .quicknav a{
+    flex:none;display:inline-flex;align-items:center;gap:5px;
+    padding:6px 11px;border-radius:99px;
+    font-size:11px;font-weight:700;color:#475569;letter-spacing:-0.01em;
+    background:#fff;border:1px solid var(--line);
+    white-space:nowrap;
+  }
+  .quicknav a .n{
+    font-size:8px;font-weight:700;color:#B6C2D1;letter-spacing:.06em;
+    font-variant-numeric:tabular-nums;
+  }
+  .quicknav a.is-game{
+    background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue);
+  }
+  #guide,#rps-game,#singalong,#albums{scroll-margin-top:58px;}
+
+  /* ================= 1:1 가위바위보 미니게임 ================= */
+  .rps-lead{
+    margin:7px 0 0;
+    font-size:11.5px;line-height:1.75;color:var(--muted);letter-spacing:0;
+  }
+  .rps-lead b{color:#475569;font-weight:700;}
+
+  .rps-cab{
+    position:relative;
+    margin-top:14px;
+    padding:12px 12px 14px;
+    border:2px solid #D8E4F2;
+    border-radius:20px;
+    background:linear-gradient(180deg,#FFFFFF 0%, #F7FBFF 55%, #EDF5FF 100%);
+    box-shadow:0 20px 36px -30px rgba(37,99,235,.55), inset 0 1px 0 #fff;
+  }
+  .rps-cab::before{
+    content:"";position:absolute;inset:5px;border-radius:15px;
+    border:1px dashed rgba(191,219,254,.8);
+    pointer-events:none;
+  }
+
+  .rps-bar{
+    position:relative;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin:1px 2px 9px;
+  }
+  .rps-badge{
+    display:inline-flex;align-items:center;
+    padding:7px 8px 6px;border-radius:7px;
+    background:var(--blue);color:#fff;
+    font-family:'Press Start 2P',ui-monospace,monospace;
+    font-size:8px;line-height:1;letter-spacing:.02em;
+    box-shadow:0 3px 0 #1D4ED8;
+  }
+  .rps-round{
+    display:inline-flex;align-items:center;
+    padding:7px 9px 6px;border-radius:7px;
+    background:#fff;border:1.5px solid #DCE5F0;
+    color:#334155;
+    font-family:'Press Start 2P',ui-monospace,monospace;
+    font-size:8.5px;line-height:1;letter-spacing:0;
+    font-variant-numeric:tabular-nums;
+    box-shadow:0 2px 0 #E2E8F0;
+  }
+  .rps-round.is-final{color:var(--blue);border-color:var(--blue-line);}
+
+  .rps-score{
+    position:relative;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+    margin-bottom:9px;
+  }
+  .rps-score div{
+    display:flex;align-items:baseline;justify-content:center;gap:4px;
+    padding:6px 4px;
+    background:#fff;border:1.5px solid #E6EDF6;border-radius:10px;
+  }
+  .rps-score b{
+    font-family:'Press Start 2P',ui-monospace,monospace;
+    font-size:11px;line-height:1;color:#334155;
+    font-variant-numeric:tabular-nums;
+  }
+  .rps-score span{font-size:10px;font-weight:700;color:#94A3B8;}
+  .rps-score .win b{color:var(--blue);}
+  .rps-score .lose b{color:#C07688;}
+
+  .rps-stage{
+    position:relative;
+    display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;
+  }
+  .rps-player{
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    padding:8px 5px 6px;
+    background:#fff;border:1.5px solid #E4ECF6;border-radius:14px;
+    transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .rps-player.me{
+    background:linear-gradient(180deg,#FFFFFF 0%,#F6FAFF 100%);
+    border-color:var(--blue-line);
+  }
+  .rps-player .who{
+    font-size:10px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;line-height:1.25;
+    text-align:center;
+  }
+  .rps-player .who i{
+    display:block;font-style:normal;
+    font-size:7px;font-weight:700;letter-spacing:.16em;color:#A9B7C9;
+  }
+  .rps-hand{
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    width:100%;height:80px;
+  }
+  .rps-hand .ph[hidden],
+  .rps-hand img[hidden]{display:none !important;}
+  .rps-hand .ph{
+    display:flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border-radius:50%;
+    border:1.5px dashed #D3E1F1;background:#F8FBFF;
+    font-family:'Press Start 2P',ui-monospace,monospace;
+    font-size:12px;color:#B9CCE4;
+  }
+  .rps-hand img{
+    height:66px;width:auto;max-width:none;
+    filter:drop-shadow(0 5px 7px rgba(37,99,235,.12));
+    transition:transform .16s ease;
+  }
+  .rps-hand.is-shuffling img{animation:rpsShake .18s linear infinite;}
+  .rps-hand.is-win img{animation:rpsBounce .5s ease both;}
+  .rps-hand.is-lose img{animation:rpsSag .5s ease both;}
+  .rps-hand.is-draw img{animation:rpsShake .3s ease 2;}
+  @keyframes rpsShake{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-3px) rotate(2deg);}}
+  @keyframes rpsBounce{0%{transform:translateY(0) scale(1);}35%{transform:translateY(-10px) scale(1.08);}65%{transform:translateY(2px) scale(.98);}100%{transform:translateY(0) scale(1);}}
+  @keyframes rpsSag{0%{transform:translateY(0);}40%{transform:translateY(4px) rotate(-5deg);}100%{transform:translateY(0);}}
+  .rps-vs{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding-bottom:14px;
+  }
+  .rps-vs b{
+    font-family:'Press Start 2P',ui-monospace,monospace;
+    font-size:8px;color:#B6C2D1;letter-spacing:.04em;
+  }
+
+  .rps-say{
+    margin:10px 0 8px;min-height:18px;
+    text-align:center;font-size:12px;font-weight:700;color:#475569;letter-spacing:-0.01em;
+    line-height:1.5;
+  }
+  .rps-say .w{color:var(--blue);}
+  .rps-say .l{color:#B4536B;}
+  .rps-say .d{color:#7C8CA1;}
+
+  .rps-hist{display:flex;justify-content:center;gap:6px;margin-bottom:11px;}
+  .rps-hist .dot{
+    display:flex;align-items:center;justify-content:center;
+    width:27px;height:27px;border-radius:9px;
+    background:#F4F7FB;border:1px dashed #DFE7F1;color:#B6C2D1;
+    font-size:11px;font-weight:700;
+    font-variant-numeric:tabular-nums;
+    transition:all .2s ease;
+  }
+  .rps-hist .dot.win{
+    background:var(--blue);border:1px solid var(--blue);color:#fff;
+    box-shadow:0 2px 0 #1D4ED8;
+  }
+  .rps-hist .dot.lose{
+    background:#FDF3F5;border:1px solid #F2D5DC;color:#B4536B;
+  }
+  .rps-hist .dot.now{
+    background:#fff;border:1px solid var(--blue-line);color:var(--blue);
+    box-shadow:0 0 0 3px rgba(37,99,235,.08);
+  }
+
+  .rps-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+  .rps-btn{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:8px 4px 7px;
+    background:#fff;border:1.5px solid #DCE5F0;border-radius:14px;
+    box-shadow:0 3px 0 #E7EEF7;
+    cursor:pointer;
+    transition:transform .1s ease, box-shadow .1s ease, border-color .15s ease;
+  }
+  .rps-btn img{height:38px;width:auto;pointer-events:none;}
+  .rps-btn span.lb{font-size:11px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;line-height:1.2;}
+  .rps-btn:hover{border-color:var(--blue-line);}
+  .rps-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #E7EEF7;}
+  .rps-btn:disabled{opacity:.45;cursor:default;}
+  .rps-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+
+  .rps-reset{
+    display:block;margin:11px auto 0;padding:5px 10px;
+    background:none;border:0;cursor:pointer;
+    font-size:10px;font-weight:600;color:#A9B7C9;letter-spacing:0;
+    text-decoration:underline;text-underline-offset:3px;text-decoration-color:#DCE5F0;
+  }
+
+  /* --- final result --- */
+  .rps-over{display:none;text-align:center;padding:4px 2px 0;}
+  .rps-over.show{display:block;animation:rpsPop .36s cubic-bezier(.22,.68,.24,1) both;}
+  @keyframes rpsPop{from{opacity:0;transform:translateY(8px) scale(.985);}to{opacity:1;transform:none;}}
+  .rps-over-tag{
+    margin:0;
+    font-family:'Press Start 2P',ui-monospace,monospace;
+    font-size:8px;letter-spacing:.08em;color:var(--blue);line-height:1;
+  }
+  .rps-over h3{
+    margin:9px 0 0;
+    font-size:21px;font-weight:800;letter-spacing:-0.03em;color:var(--ink);line-height:1.3;
+  }
+  .rps-over .rps-rec{
+    margin:5px 0 0;
+    font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;
+    font-variant-numeric:tabular-nums;
+  }
+  .rps-poca{
+    margin:13px auto 0;
+    width:min(240px,62%);
+    padding:7px;
+    background:#fff;border:1px solid #E2E8F0;border-radius:15px;
+    box-shadow:0 24px 40px -30px rgba(30,41,59,.6);
+  }
+  .rps-poca-in{
+    position:relative;overflow:hidden;border-radius:9px;
+    aspect-ratio:68 / 104;background:#EDF3FA;
+  }
+  .rps-poca-in img{width:100%;height:100%;object-fit:cover;}
+  .rps-poca-in::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.5) 45%,rgba(191,219,254,.34) 52%,rgba(255,255,255,0) 62%);
+    animation:rpsSheen 4.2s ease-in-out infinite;
+  }
+  @keyframes rpsSheen{
+    0%,58%{transform:translateX(-38%);opacity:0;}
+    66%{opacity:1;}
+    100%{transform:translateX(38%);opacity:0;}
+  }
+  .rps-poca-cap{
+    margin:8px 0 0;
+    font-family:'Press Start 2P',ui-monospace,monospace;
+    font-size:7px;letter-spacing:.06em;color:#93A5BA;line-height:1.6;
+  }
+  .rps-comment{
+    margin:9px 0 0;padding:0 4px;
+    font-size:11.5px;line-height:1.75;color:#64748B;letter-spacing:0;
+  }
+  .rps-actions{display:flex;flex-direction:column;gap:8px;margin:15px 0 2px;}
+  .rps-act{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;padding:11px 10px;
+    border-radius:12px;border:1.5px solid #DCE5F0;background:#fff;
+    color:var(--ink);font-size:12px;font-weight:700;letter-spacing:-0.01em;
+    box-shadow:0 3px 0 #E9F0F8;cursor:pointer;
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .rps-act:active{transform:translateY(2px);box-shadow:0 1px 0 #E9F0F8;}
+  .rps-act.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 0 #1D4ED8;}
+  .rps-act.x{background:#0F172A;border-color:#0F172A;color:#fff;box-shadow:0 3px 0 #020617;}
+  .rps-act.ghost{background:#F8FAFC;color:#64748B;box-shadow:none;}
+  .rps-act:disabled{opacity:.6;cursor:default;}
+
+  .rps-note{
+    margin:11px 2px 0;
+    font-size:10.5px;line-height:1.7;color:#A9B7C9;letter-spacing:0;
+  }
+
+  @media (max-width:359px){
+    .rps-btn img{height:34px;}
+    .rps-hand{height:72px;}
+    .rps-hand img{height:60px;}
+    .rps-over h3{font-size:19px;}
+  }
 </style>
 </head>
 <body>
@@ -1003,6 +1281,13 @@
       <a class="mini-book book-link" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">예매하기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
+
+  <nav class="quicknav" aria-label="페이지 바로가기">
+    <a href="#guide"><span class="n">01</span>공연 정보</a>
+    <a class="is-game" href="#rps-game"><span aria-hidden="true">✊</span>가위바위보</a>
+    <a href="#singalong"><span class="n">02</span>떼창 가사</a>
+    <a href="#albums"><span class="n">03</span>앨범</a>
+  </nav>
 
   <!-- ================= HERO / INVITATION ================= -->
   <header class="hero">
@@ -1159,6 +1444,87 @@
         </li>
       </ul>
     </div>
+  </section>
+
+  <!-- ================= PLAY · 1:1 ROCK-PAPER-SCISSORS ================= -->
+  <section class="sec sec-rps" id="rps-game">
+    <div class="sec-head">
+      <span class="kicker">Play · Mini Game</span>
+      <h2>한음과 1:1 가위바위보</h2>
+      <p class="rps-lead">
+        최대 <b>5판</b>까지 · 무승부는 <b>다시 한 판</b> (카운트 X)<br />
+        이기면 <b>아티스트 LOSE</b> 포카, 지면 <b>아티스트 WIN</b> 포카!
+      </p>
+    </div>
+
+    <div class="rps-cab" id="rpsGame">
+      <div class="rps-bar">
+        <span class="rps-badge">1:1 RPS</span>
+        <span class="rps-round" id="rpsRound">ROUND 1 / 5</span>
+      </div>
+
+      <div class="rps-score" aria-label="현재 전적">
+        <div class="win"><b id="rpsW">0</b><span>승</span></div>
+        <div class="lose"><b id="rpsL">0</b><span>패</span></div>
+        <div class="draw"><b id="rpsD">0</b><span>무</span></div>
+      </div>
+
+      <div id="rpsPlay">
+        <div class="rps-stage">
+          <div class="rps-player me">
+            <span class="who">나 <i>FAN</i></span>
+            <div class="rps-hand" id="rpsMe"><span class="ph" aria-hidden="true">?</span><img alt="" hidden /></div>
+          </div>
+          <div class="rps-vs"><b>VS</b></div>
+          <div class="rps-player him">
+            <span class="who">한음 <i>HANEUM</i></span>
+            <div class="rps-hand" id="rpsHim"><span class="ph" aria-hidden="true">?</span><img alt="" hidden /></div>
+          </div>
+        </div>
+
+        <p class="rps-say" id="rpsSay" aria-live="polite">손을 골라 주세요!</p>
+        <div class="rps-hist" id="rpsHist" aria-hidden="true"></div>
+
+        <div class="rps-choices" id="rpsChoices">
+          <button type="button" class="rps-btn" data-hand="scissors" aria-label="가위 내기">
+            <img src="assets/rps_scissors.png" width="244" height="372" alt="" />
+            <span class="lb">가위</span>
+          </button>
+          <button type="button" class="rps-btn" data-hand="rock" aria-label="바위 내기">
+            <img src="assets/rps_rock.png" width="272" height="312" alt="" />
+            <span class="lb">바위</span>
+          </button>
+          <button type="button" class="rps-btn" data-hand="paper" aria-label="보 내기">
+            <img src="assets/rps_paper.png" width="256" height="384" alt="" />
+            <span class="lb">보</span>
+          </button>
+        </div>
+
+        <button type="button" class="rps-reset" id="rpsReset">처음부터 다시</button>
+      </div>
+
+      <div class="rps-over" id="rpsOver" aria-live="polite">
+        <p class="rps-over-tag">FINAL RESULT</p>
+        <h3 id="rpsOverTitle">최종 승리!</h3>
+        <p class="rps-rec" id="rpsRec">3승 2패</p>
+
+        <div class="rps-poca">
+          <div class="rps-poca-in">
+            <img id="rpsPoca" src="assets/poca_win.jpg" width="335" height="520" alt="아티스트 LOSE 포토카드" />
+          </div>
+        </div>
+        <p class="rps-poca-cap" id="rpsPocaCap">ARTIST LOSE POCA</p>
+        <p class="rps-comment" id="rpsComment"></p>
+
+        <div class="rps-actions">
+          <button type="button" class="rps-act primary" id="rpsSave">결과 이미지 저장 (PNG)</button>
+          <a class="rps-act x" id="rpsTweet" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">X(트위터)에 공유하기</a>
+          <button type="button" class="rps-act ghost" id="rpsAgain">다시 하기 (NEW GAME)</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="rps-note">※ 실제 1:1 가위바위보 이벤트는 12.20 팬콘 현장에서 진행돼요. 이 게임은 팬 재미용이에요!</p>
   </section>
 
   <!-- ================= 02 SING ALONG ================= -->
@@ -1835,6 +2201,383 @@
     if (mq.addEventListener) mq.addEventListener('change', onMq);
     else if (mq.addListener) mq.addListener(onMq);
   }
+})();
+</script>
+
+<!-- 1:1 가위바위보 미니게임 -->
+<script>
+(function () {
+  var root = document.getElementById('rpsGame');
+  if (!root) return;
+
+  var SITE = 'https://haneum-daydream.github.io/birthday-dream/';
+  var MAX = 5;
+  var HANDS = ['scissors', 'rock', 'paper'];
+  var LABEL = { scissors: '가위', rock: '바위', paper: '보' };
+  var SRC = {
+    scissors: 'assets/rps_scissors.png',
+    rock: 'assets/rps_rock.png',
+    paper: 'assets/rps_paper.png'
+  };
+  var BEATS = { scissors: 'paper', paper: 'rock', rock: 'scissors' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    round: $('rpsRound'),
+    w: $('rpsW'), l: $('rpsL'), d: $('rpsD'),
+    play: $('rpsPlay'), me: $('rpsMe'), him: $('rpsHim'),
+    say: $('rpsSay'), hist: $('rpsHist'), choices: $('rpsChoices'),
+    over: $('rpsOver'), overTitle: $('rpsOverTitle'), rec: $('rpsRec'),
+    poca: $('rpsPoca'), pocaCap: $('rpsPocaCap'), comment: $('rpsComment'),
+    save: $('rpsSave'), tweet: $('rpsTweet'), again: $('rpsAgain'), reset: $('rpsReset')
+  };
+  if (!el.round || !el.choices) return;
+
+  var btns = [].slice.call(el.choices.querySelectorAll('.rps-btn'));
+  var st = null;
+  var timers = [], intervals = [];
+
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopAll() {
+    timers.forEach(clearTimeout); timers = [];
+    intervals.forEach(clearInterval); intervals = [];
+  }
+
+  function setHand(box, hand) {
+    var img = box.querySelector('img'), ph = box.querySelector('.ph');
+    if (!hand) { img.hidden = true; ph.hidden = false; return; }
+    if (img.getAttribute('src') !== SRC[hand]) img.src = SRC[hand];
+    img.alt = LABEL[hand]; img.hidden = false; ph.hidden = true;
+  }
+  function clearFx() {
+    [el.me, el.him].forEach(function (b) {
+      b.classList.remove('is-win', 'is-lose', 'is-draw', 'is-shuffling');
+    });
+  }
+  function setDisabled(v) { btns.forEach(function (b) { b.disabled = v; }); }
+
+  function renderHist() {
+    var html = '', i, r, cls;
+    for (i = 0; i < MAX; i++) {
+      r = st.hist[i];
+      cls = 'dot';
+      if (r === 'win') cls += ' win';
+      else if (r === 'lose') cls += ' lose';
+      else if (i === st.hist.length && !st.over) cls += ' now';
+      html += '<span class="' + cls + '">' + (r === 'win' ? '승' : r === 'lose' ? '패' : (i + 1)) + '</span>';
+    }
+    el.hist.innerHTML = html;
+  }
+
+  function renderScore() {
+    el.w.textContent = st.wins;
+    el.l.textContent = st.losses;
+    el.d.textContent = st.ties;
+    el.round.textContent = st.over ? 'FINAL' : 'ROUND ' + Math.min(st.round, MAX) + ' / ' + MAX;
+    el.round.classList.toggle('is-final', !!st.over);
+    renderHist();
+  }
+
+  function newGame() {
+    stopAll();
+    st = { round: 1, wins: 0, losses: 0, ties: 0, hist: [], locked: false, over: false };
+    clearFx();
+    setHand(el.me, null);
+    setHand(el.him, null);
+    el.say.innerHTML = '손을 골라 주세요!';
+    el.over.classList.remove('show');
+    el.play.hidden = false;
+    setDisabled(false);
+    renderScore();
+  }
+
+  function choose(hand) {
+    if (!st || st.locked || st.over) return;
+    st.locked = true;
+    setDisabled(true);
+    clearFx();
+    el.say.textContent = '두구두구…';
+    el.me.classList.add('is-shuffling');
+    el.him.classList.add('is-shuffling');
+
+    var sh = setInterval(function () {
+      setHand(el.me, HANDS[(Math.random() * 3) | 0]);
+      setHand(el.him, HANDS[(Math.random() * 3) | 0]);
+    }, 70);
+    intervals.push(sh);
+
+    later(function () {
+      clearInterval(sh);
+      var him = HANDS[(Math.random() * 3) | 0];
+      el.me.classList.remove('is-shuffling');
+      el.him.classList.remove('is-shuffling');
+      setHand(el.me, hand);
+      setHand(el.him, him);
+
+      if (hand === him) drawn();
+      else if (BEATS[hand] === him) decided('win');
+      else decided('lose');
+    }, 450);
+  }
+
+  function drawn() {
+    st.ties++;
+    el.me.classList.add('is-draw');
+    el.him.classList.add('is-draw');
+    el.say.innerHTML = '<b class="d">비겼다! 다시 한 판!</b> (카운트 X)';
+    renderScore();
+    later(function () {
+      st.locked = false;
+      setDisabled(false);
+      clearFx();
+      el.say.innerHTML = '한 판 더! 손을 골라 주세요';
+    }, 1000);
+  }
+
+  function decided(res) {
+    st.hist.push(res);
+    if (res === 'win') st.wins++; else st.losses++;
+    st.round = st.hist.length + 1;
+
+    el.me.classList.add('is-' + res);
+    el.him.classList.add('is-' + (res === 'win' ? 'lose' : 'win'));
+    el.say.innerHTML = res === 'win'
+      ? '<b class="w">이겼다!</b> 아티스트 LOSE 포카 확정 ✌️'
+      : '<b class="l">졌다…</b> 아티스트 WIN 포카를 받게 되었어요';
+
+    if (st.hist.length >= MAX) {
+      st.over = true;
+      renderScore();
+      later(showResult, 1150);
+    } else {
+      renderScore();
+      later(function () {
+        st.locked = false;
+        setDisabled(false);
+        el.say.innerHTML = '다음 판! 손을 골라 주세요';
+      }, 1100);
+    }
+  }
+
+  function tweetText(win) {
+    var head = '2026 JANG HANEUM FAN-CON 1:1 가위바위보';
+    return win
+      ? head + '에서 ' + st.wins + '승 ' + st.losses + '패로 이겼다! ✌️ 아티스트 LOSE 포카 받는 날'
+      : head + ' ' + st.wins + '승 ' + st.losses + '패… 아티스트 WIN 포카 받았습니다 🫠';
+  }
+
+  function showResult() {
+    var win = st.wins > st.losses;
+    var rec = st.wins + '승 ' + st.losses + '패' + (st.ties ? ' · 무승부 ' + st.ties + '회' : '');
+
+    el.overTitle.textContent = win ? '최종 승리!' : '최종 패배...';
+    el.overTitle.style.color = win ? '#1E293B' : '#64748B';
+    el.rec.textContent = rec;
+    el.poca.src = win ? 'assets/poca_win.jpg' : 'assets/poca_lose.jpg';
+    el.poca.alt = win ? '아티스트 LOSE 포토카드' : '아티스트 WIN 포토카드';
+    el.pocaCap.textContent = win ? 'ARTIST LOSE POCA' : 'ARTIST WIN POCA';
+    el.comment.textContent = win
+      ? '5판의 주인공은 바로 나! 아티스트 LOSE 포카는 12.20 팬콘 현장에서 받아요 🎂'
+      : '한음이 더 셌다… 아티스트 WIN 포카를 받게 되었어요. 다음 판엔 꼭 이기자!';
+    el.tweet.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(tweetText(win)) +
+      '&url=' + encodeURIComponent(SITE);
+
+    el.play.hidden = true;
+    el.over.classList.add('show');
+  }
+
+  /* ---------- 결과 이미지 (canvas) ---------- */
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var im = new Image();
+      im.onload = function () { resolve(im); };
+      im.onerror = reject;
+      im.src = src;
+    });
+  }
+  function fontsReady() {
+    if (document.fonts && document.fonts.ready) {
+      return document.fonts.ready.then(function () { return true; }, function () { return true; });
+    }
+    return Promise.resolve(true);
+  }
+
+  function drawCover(g, img, x, y, w, h, r) {
+    g.save();
+    roundRect(g, x, y, w, h, r);
+    g.clip();
+    var s = Math.max(w / img.width, h / img.height);
+    var dw = img.width * s, dh = img.height * s;
+    g.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    g.restore();
+  }
+
+  function buildCard(win, img) {
+    var W = 1080, H = 1350;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var g = cv.getContext('2d');
+    if (!g) return null;
+
+    var bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#FFFFFF');
+    bg.addColorStop(0.55, '#F7FBFF');
+    bg.addColorStop(1, '#E8F1FB');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+
+    g.strokeStyle = '#DCE5F0';
+    g.lineWidth = 2;
+    roundRect(g, 26, 26, W - 52, H - 52, 34);
+    g.stroke();
+
+    g.textAlign = 'center';
+    var canSpace = ('letterSpacing' in g);
+
+    g.fillStyle = '#2563EB';
+    g.font = '700 24px "Noto Sans KR", sans-serif';
+    if (canSpace) g.letterSpacing = '5px';
+    g.fillText('2026 JANG HANEUM FAN-CON', W / 2, 118);
+    if (canSpace) g.letterSpacing = '0px';
+
+    g.fillStyle = '#1E293B';
+    g.font = '400 56px "Great Vibes", cursive';
+    g.fillText("Haneum's Birthday Dream", W / 2, 196);
+
+    g.font = '800 60px "Noto Sans KR", sans-serif';
+    g.fillText('1:1 가위바위보', W / 2, 292);
+
+    /* 결과 배지 */
+    var badge = win ? 'FAN WIN' : 'FAN LOSE';
+    g.font = '12px "Press Start 2P", monospace';
+    var bw = g.measureText(badge).width + 58, bh = 46;
+    var bx = (W - bw) / 2, by = 322;
+    g.fillStyle = win ? '#2563EB' : '#0F172A';
+    roundRect(g, bx, by, bw, bh, 23);
+    g.fill();
+    g.fillStyle = '#FFFFFF';
+    g.textBaseline = 'middle';
+    g.fillText(badge, W / 2, by + bh / 2 + 1);
+    g.textBaseline = 'alphabetic';
+
+    /* 포카 */
+    var pw = 392, ph = 600;
+    var px = (W - pw) / 2 - 14, py = 392;
+    g.save();
+    g.shadowColor = 'rgba(30,41,59,.26)';
+    g.shadowBlur = 44;
+    g.shadowOffsetY = 18;
+    g.fillStyle = '#FFFFFF';
+    roundRect(g, px, py, pw + 28, ph + 28, 24);
+    g.fill();
+    g.restore();
+
+    drawCover(g, img, px + 14, py + 14, pw, ph, 14);
+
+    var holo = g.createLinearGradient(px + 14, py + 14, px + 14 + pw, py + 14 + ph);
+    holo.addColorStop(0.32, 'rgba(255,255,255,0)');
+    holo.addColorStop(0.45, 'rgba(255,255,255,.40)');
+    holo.addColorStop(0.54, 'rgba(191,219,254,.28)');
+    holo.addColorStop(0.68, 'rgba(255,255,255,0)');
+    g.save();
+    roundRect(g, px + 14, py + 14, pw, ph, 14);
+    g.clip();
+    g.fillStyle = holo;
+    g.fillRect(px + 14, py + 14, pw, ph);
+    g.restore();
+
+    /* 판별 칩 */
+    var chip = 44, gap = 10, i, x, r;
+    var total = MAX * chip + (MAX - 1) * gap;
+    var cx0 = (W - total) / 2, cy = 1052;
+    for (i = 0; i < MAX; i++) {
+      r = st.hist[i];
+      x = cx0 + i * (chip + gap);
+      g.fillStyle = r === 'win' ? '#2563EB' : (r === 'lose' ? '#FDF3F5' : '#F4F7FB');
+      roundRect(g, x, cy, chip, chip, 12);
+      g.fill();
+      if (r === 'lose') {
+        g.strokeStyle = '#F2D5DC';
+        g.lineWidth = 2;
+        roundRect(g, x, cy, chip, chip, 12);
+        g.stroke();
+      }
+      g.fillStyle = r === 'win' ? '#FFFFFF' : (r === 'lose' ? '#B4536B' : '#C3CFDC');
+      g.font = '700 20px "Noto Sans KR", sans-serif';
+      g.fillText(r === 'win' ? '승' : (r === 'lose' ? '패' : '·'), x + chip / 2, cy + 30);
+    }
+
+    /* 전적 */
+    g.fillStyle = '#1E293B';
+    g.font = '800 46px "Noto Sans KR", sans-serif';
+    g.fillText(st.wins + '승 ' + st.losses + '패' + (st.ties ? ' · 무승부 ' + st.ties + '회' : ''), W / 2, 1158);
+
+    g.fillStyle = '#64748B';
+    g.font = '500 25px "Noto Sans KR", sans-serif';
+    g.fillText(win ? '아티스트 LOSE 포카 · 2026.12.20 팬콘 현장 수령'
+                   : '아티스트 WIN 포카 · 2026.12.20 팬콘 현장 수령', W / 2, 1204);
+
+    /* 푸터 */
+    g.fillStyle = '#94A3B8';
+    g.font = '600 22px "Noto Sans KR", sans-serif';
+    g.fillText('haneum-daydream.github.io/birthday-dream', W / 2, 1270);
+    g.fillStyle = '#B6C2D1';
+    g.font = '500 17px "Noto Sans KR", sans-serif';
+    g.fillText('UNOFFICIAL FAN GUIDE · HANEUM’S BIRTHDAY DREAM', W / 2, 1304);
+
+    return cv;
+  }
+
+  el.save.addEventListener('click', function () {
+    if (el.save.disabled || !st || !st.over) return;
+    var win = st.wins > st.losses;
+    var label = el.save.textContent;
+    el.save.disabled = true;
+    el.save.textContent = '이미지 만드는 중…';
+
+    Promise.all([loadImage(win ? 'assets/poca_win.jpg' : 'assets/poca_lose.jpg'), fontsReady()])
+      .then(function (res) {
+        var cv = buildCard(win, res[0]);
+        if (!cv || !cv.toBlob) throw new Error('canvas unavailable');
+        cv.toBlob(function (blob) {
+          if (!blob) throw new Error('blob failed');
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'haneum-rps-result.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+          el.save.disabled = false;
+          el.save.textContent = '이미지 저장 완료 ✓';
+          setTimeout(function () { el.save.textContent = label; }, 1900);
+        }, 'image/png');
+      })
+      .catch(function () {
+        el.save.disabled = false;
+        el.save.textContent = '저장이 안 됐어요 · 다시 눌러 주세요';
+        setTimeout(function () { el.save.textContent = label; }, 2600);
+      });
+  });
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { choose(b.getAttribute('data-hand')); });
+  });
+  el.again.addEventListener('click', newGame);
+  el.reset.addEventListener('click', newGame);
+
+  newGame();
 })();
 </script>
 </body>
