@@ -2600,7 +2600,9 @@
     var cardH = Math.round(cardW * 104 / 68);
     var gap = 24, capH = 28;
     var areaH = rows.length * (cardH + capH) + (rows.length - 1) * 20;
-    var y = 386;
+    /* 포카가 적으면 아래 여백이 과해지지 않게 내용 블록을 살짝 아래로 중앙 정렬 */
+    var shift = Math.max(0, (1200 - (386 + areaH + 186)) / 2);
+    var y = 386 + shift;
     var idx = 0, r, j, k, p, rowW, x0, cx;
 
     for (r = 0; r < rows.length; r++) {
