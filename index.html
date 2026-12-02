@@ -2848,12 +2848,12 @@
 
   var sharing = false;
 
-  /* 공유 시트에 카드 파일과 결과 문구(해시태그·링크 없음)를 넘긴다 */
+  /* 공유 시트에 카드 파일과 결과 문구 + 사이트 링크(해시태그 없음)를 넘긴다 */
   function shareResultCard(file) {
     if (!file) { sharing = false; fallbackTweetShare(); return; }
     try {
       /* 공유 시트 하나에서 [이미지 저장]도, [X] 등 다른 앱 공유도 고를 수 있다 */
-      navigator.share({ files: [file], text: tweetText() }).then(function () {
+      navigator.share({ files: [file], text: tweetText() + '\n' + SITE }).then(function () {
         sharing = false;
         showToast('📸 이미지가 저장·공유되었어요', 5000);
       }).catch(function (err) {
