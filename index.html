@@ -1196,8 +1196,8 @@
   }
   .rps-poca-tag.win{color:#7E9FC4;}
   .rps-toast{
-    position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));
-    z-index:90;
+    position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));
+    z-index:9999;
     width:max-content;max-width:min(330px,86vw);
     padding:11px 15px;
     border-radius:14px;
@@ -1212,6 +1212,16 @@
   }
   .rps-toast.show{opacity:1;transform:translate(-50%,0);}
   @media (min-width:640px){ .rps-toast{bottom:30px;} }
+  .rps-inline-note{
+    margin:14px 0 0;
+    padding:9px 12px;
+    border-radius:11px;
+    background:var(--blue-soft);
+    border:1px solid var(--blue-line);
+    color:#3B6E8F;
+    font-size:10.5px;font-weight:700;letter-spacing:-0.01em;line-height:1.55;
+    text-align:center;
+  }
   .rps-actions{display:flex;flex-direction:column;gap:8px;margin:15px 0 2px;}
   .rps-act{
     display:flex;align-items:center;justify-content:center;gap:6px;
@@ -1566,6 +1576,8 @@
 
         <p class="rps-pocas-lb">획득한 포카</p>
         <div class="rps-pocas" id="rpsPocas"></div>
+
+        <p class="rps-inline-note" id="rpsInlineNote" hidden>📸 결과 이미지가 저장되었어요! 트윗에 사진을 첨부해 보세요</p>
 
         <div class="rps-actions">
           <button type="button" class="rps-act primary" id="rpsSave">결과 이미지 저장 (PNG)</button>
@@ -2289,7 +2301,7 @@
     say: $('rpsSay'), hist: $('rpsHist'), choices: $('rpsChoices'),
     opts: $('rpsOpts'),
     over: $('rpsOver'), overTitle: $('rpsOverTitle'), rec: $('rpsRec'),
-    pocas: $('rpsPocas'), toast: $('rpsToast'),
+    pocas: $('rpsPocas'), toast: $('rpsToast'), inlineNote: $('rpsInlineNote'),
     save: $('rpsSave'), tweet: $('rpsTweet'), again: $('rpsAgain'), reset: $('rpsReset')
   };
   if (!el.round || !el.choices) return;
@@ -2359,6 +2371,7 @@
     el.say.innerHTML = '손을 골라 주세요!';
     el.over.classList.remove('show');
     el.play.hidden = false;
+    if (el.inlineNote) el.inlineNote.hidden = true;
     setDisabled(false);
     renderScore();
   }
@@ -2723,12 +2736,12 @@
   }
 
   var toastTimer = null;
-  function showToast(msg) {
+  function showToast(msg, ms) {
     if (!el.toast) return;
     el.toast.textContent = msg;
     el.toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 4200);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, ms || 4000);
   }
 
   el.save.addEventListener('click', function () {
@@ -2740,6 +2753,7 @@
     downloadCard().then(function () {
       el.save.disabled = false;
       el.save.textContent = '이미지 저장 완료 ✓';
+      showToast('📸 결과 이미지가 저장되었어요!', 5000);
       setTimeout(function () { el.save.textContent = label; }, 1900);
     }).catch(function () {
       el.save.disabled = false;
@@ -2758,9 +2772,10 @@
     try { win = window.open('', '_blank'); } catch (e) { win = null; }
 
     downloadCard().then(function () {
-      showToast('📸 결과 이미지가 저장되었어요! 트윗에 사진을 첨부해 보세요');
+      showToast('📸 결과 이미지가 저장되었어요! 트윗에 사진을 첨부해 보세요', 7000);
+      if (el.inlineNote) el.inlineNote.hidden = false;
     }).catch(function () {
-      showToast('📸 이미지 저장은 실패했어요 · 트윗 창에서 링크를 공유해 주세요');
+      showToast('📸 이미지 저장은 실패했어요 · 트윗 창에서 링크를 공유해 주세요', 7000);
     }).then(function () {
       if (win && !win.closed) win.location.href = url;
       else window.open(url, '_blank', 'noopener');
