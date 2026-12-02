@@ -3236,20 +3236,20 @@
   var CARD_FILE_NAME = 'haneum_birthday_dream_luckydraw.png';
   var DISCLAIM = '※ 실제와 무관한 재미용 가상 확률입니다.';
   var VENUE = '2026.12.20 (일) · 큐브컨벤션센터 CCC스테이지';
-  var TOTAL_W = 1000;   /* 확률 가중치 합 (p × 10) */
+  var TOTAL_W = 10000;   /* 확률 가중치 합 (p × 100, 10,000분율 정수) */
 
-  /* 확률표 10종 — 부스 수령 80% / 현장 대면 20% (합계 100%) */
+  /* 확률표 10종 — 부스 수령 90% / 현장 대면 10% (합계 100%) */
   var PRIZES = [
-    { name: '미공개 포토카드', icon: '📸', p: 40, w: 400, live: false },
-    { name: '미공개 그림일기 엽서', icon: '💌', p: 25, w: 250, live: false },
-    { name: '친필 크리스마스 오너먼트', icon: '🎄', p: 6, w: 60, live: false },
-    { name: '친필 사인 포스터', icon: '🖼️', p: 5, w: 50, live: false },
-    { name: '미공개 사인 폴라로이드', icon: '🎞️', p: 4, w: 40, live: false },
-    { name: '두 번째 단추 전달회', icon: '🧥', p: 6, w: 60, live: true },
-    { name: '왼손 사인회', icon: '🖋️', p: 4.5, w: 45, live: true },
-    { name: '사물 사인회', icon: '📦', p: 4.5, w: 45, live: true },
-    { name: '1:1 미니 폴라로이드 촬영', icon: '🤳', p: 3.5, w: 35, live: true },
-    { name: '1:1 와이드 폴라로이드 촬영', icon: '📷', p: 1.5, w: 15, live: true, ssr: true }
+    { name: '미공개 포토카드', icon: '📸', p: 46, w: 4600, live: false },
+    { name: '미공개 그림일기 엽서', icon: '💌', p: 29, w: 2900, live: false },
+    { name: '친필 크리스마스 오너먼트', icon: '🎄', p: 6, w: 600, live: false },
+    { name: '친필 사인 포스터', icon: '🖼️', p: 5, w: 500, live: false },
+    { name: '미공개 사인 폴라로이드', icon: '🎞️', p: 4, w: 400, live: false },
+    { name: '두 번째 단추 전달회', icon: '🧥', p: 3, w: 300, live: true },
+    { name: '왼손 사인회', icon: '🖋️', p: 2.25, w: 225, live: true },
+    { name: '사물 사인회', icon: '📦', p: 2.25, w: 225, live: true },
+    { name: '1:1 미니 폴라로이드 촬영', icon: '🤳', p: 1.75, w: 175, live: true },
+    { name: '1:1 와이드 폴라로이드 촬영', icon: '📷', p: 0.75, w: 75, live: true, ssr: true }
   ];
 
   var el = {
@@ -3280,7 +3280,7 @@
     cardBuildPromise = null;
   }
 
-  function fmtP(p) { return (p === Math.floor(p) ? String(p) : p.toFixed(1)) + '%'; }
+  function fmtP(p) { return (Math.round(p * 100) / 100) + '%'; }   /* 2.25% · 0.75% 같은 소수 둘째 자리까지 그대로 표기 */
 
   function renderOpts() {
     optBtns.forEach(function (b) {
