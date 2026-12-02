@@ -2818,9 +2818,33 @@
     toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, ms || 4000);
   }
 
-  el.save.addEventListener('click', function () {
-    if (el.save.disabled || !st || !st.over) return;
-    var label = el.save.textContent;
+  /* 결과 이미지 저장 — 공유 지원 환경(아이폰 사파리 등)에서는 공유 시트에 이미지만 넘긴다 */
+  function shareImageOnly(file, label) {
+    el.save.disabled = true;
+    el.save.textContent = '공유 시트를 여는 중…';
+    try {
+      /* 트윗 문구 없이 파일만 — 공유 시트에서 [이미지 저장]을 바로 고를 수 있다 */
+      navigator.share({ files: [file] }).then(function () {
+        el.save.disabled = false;
+        el.save.textContent = '공유 완료 ✓';
+        showToast('📸 이미지가 저장·공유되었어요', 5000);
+        setTimeout(function () { el.save.textContent = label; }, 1900);
+      }).catch(function (err) {
+        el.save.disabled = false;
+        el.save.textContent = label;
+        /* 사용자가 공유 시트를 그냥 닫은 경우: 에러 없이 조용히 끝낸다 */
+        if (err && (err.name === 'AbortError' || String(err.message || '').toLowerCase().indexOf('cancel') >= 0)) return;
+        downloadForSave(label);
+      });
+    } catch (e) {
+      el.save.disabled = false;
+      el.save.textContent = label;
+      downloadForSave(label);
+    }
+  }
+
+  /* 미지원 환경(PC 등) 또는 공유 실패 시: 기존 파일 다운로드 */
+  function downloadForSave(label) {
     el.save.disabled = true;
     el.save.textContent = '이미지 만드는 중…';
 
@@ -2834,6 +2858,25 @@
       el.save.textContent = '저장이 안 됐어요 · 다시 눌러 주세요';
       setTimeout(function () { el.save.textContent = label; }, 2600);
     });
+  }
+
+  el.save.addEventListener('click', function () {
+    if (el.save.disabled || !st || !st.over) return;
+    var label = el.save.textContent;
+
+    if (canShareFiles) {
+      /* 캐시된 File 이 있으면 비동기 대기 없이 곧바로 공유 시트 (iOS 제스처 유지) */
+      if (cachedCardFile) { shareImageOnly(cachedCardFile, label); return; }
+      el.save.disabled = true;
+      el.save.textContent = '이미지 만드는 중…';
+      ensureCardFile().then(function (file) {
+        if (file) { el.save.disabled = false; shareImageOnly(file, label); return; }
+        downloadForSave(label);
+      });
+      return;
+    }
+
+    downloadForSave(label);
   });
 
   /* ---------- X 공유: iOS 기본 공유 시트(Web Share) 우선 ---------- */
