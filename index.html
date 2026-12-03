@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>2026 JANG HANEUM FAN-CON — Haneum's Birthday Dream</title>
-<meta name="description" content="2026 JANG HANEUM FAN-CON [Haneum's Birthday Dream] · 2026.12.20 (일) 큐브컨벤션센터 CCC스테이지. 공연 정보, 공식 공지, 에버라인 특전 판매, After the Dream 떼창 가사와 공식 응원법, 앨범 타임라인을 한 페이지에." />
+<meta name="description" content="2026 JANG HANEUM FAN-CON [Haneum's Birthday Dream] · 2026.12.20 (일) 큐브컨벤션센터 CCC스테이지. 공연 정보, 공식 공지, 공식 MD·에버라인 특전 판매, After the Dream 떼창 가사와 공식 응원법, 앨범 타임라인을 한 페이지에." />
 <meta name="theme-color" content="#FFFFFF" />
 
 <meta property="og:type" content="website" />
@@ -530,6 +530,132 @@
   .game-tab .badge-sold{padding:1px 5px;font-size:8.5px;line-height:1.45;}
   .rps-note .badge-sold{margin:0 1px;}
 
+  /* ---------- official MD (online pre-order) ---------- */
+  .md-lead{
+    margin:7px 0 0;
+    font-size:11.5px;line-height:1.75;color:var(--muted);letter-spacing:0;
+  }
+  .md-lead b{color:#475569;font-weight:700;}
+
+  .md-card{
+    margin-top:16px;
+    padding:16px 16px 15px;
+    border-radius:18px;
+    background:linear-gradient(160deg,var(--blue-soft) 0%, #FFFFFF 46%, var(--paper) 100%);
+    border:1px solid var(--blue-line);
+    box-shadow:0 20px 40px -34px rgba(37,99,235,.6);
+  }
+  .md-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .md-top .tag{
+    font-size:9px;font-weight:700;letter-spacing:.18em;color:var(--blue);
+    text-transform:uppercase;
+  }
+
+  .md-when{
+    margin-top:12px;
+    border:1px solid var(--line);border-radius:13px;background:#fff;
+    overflow:hidden;
+  }
+  .md-when .r{
+    display:grid;grid-template-columns:62px 1fr;gap:10px;
+    padding:11px 13px;align-items:start;
+  }
+  .md-when .r + .r{border-top:1px solid var(--line-soft);}
+  .md-when .r .k{
+    font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.02em;padding-top:1px;
+  }
+  .md-when .r .v{
+    font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;line-height:1.5;
+    font-variant-numeric:tabular-nums;
+  }
+  .md-when .r .v small{
+    display:block;margin-top:2px;
+    font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:0;
+  }
+  .md-count{
+    margin:0;padding:9px 12px;
+    border-top:1px dashed var(--blue-line);
+    background:var(--blue-soft);
+    font-size:10.5px;font-weight:600;color:var(--muted);text-align:center;letter-spacing:0;
+    font-variant-numeric:tabular-nums;
+  }
+  .md-count b{color:var(--blue);font-weight:700;font-size:11.5px;}
+
+  .md-items{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;}
+  .md-item{
+    display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;
+    padding:10px 13px;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+  }
+  .md-item .no{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:17px;font-weight:600;color:#B9D0EE;line-height:1;letter-spacing:0;
+  }
+  .md-item .nm{min-width:0;}
+  .md-item .nm strong{
+    display:block;font-size:12.5px;font-weight:700;color:var(--ink);
+    letter-spacing:-0.02em;line-height:1.4;
+  }
+  .md-item .nm .en{
+    display:block;margin-top:1px;
+    font-size:9px;font-weight:700;letter-spacing:.08em;color:#94A3B8;text-transform:uppercase;
+  }
+  .md-item .nm em{
+    display:block;margin-top:3px;font-style:normal;
+    font-size:10px;color:var(--muted);letter-spacing:0;line-height:1.5;
+  }
+  .md-item .pr{
+    font-size:12.5px;font-weight:700;color:var(--blue);
+    font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;
+  }
+
+  .md-perk{
+    margin-top:12px;padding:13px 13px 14px;
+    border:1px solid var(--blue-line);border-radius:13px;
+    background:linear-gradient(180deg,#FFFFFF 0%, var(--blue-soft) 100%);
+  }
+  .md-perk-t{
+    margin:0 0 10px;text-align:center;
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:14.5px;font-weight:600;color:var(--blue);letter-spacing:.01em;
+  }
+  .md-perk-t i{font-style:normal;font-size:10px;color:#A9C4E8;vertical-align:2px;margin:0 5px;}
+  .md-perk-row + .md-perk-row{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);}
+  .md-perk-row .k{
+    display:inline-block;
+    padding:2px 7px;border-radius:6px;
+    background:#fff;border:1px solid var(--blue-line);color:var(--blue);
+    font-size:9px;font-weight:700;letter-spacing:.02em;
+  }
+  .md-perk-row p{
+    margin:6px 0 0;font-size:11.5px;line-height:1.65;color:#334155;letter-spacing:0;
+  }
+  .md-perk-row p b{color:var(--ink);font-weight:700;}
+  .md-perk-row p small{display:block;margin-top:2px;font-size:10px;color:var(--muted);}
+
+  .md-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;}
+  .md-acts a{
+    flex:1 1 130px;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    padding:11px 10px;border-radius:11px;
+    font-size:11.5px;font-weight:700;letter-spacing:-0.01em;
+    white-space:nowrap;
+  }
+  .md-acts .buy{
+    background:var(--blue);color:#fff;
+    box-shadow:0 12px 22px -16px rgba(37,99,235,.9);
+  }
+  .md-acts .buy .arrow{color:rgba(255,255,255,.88);}
+  .md-acts .src{background:#fff;border:1px solid var(--line);color:var(--ink);}
+  .md-acts .src .arrow{color:var(--blue);}
+
+  .md-notes{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;}
+  .md-notes li{
+    position:relative;padding-left:9px;
+    font-size:10px;line-height:1.65;color:#94A3B8;letter-spacing:0;
+  }
+  .md-notes li::before{content:"·";position:absolute;left:0;top:0;color:#C3CEDD;}
+
   /* ---------- lyrics ---------- */
   .lyrics{
     margin-top:14px;
@@ -957,7 +1083,10 @@
   .quicknav a.is-game{
     background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue);
   }
-  #guide,#rps-game,#singalong,#albums{scroll-margin-top:58px;}
+  .quicknav a.is-md{
+    background:#fff;border-color:var(--blue-line);color:var(--blue);
+  }
+  #guide,#md,#rps-game,#singalong,#albums{scroll-margin-top:58px;}
 
   /* ================= 1:1 가위바위보 미니게임 ================= */
   .rps-lead{
@@ -1525,6 +1654,19 @@
     .rps-hand img{height:60px;}
     .rps-over h3{font-size:19px;}
   }
+
+  @media (max-width:379px){
+    .md-card{padding:14px 13px 13px;}
+    .md-when .r{grid-template-columns:54px 1fr;gap:8px;padding:10px 11px;}
+    .md-when .r .v{font-size:11.5px;}
+    .md-item{padding:9px 11px;grid-template-columns:20px 1fr auto;gap:8px;}
+    .md-item .no{font-size:15px;}
+    .md-item .nm strong{font-size:12px;}
+    .md-item .nm .en{font-size:8.5px;letter-spacing:.06em;}
+    .md-item .pr{font-size:12px;}
+    .md-perk{padding:11px 11px 12px;}
+    .md-acts a{flex:1 1 100%;padding:10px 8px;font-size:13px;}
+  }
 </style>
 </head>
 <body>
@@ -1610,6 +1752,7 @@
 
   <nav class="quicknav" aria-label="페이지 바로가기">
     <a href="#guide"><span class="n">01</span>공연 정보</a>
+    <a class="is-md" href="#md"><span aria-hidden="true">🛍️</span>공식 MD</a>
     <a class="is-game" href="#rps-game"><span aria-hidden="true">🎮</span>미니게임</a>
     <a href="#singalong"><span class="n">02</span>떼창 가사</a>
     <a href="#albums"><span class="n">03</span>앨범</a>
@@ -1768,6 +1911,116 @@
           </p>
           <a class="buy" href="https://everlineshop.com/s/VYXPxwb" target="_blank" rel="noopener">구매 페이지 <span class="arrow" aria-hidden="true">↗</span></a>
         </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 02 OFFICIAL MD (ONLINE PRE-ORDER) ================= -->
+  <section class="sec" id="md">
+    <div class="sec-head">
+      <span class="kicker">Official MD · Everline Shop</span>
+      <h2>공식 MD 온라인 예약판매</h2>
+      <p class="md-lead">
+        2026 JANG HANEUM FAN-CON [Haneum's Birthday Dream] <b>공식 MD 4종</b>이 에버라인샵에서 예약판매됩니다<br />
+        팬콘 현장 특전(1:1 가위바위보 · 럭키드로우)과는 별개의 온라인 판매 상품이에요
+      </p>
+    </div>
+
+    <div class="md-card">
+      <div class="md-top">
+        <span class="tag">Pre-order · 4 Items</span>
+        <span class="sale-status" id="mdStatus"><span class="dot-live" aria-hidden="true"></span>예약판매 예정</span>
+      </div>
+
+      <div class="md-when">
+        <div class="r">
+          <span class="k">예약 판매</span>
+          <span class="v">
+            2026.12.04 (금) 11:00 ~ 12.07 (월) 23:59
+            <small>에버라인샵 · KST</small>
+          </span>
+        </div>
+        <div class="r">
+          <span class="k">배송 시작</span>
+          <span class="v">
+            2026.12.21 (월)
+            <small>순차 발송</small>
+          </span>
+        </div>
+        <p class="md-count" id="mdCount">예약판매 오픈까지 <b>00:00:00</b></p>
+      </div>
+
+      <ul class="md-items">
+        <li class="md-item">
+          <span class="no" aria-hidden="true">01</span>
+          <span class="nm">
+            <strong>생일 아카이브 세트</strong>
+            <span class="en">Birthday Archive Set</span>
+            <em>틴케이스 · 엽서 4종 · Q&amp;A 카드 · 포토카드</em>
+          </span>
+          <span class="pr">21,000원</span>
+        </li>
+        <li class="md-item">
+          <span class="no" aria-hidden="true">02</span>
+          <span class="nm">
+            <strong>아크릴 포토 프롭</strong>
+            <span class="en">Acrylic Photo Prop</span>
+            <em>포토 프롭 40×120mm · 포토카드 55×85mm</em>
+          </span>
+          <span class="pr">16,000원</span>
+        </li>
+        <li class="md-item">
+          <span class="no" aria-hidden="true">03</span>
+          <span class="nm">
+            <strong>카드 커버 스티커</strong>
+            <span class="en">Card Cover Sticker</span>
+            <em>86×54mm · PAPER</em>
+          </span>
+          <span class="pr">8,000원</span>
+        </li>
+        <li class="md-item">
+          <span class="no" aria-hidden="true">04</span>
+          <span class="nm">
+            <strong>증명사진 홀더 세트</strong>
+            <span class="en">ID Photo Holder Set</span>
+            <em>홀더 46×75mm · 증명사진 35×45mm</em>
+          </span>
+          <span class="pr">18,000원</span>
+        </li>
+      </ul>
+
+      <div class="md-perk">
+        <p class="md-perk-t"><i aria-hidden="true">✦</i>Online Special Event<i aria-hidden="true">✦</i></p>
+
+        <div class="md-perk-row">
+          <span class="k">금액 특전</span>
+          <p>
+            온라인 예약판매 기간 중 MD <b>3만 원 이상</b> 구매 시<br />
+            미공개 포토카드 2종 중 <b>랜덤 1종</b> 증정
+            <small>6만 원 이상 구매 시 2종 증정</small>
+          </p>
+        </div>
+
+        <div class="md-perk-row">
+          <span class="k">SET 추첨</span>
+          <p>
+            MD SET(전 품목 1종씩) 구매 시 추첨을 통해<br />
+            <b>친필 사인 폴라로이드</b> 1종 증정
+            <small>총 10명 · 당첨자 별도 안내 없이 MD와 함께 발송</small>
+          </p>
+        </div>
+      </div>
+
+      <div class="md-acts">
+        <a class="buy" href="https://www.everlineshop.com/" target="_blank" rel="noopener">에버라인샵에서 구매 <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="src" href="https://x.com/everlineshop/status/2128399246303048005" target="_blank" rel="noopener">공지 원문 보기 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+
+      <ul class="md-notes">
+        <li>구매 금액 특전은 하나의 주문 건 기준으로 산정되며, 주문 건 합산은 불가합니다.</li>
+        <li>특전은 랜덤으로 제공되며, 선택 수량은 불가합니다.</li>
+        <li>친필 사인 폴라로이드는 한정 수량으로, 준비 수량 소진 시 별도 공지 없이 종료됩니다.</li>
+        <li>특전은 증정용으로 단독 교환·환불이 불가하며, 상품 취소·반품 시 함께 반환해야 정상 처리됩니다.</li>
       </ul>
     </div>
   </section>
@@ -2380,6 +2633,51 @@
   })();
 })();
 </script>
+<!-- official MD 예약판매 오픈 카운트다운 -->
+<script>
+/* ---------- official MD 예약판매 상태 ---------- */
+(function () {
+  var MD_OPEN  = new Date('2026-12-04T11:00:00+09:00').getTime();
+  var MD_CLOSE = new Date('2026-12-08T00:00:00+09:00').getTime();   // 12.07 23:59 마감
+  var st = document.getElementById('mdStatus');
+  var cd = document.getElementById('mdCount');
+  if (!st || !cd) return;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function run() {
+    var now = Date.now();
+
+    if (now < MD_OPEN) {
+      var left = MD_OPEN - now;
+      var hh = Math.floor(left / 3600000);
+      var mm = Math.floor(left / 60000) % 60;
+      var ss = Math.floor(left / 1000) % 60;
+      st.innerHTML = '<span class="dot-live" aria-hidden="true"></span>예약판매 예정';
+      cd.innerHTML = '예약판매 오픈까지 <b>' + pad(hh) + ':' + pad(mm) + ':' + pad(ss) + '</b>';
+      return;
+    }
+
+    if (now < MD_CLOSE) {
+      var rest = MD_CLOSE - now;
+      var d = Math.floor(rest / 86400000);
+      var h = Math.floor(rest / 3600000) % 24;
+      var m = Math.floor(rest / 60000) % 60;
+      var s = Math.floor(rest / 1000) % 60;
+      st.innerHTML = '<span class="dot-live" aria-hidden="true"></span>예약판매 중';
+      cd.innerHTML = '예약판매 마감까지 <b>' + (d > 0 ? d + '일 ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s) + '</b>';
+      return;
+    }
+
+    st.textContent = '예약판매 종료';
+    cd.textContent = '예약판매가 종료되었습니다 · 2026.12.04 ~ 12.07';
+  }
+
+  run();
+  setInterval(run, 1000);
+})();
+</script>
+
 <!-- gentle snow overlay : 화면 전체에 아주 옅게 내리는 눈 -->
 <canvas id="snowCanvas" aria-hidden="true" role="presentation"></canvas>
 
