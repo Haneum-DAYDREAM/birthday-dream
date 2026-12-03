@@ -323,6 +323,8 @@
 
   /* ---------- sections ---------- */
   .sec{padding:34px 18px 32px;border-top:1px solid var(--line-soft);}
+  .sec-perk{padding-top:26px;}
+  .sec-perk .sale{margin-top:0;}
   .sec-head{margin-bottom:16px;}
   .kicker{
     display:block;
@@ -584,32 +586,58 @@
 
   .md-items{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;}
   .md-item{
-    display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;
-    padding:10px 13px;
+    display:grid;grid-template-columns:66px 1fr;gap:11px;align-items:start;
+    padding:10px 12px;
     background:#fff;border:1px solid var(--line);border-radius:12px;
   }
-  .md-item .no{
-    font-family:'Cormorant Garamond',Georgia,serif;
-    font-size:17px;font-weight:600;color:#B9D0EE;line-height:1;letter-spacing:0;
-    padding-top:1px;
+  .md-thumb{
+    position:relative;display:block;
+    width:66px;height:50px;padding:2px;
+    border:1px solid var(--line-soft);border-radius:10px;background:#fff;
+    overflow:hidden;cursor:zoom-in;
+    transition:border-color .18s ease, box-shadow .18s ease;
   }
-  .md-item .nm{min-width:0;}
-  .md-item .nm strong{
-    display:block;font-size:12.5px;font-weight:700;color:var(--ink);
+  .md-thumb img{display:block;width:100%;height:100%;object-fit:contain;}
+  .md-thumb .zoom{
+    position:absolute;right:2px;bottom:2px;
+    width:15px;height:15px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.94);border:1px solid var(--line);
+    font-size:8px;line-height:1;color:#94A3B8;
+  }
+  .md-thumb:active{border-color:var(--blue-line);}
+  @media (hover:hover){
+    .md-thumb:hover{border-color:var(--blue-line);box-shadow:0 8px 16px -12px rgba(37,99,235,.75);}
+  }
+  .md-info{display:block;min-width:0;}
+  .md-line{display:flex;align-items:baseline;gap:6px;}
+  .md-line .no{
+    flex:none;
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:16px;font-weight:600;color:#B9D0EE;line-height:1.15;letter-spacing:0;
+  }
+  .md-line strong{
+    flex:1 1 auto;min-width:0;
+    font-size:12.5px;font-weight:700;color:var(--ink);
     letter-spacing:-0.02em;line-height:1.4;
   }
-  .md-item .nm .en{
-    display:block;margin-top:1px;
+  .md-line .pr{
+    flex:none;margin-left:auto;
+    font-size:12.5px;font-weight:700;color:var(--blue);line-height:1.4;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .md-info .en{
+    display:block;margin-top:2px;
     font-size:9px;font-weight:700;letter-spacing:.08em;color:#94A3B8;text-transform:uppercase;
   }
-  .md-item .nm em{
+  .md-info em{
     display:block;margin-top:3px;font-style:normal;
     font-size:10px;color:var(--muted);letter-spacing:0;line-height:1.5;
   }
-  .md-item .pr{
-    font-size:12.5px;font-weight:700;color:var(--blue);line-height:1.4;
-    font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;
-    padding-top:1px;
+  @media (min-width:400px){
+    .md-item{grid-template-columns:74px 1fr;gap:12px;}
+    .md-thumb{width:74px;height:56px;}
+    .md-thumb .zoom{width:17px;height:17px;font-size:9px;}
   }
 
   .md-perk{
@@ -1662,11 +1690,14 @@
     .md-card{padding:14px 13px 13px;}
     .md-when .r{grid-template-columns:54px 1fr;gap:8px;padding:10px 11px;}
     .md-when .r .v{font-size:11.5px;}
-    .md-item{padding:9px 11px;grid-template-columns:20px 1fr auto;gap:8px;}
-    .md-item .no{font-size:15px;}
-    .md-item .nm strong{font-size:12px;}
-    .md-item .nm .en{font-size:8.5px;letter-spacing:.06em;}
-    .md-item .pr{font-size:12px;}
+    .md-item{padding:9px 10px;grid-template-columns:56px 1fr;gap:9px;}
+    .md-thumb{width:56px;height:42px;}
+    .md-line{gap:5px;}
+    .md-line .no{font-size:14px;}
+    .md-line strong{font-size:11.5px;}
+    .md-line .pr{font-size:11.5px;}
+    .md-info .en{font-size:8.5px;letter-spacing:.06em;}
+    .md-info em{font-size:9.5px;}
     .md-perk{padding:11px 11px 12px;}
     .md-acts a{flex:1 1 100%;padding:10px 8px;font-size:13px;}
   }
@@ -1879,43 +1910,6 @@
       </a>
     </div>
 
-    <div class="sale" id="everline">
-      <div class="sale-top">
-        <span class="sale-tag">Everline Special</span>
-        <span class="sale-status" id="saleStatus"><span class="dot-live" aria-hidden="true"></span>오픈 전</span>
-      </div>
-
-      <div class="sale-clock">
-        <span class="lbl" id="saleLabel">특전 판매 오픈까지</span>
-        <span class="big" id="saleBig">00:00:00</span>
-        <span class="when" id="saleWhen">2026.12.02 (수) 12:00 오픈 · 12.17 (목) 23:59 마감 · KST</span>
-      </div>
-
-      <ul class="sale-items">
-        <li class="item">
-          <div class="item-head">
-            <strong>1:1 가위바위보 이벤트</strong>
-            <span class="item-meta"><span class="badge-sold">에버라인 품절</span><span class="price">15,000원</span></span>
-          </div>
-          <p class="item-desc">
-            회차별 <b>1인 5매</b> 구매 제한 / 회차별 <b>200매</b> 선착순<br />
-            1회차 15:30~ · 2회차 20:30~ (팬콘 종료 후)
-          </p>
-          <a class="buy" href="https://everlineshop.com/s/82beLwW" target="_blank" rel="noopener" aria-label="1:1 가위바위보 구매 페이지 (에버라인 품절)">구매 페이지 <span class="arrow" aria-hidden="true">↗</span></a>
-        </li>
-        <li class="item">
-          <div class="item-head">
-            <strong>럭키드로우 이벤트</strong>
-            <span class="price">22,000원</span>
-          </div>
-          <p class="item-desc">
-            <b>구매 제한 없음</b> / 회차별 <b>1,000매</b> 선착순<br />
-            12.20 팬콘 현장 수령
-          </p>
-          <a class="buy" href="https://everlineshop.com/s/VYXPxwb" target="_blank" rel="noopener">구매 페이지 <span class="arrow" aria-hidden="true">↗</span></a>
-        </li>
-      </ul>
-    </div>
   </section>
 
   <!-- ================= 02 OFFICIAL MD (ONLINE PRE-ORDER) ================= -->
@@ -1955,40 +1949,64 @@
 
       <ul class="md-items">
         <li class="md-item">
-          <span class="no" aria-hidden="true">01</span>
-          <span class="nm">
-            <strong>생일 아카이브 세트</strong>
+          <button type="button" class="md-thumb" data-lb="assets/md_01_archive.jpg" data-cap="01. 생일 아카이브 세트" data-kicker="OFFICIAL MD" data-src="@everlineshop" aria-label="생일 아카이브 세트 제품 이미지 크게 보기">
+            <img src="assets/md_01_archive.jpg" width="757" height="519" alt="생일 아카이브 세트 제품 사진 — 틴케이스, 엽서 4종, Q&amp;A 카드, 포토카드" loading="lazy" />
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </button>
+          <div class="md-info">
+            <span class="md-line">
+              <span class="no" aria-hidden="true">01</span>
+              <strong>생일 아카이브 세트</strong>
+              <span class="pr">21,000원</span>
+            </span>
             <span class="en">Birthday Archive Set</span>
             <em>틴케이스 · 엽서 4종 · Q&amp;A 카드 · 포토카드</em>
-          </span>
-          <span class="pr">21,000원</span>
+          </div>
         </li>
         <li class="md-item">
-          <span class="no" aria-hidden="true">02</span>
-          <span class="nm">
-            <strong>아크릴 포토 프롭</strong>
+          <button type="button" class="md-thumb" data-lb="assets/md_02_acrylic.jpg" data-cap="02. 아크릴 포토 프롭" data-kicker="OFFICIAL MD" data-src="@everlineshop" aria-label="아크릴 포토 프롭 제품 이미지 크게 보기">
+            <img src="assets/md_02_acrylic.jpg" width="472" height="425" alt="아크릴 포토 프롭 제품 사진 — 포토 프롭 2종과 포토카드" loading="lazy" />
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </button>
+          <div class="md-info">
+            <span class="md-line">
+              <span class="no" aria-hidden="true">02</span>
+              <strong>아크릴 포토 프롭</strong>
+              <span class="pr">16,000원</span>
+            </span>
             <span class="en">Acrylic Photo Prop</span>
             <em>포토 프롭 40×120mm · 포토카드 55×85mm</em>
-          </span>
-          <span class="pr">16,000원</span>
+          </div>
         </li>
         <li class="md-item">
-          <span class="no" aria-hidden="true">03</span>
-          <span class="nm">
-            <strong>카드 커버 스티커</strong>
+          <button type="button" class="md-thumb" data-lb="assets/md_03_sticker.jpg" data-cap="03. 카드 커버 스티커" data-kicker="OFFICIAL MD" data-src="@everlineshop" aria-label="카드 커버 스티커 제품 이미지 크게 보기">
+            <img src="assets/md_03_sticker.jpg" width="394" height="264" alt="카드 커버 스티커 제품 사진 — 86×54mm 카드 형태 스티커" loading="lazy" />
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </button>
+          <div class="md-info">
+            <span class="md-line">
+              <span class="no" aria-hidden="true">03</span>
+              <strong>카드 커버 스티커</strong>
+              <span class="pr">8,000원</span>
+            </span>
             <span class="en">Card Cover Sticker</span>
             <em>86×54mm · PAPER</em>
-          </span>
-          <span class="pr">8,000원</span>
+          </div>
         </li>
         <li class="md-item">
-          <span class="no" aria-hidden="true">04</span>
-          <span class="nm">
-            <strong>증명사진 홀더 세트</strong>
+          <button type="button" class="md-thumb" data-lb="assets/md_04_idphoto.jpg" data-cap="04. 증명사진 홀더 세트" data-kicker="OFFICIAL MD" data-src="@everlineshop" aria-label="증명사진 홀더 세트 제품 이미지 크게 보기">
+            <img src="assets/md_04_idphoto.jpg" width="209" height="443" alt="증명사진 홀더 세트 제품 사진 — 볼체인 홀더와 증명사진" loading="lazy" />
+            <span class="zoom" aria-hidden="true">⤢</span>
+          </button>
+          <div class="md-info">
+            <span class="md-line">
+              <span class="no" aria-hidden="true">04</span>
+              <strong>증명사진 홀더 세트</strong>
+              <span class="pr">18,000원</span>
+            </span>
             <span class="en">ID Photo Holder Set</span>
             <em>홀더 46×75mm · 증명사진 35×45mm</em>
-          </span>
-          <span class="pr">18,000원</span>
+          </div>
         </li>
       </ul>
 
@@ -2024,6 +2042,47 @@
         <li>특전은 랜덤으로 제공되며, 선택 수량은 불가합니다.</li>
         <li>친필 사인 폴라로이드는 한정 수량으로, 준비 수량 소진 시 별도 공지 없이 종료됩니다.</li>
         <li>특전은 증정용으로 단독 교환·환불이 불가하며, 상품 취소·반품 시 함께 반환해야 정상 처리됩니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= EVERLINE SPECIAL · FAN-CON PERK ================= -->
+  <section class="sec sec-perk" id="perk">
+    <div class="sale" id="everline">
+      <div class="sale-top">
+        <span class="sale-tag">Everline Special</span>
+        <span class="sale-status" id="saleStatus"><span class="dot-live" aria-hidden="true"></span>오픈 전</span>
+      </div>
+
+      <div class="sale-clock">
+        <span class="lbl" id="saleLabel">특전 판매 오픈까지</span>
+        <span class="big" id="saleBig">00:00:00</span>
+        <span class="when" id="saleWhen">2026.12.02 (수) 12:00 오픈 · 12.17 (목) 23:59 마감 · KST</span>
+      </div>
+
+      <ul class="sale-items">
+        <li class="item">
+          <div class="item-head">
+            <strong>1:1 가위바위보 이벤트</strong>
+            <span class="item-meta"><span class="badge-sold">에버라인 품절</span><span class="price">15,000원</span></span>
+          </div>
+          <p class="item-desc">
+            회차별 <b>1인 5매</b> 구매 제한 / 회차별 <b>200매</b> 선착순<br />
+            1회차 15:30~ · 2회차 20:30~ (팬콘 종료 후)
+          </p>
+          <a class="buy" href="https://everlineshop.com/s/82beLwW" target="_blank" rel="noopener" aria-label="1:1 가위바위보 구매 페이지 (에버라인 품절)">구매 페이지 <span class="arrow" aria-hidden="true">↗</span></a>
+        </li>
+        <li class="item">
+          <div class="item-head">
+            <strong>럭키드로우 이벤트</strong>
+            <span class="price">22,000원</span>
+          </div>
+          <p class="item-desc">
+            <b>구매 제한 없음</b> / 회차별 <b>1,000매</b> 선착순<br />
+            12.20 팬콘 현장 수령
+          </p>
+          <a class="buy" href="https://everlineshop.com/s/VYXPxwb" target="_blank" rel="noopener">구매 페이지 <span class="arrow" aria-hidden="true">↗</span></a>
+        </li>
       </ul>
     </div>
   </section>
@@ -2396,11 +2455,11 @@
 </div>
 
 <!-- fanchant lightbox -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="공식 응원법 이미지 크게 보기">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
   <div class="lb-bg" data-lb-close></div>
   <div class="lb-panel">
     <div class="lb-bar">
-      <span class="cap"><i>CHEERING GUIDE</i><span id="lbCap">공식 응원법</span></span>
+      <span class="cap"><i id="lbKicker">CHEERING GUIDE</i><span id="lbCap">공식 응원법</span></span>
       <button type="button" class="lb-x" id="lbX" aria-label="닫기">✕</button>
     </div>
     <div class="lb-scroll" id="lbScroll">
@@ -2408,7 +2467,7 @@
     </div>
     <div class="lb-foot">
       <span>바깥을 누르거나 ✕ 로 닫기</span>
-      <span class="src">@haneum_Official</span>
+      <span class="src" id="lbSrc">@haneum_Official</span>
     </div>
   </div>
 </div>
@@ -2591,17 +2650,21 @@
     var bg      = lb ? lb.querySelector('.lb-bg') : null;
     var img     = document.getElementById('lbImg');
     var cap     = document.getElementById('lbCap');
+    var kicker  = document.getElementById('lbKicker');
+    var srcEl   = document.getElementById('lbSrc');
     var scroll  = document.getElementById('lbScroll');
     var closeEl = document.getElementById('lbX');
     var lastFocus = null;
 
     if (!lb) return;
 
-    function open(src, title) {
+    function open(src, title, kick, source) {
       lastFocus = document.activeElement;
       img.setAttribute('src', src);
       img.setAttribute('alt', (title || '공식 응원법') + ' 이미지');
       cap.textContent = title || '공식 응원법';
+      if (kicker) kicker.textContent = kick || 'CHEERING GUIDE';
+      if (srcEl) srcEl.textContent = source || '@haneum_Official';
       scroll.scrollTop = 0;
       lb.classList.add('show');
       document.body.classList.add('lb-open');
@@ -2620,7 +2683,7 @@
       (function (btn) {
         btn.addEventListener('click', function (ev) {
           ev.preventDefault();
-          open(btn.getAttribute('data-lb'), btn.getAttribute('data-cap'));
+          open(btn.getAttribute('data-lb'), btn.getAttribute('data-cap'), btn.getAttribute('data-kicker'), btn.getAttribute('data-src'));
         });
       })(triggers[i]);
     }
