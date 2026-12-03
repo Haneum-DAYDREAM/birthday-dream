@@ -864,10 +864,12 @@
     overflow:auto;-webkit-overflow-scrolling:touch;
     border-radius:14px;
     background:rgba(255,255,255,.04);
-    display:flex;
-    align-items:flex-start;
-    justify-content:center;
+    display:block;
     overscroll-behavior:contain;
+  }
+  .lb-stage{
+    display:flex;align-items:center;justify-content:center;
+    min-height:100%;width:100%;
   }
   .lb-scroll img{
     width:100%;max-width:720px;height:auto;
@@ -2463,7 +2465,7 @@
       <button type="button" class="lb-x" id="lbX" aria-label="닫기">✕</button>
     </div>
     <div class="lb-scroll" id="lbScroll">
-      <img id="lbImg" alt="" />
+      <div class="lb-stage"><img id="lbImg" alt="" /></div>
     </div>
     <div class="lb-foot">
       <span>바깥을 누르거나 ✕ 로 닫기</span>
