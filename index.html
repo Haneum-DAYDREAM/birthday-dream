@@ -1805,8 +1805,8 @@
 
   <nav class="quicknav" aria-label="페이지 바로가기">
     <a href="#guide"><span class="n">01</span>공연 정보</a>
-    <a class="is-game" href="#rps-game"><span aria-hidden="true">🎮</span>미니게임</a>
     <a href="#singalong"><span class="n">02</span>떼창 가사</a>
+    <a class="is-game" href="#rps-game"><span aria-hidden="true">🎮</span>미니게임</a>
     <a href="#albums"><span class="n">03</span>앨범</a>
     <a class="is-md" href="#md"><span aria-hidden="true">🛍️</span>공식 MD</a>
   </nav>
@@ -1929,155 +1929,6 @@
       </a>
     </div>
 
-  </section>
-
-  <!-- ================= PLAY · MINI GAMES ================= -->
-  <section class="sec sec-rps" id="rps-game">
-    <div class="sec-head">
-      <span class="kicker">Play · Mini Game</span>
-      <h2>팬콘 특전 미니게임</h2>
-      <p class="rps-lead">
-        팬콘 특전 이벤트를 <b>미리 가상으로 체험</b>해 보세요<br />
-        결과는 이미지 카드로 저장·공유할 수 있어요
-      </p>
-    </div>
-
-    <div class="game-tabs" role="tablist" aria-label="미니게임 선택">
-      <button type="button" class="game-tab on" role="tab" id="tabRps" aria-selected="true" aria-controls="panelRps" data-game="rps"><span aria-hidden="true">✊</span>1:1 가위바위보</button>
-      <button type="button" class="game-tab" role="tab" id="tabLucky" aria-selected="false" aria-controls="panelLucky" data-game="lucky" tabindex="-1"><span aria-hidden="true">🍀</span>럭키드로우</button>
-    </div>
-
-    <div class="game-panel" id="panelRps" role="tabpanel" aria-labelledby="tabRps">
-      <p class="rps-lead panel-lead">
-        도전할 판수를 고르고 · 무승부는 <b>다시 한 판</b> (카운트 X)<br />
-        이길 때마다 <b>아티스트 LOSE</b> 포카, 질 때마다 <b>아티스트 WIN</b> 포카 1장씩!
-      </p>
-
-      <div class="rps-cab" id="rpsGame">
-      <div class="rps-bar">
-        <div class="rps-setup">
-          <span class="rps-setup-lb">도전 판수</span>
-          <div class="rps-opts" id="rpsOpts" role="group" aria-label="도전 판수 선택">
-            <button type="button" class="rps-opt" data-rounds="1" aria-pressed="false">1</button>
-            <button type="button" class="rps-opt" data-rounds="2" aria-pressed="false">2</button>
-            <button type="button" class="rps-opt" data-rounds="3" aria-pressed="false">3</button>
-            <button type="button" class="rps-opt" data-rounds="4" aria-pressed="false">4</button>
-            <button type="button" class="rps-opt on" data-rounds="5" aria-pressed="true">5</button>
-          </div>
-        </div>
-        <span class="rps-round" id="rpsRound">ROUND 1 / 5</span>
-      </div>
-
-      <div class="rps-score" aria-label="현재 전적">
-        <div class="win"><b id="rpsW">0</b><span>승</span></div>
-        <div class="lose"><b id="rpsL">0</b><span>패</span></div>
-        <div class="draw"><b id="rpsD">0</b><span>무</span></div>
-      </div>
-
-      <div id="rpsPlay">
-        <div class="rps-stage">
-          <div class="rps-player me">
-            <span class="who">나 <i>BAMBIZ</i></span>
-            <div class="rps-hand" id="rpsMe"><span class="ph" aria-hidden="true">?</span><img alt="" hidden /></div>
-          </div>
-          <div class="rps-vs"><b>VS</b></div>
-          <div class="rps-player him">
-            <span class="who">한음 <i>HANEUM</i></span>
-            <div class="rps-hand" id="rpsHim"><span class="ph" aria-hidden="true">?</span><img alt="" hidden /></div>
-          </div>
-        </div>
-
-        <p class="rps-say" id="rpsSay" aria-live="polite">손을 골라 주세요!</p>
-        <div class="rps-hist" id="rpsHist" aria-hidden="true"></div>
-
-        <div class="rps-choices" id="rpsChoices">
-          <button type="button" class="rps-btn" data-hand="scissors" aria-label="가위 내기">
-            <img src="assets/rps_scissors.png" width="244" height="372" alt="" />
-            <span class="lb">가위</span>
-          </button>
-          <button type="button" class="rps-btn" data-hand="rock" aria-label="바위 내기">
-            <img src="assets/rps_rock.png" width="272" height="312" alt="" />
-            <span class="lb">바위</span>
-          </button>
-          <button type="button" class="rps-btn" data-hand="paper" aria-label="보 내기">
-            <img src="assets/rps_paper.png" width="256" height="384" alt="" />
-            <span class="lb">보</span>
-          </button>
-        </div>
-
-        <button type="button" class="rps-reset" id="rpsReset">처음부터 다시</button>
-      </div>
-
-      <div class="rps-over" id="rpsOver" aria-live="polite">
-        <p class="rps-over-tag">FINAL RESULT</p>
-        <h3 id="rpsOverTitle">최종 승리!</h3>
-        <p class="rps-rec" id="rpsRec">3승 2패</p>
-
-        <p class="rps-pocas-lb">획득한 포카</p>
-        <div class="rps-pocas" id="rpsPocas"></div>
-
-        <p class="rps-inline-note" id="rpsInlineNote" hidden>📸 결과 이미지가 저장되었어요! 트윗에 사진을 첨부해 보세요</p>
-
-        <div class="rps-actions">
-          <button type="button" class="rps-act primary" id="rpsSave">공유 · 저장하기</button>
-          <button type="button" class="rps-act ghost" id="rpsAgain">다시 하기 (NEW GAME)</button>
-        </div>
-      </div>
-    </div>
-
-    <p class="rps-note">※ 실제 1:1 가위바위보 이벤트는 12.20 팬콘 현장에서 진행돼요 · 에버라인 온라인 판매는 <span class="badge-sold">품절</span>이지만 미니게임은 계속 즐길 수 있어요.</p>
-    </div>
-
-    <div class="game-panel" id="panelLucky" role="tabpanel" aria-labelledby="tabLucky" hidden>
-      <p class="rps-lead panel-lead">
-        팬콘 럭키드로우 특전 <b>10종</b>을 미리 뽑아 보세요<br />
-        <b>현장 대면 당첨</b>은 골드 카드로 강조됩니다
-      </p>
-
-      <div class="ld-cab" id="ldGame">
-        <div class="ld-bar">
-          <div class="ld-setup">
-            <span class="ld-setup-lb">뽑기 수량</span>
-            <div class="ld-opts" id="ldOpts" role="group" aria-label="뽑기 수량 선택">
-              <button type="button" class="ld-opt" data-draws="1" aria-pressed="false">1장</button>
-              <button type="button" class="ld-opt on" data-draws="3" aria-pressed="true">3장</button>
-              <button type="button" class="ld-opt" data-draws="5" aria-pressed="false">5장</button>
-              <button type="button" class="ld-opt" data-draws="10" aria-pressed="false">10장</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="ld-stage" id="ldStage">
-          <div class="ld-cap-wrap">
-            <div class="ld-flash" aria-hidden="true"></div>
-            <div class="ld-cap" id="ldCap" aria-hidden="true">
-              <div class="ld-cap-b"></div>
-              <div class="ld-cap-t"></div>
-              <span class="ld-clover">🍀</span>
-            </div>
-          </div>
-          <p class="ld-say" id="ldSay" aria-live="polite">뽑기 버튼을 눌러 주세요!</p>
-          <button type="button" class="ld-pull" id="ldPull">🍀 3장 뽑기</button>
-        </div>
-
-        <div class="ld-result" id="ldResult" aria-live="polite">
-          <p class="rps-over-tag">LUCKY DRAW RESULT</p>
-          <p class="ld-live-banner" id="ldBanner" hidden>✦ 현장 대면 이벤트 당첨! ✦</p>
-          <h3 class="ld-title" id="ldTitle">3장 뽑기 결과</h3>
-          <p class="ld-sub" id="ldSub"></p>
-          <div class="ld-prizes" id="ldPrizes"></div>
-          <p class="rps-inline-note" id="ldInlineNote" hidden>📸 결과 이미지가 저장되었어요! 트윗에 사진을 첨부해 보세요</p>
-          <div class="rps-actions">
-            <button type="button" class="rps-act primary" id="ldSave">공유 · 저장하기</button>
-            <button type="button" class="rps-act ghost" id="ldAgain">다시 뽑기</button>
-          </div>
-        </div>
-
-        <p class="ld-disclaim">※ 실제와 무관한 재미용 가상 확률입니다.</p>
-      </div>
-
-      <p class="rps-note">※ 실제 럭키드로우는 12.20 팬콘 현장에서 진행돼요 · 22,000원 / 회차별 1,000매.</p>
-    </div>
   </section>
 
   <!-- ================= 02 SING ALONG ================= -->
@@ -2365,6 +2216,155 @@ I found myself in your eyes</p>
         </button>
       </li>
     </ul>
+  </section>
+
+  <!-- ================= PLAY · MINI GAMES ================= -->
+  <section class="sec sec-rps" id="rps-game">
+    <div class="sec-head">
+      <span class="kicker">Play · Mini Game</span>
+      <h2>팬콘 특전 미니게임</h2>
+      <p class="rps-lead">
+        팬콘 특전 이벤트를 <b>미리 가상으로 체험</b>해 보세요<br />
+        결과는 이미지 카드로 저장·공유할 수 있어요
+      </p>
+    </div>
+
+    <div class="game-tabs" role="tablist" aria-label="미니게임 선택">
+      <button type="button" class="game-tab on" role="tab" id="tabRps" aria-selected="true" aria-controls="panelRps" data-game="rps"><span aria-hidden="true">✊</span>1:1 가위바위보</button>
+      <button type="button" class="game-tab" role="tab" id="tabLucky" aria-selected="false" aria-controls="panelLucky" data-game="lucky" tabindex="-1"><span aria-hidden="true">🍀</span>럭키드로우</button>
+    </div>
+
+    <div class="game-panel" id="panelRps" role="tabpanel" aria-labelledby="tabRps">
+      <p class="rps-lead panel-lead">
+        도전할 판수를 고르고 · 무승부는 <b>다시 한 판</b> (카운트 X)<br />
+        이길 때마다 <b>아티스트 LOSE</b> 포카, 질 때마다 <b>아티스트 WIN</b> 포카 1장씩!
+      </p>
+
+      <div class="rps-cab" id="rpsGame">
+      <div class="rps-bar">
+        <div class="rps-setup">
+          <span class="rps-setup-lb">도전 판수</span>
+          <div class="rps-opts" id="rpsOpts" role="group" aria-label="도전 판수 선택">
+            <button type="button" class="rps-opt" data-rounds="1" aria-pressed="false">1</button>
+            <button type="button" class="rps-opt" data-rounds="2" aria-pressed="false">2</button>
+            <button type="button" class="rps-opt" data-rounds="3" aria-pressed="false">3</button>
+            <button type="button" class="rps-opt" data-rounds="4" aria-pressed="false">4</button>
+            <button type="button" class="rps-opt on" data-rounds="5" aria-pressed="true">5</button>
+          </div>
+        </div>
+        <span class="rps-round" id="rpsRound">ROUND 1 / 5</span>
+      </div>
+
+      <div class="rps-score" aria-label="현재 전적">
+        <div class="win"><b id="rpsW">0</b><span>승</span></div>
+        <div class="lose"><b id="rpsL">0</b><span>패</span></div>
+        <div class="draw"><b id="rpsD">0</b><span>무</span></div>
+      </div>
+
+      <div id="rpsPlay">
+        <div class="rps-stage">
+          <div class="rps-player me">
+            <span class="who">나 <i>BAMBIZ</i></span>
+            <div class="rps-hand" id="rpsMe"><span class="ph" aria-hidden="true">?</span><img alt="" hidden /></div>
+          </div>
+          <div class="rps-vs"><b>VS</b></div>
+          <div class="rps-player him">
+            <span class="who">한음 <i>HANEUM</i></span>
+            <div class="rps-hand" id="rpsHim"><span class="ph" aria-hidden="true">?</span><img alt="" hidden /></div>
+          </div>
+        </div>
+
+        <p class="rps-say" id="rpsSay" aria-live="polite">손을 골라 주세요!</p>
+        <div class="rps-hist" id="rpsHist" aria-hidden="true"></div>
+
+        <div class="rps-choices" id="rpsChoices">
+          <button type="button" class="rps-btn" data-hand="scissors" aria-label="가위 내기">
+            <img src="assets/rps_scissors.png" width="244" height="372" alt="" />
+            <span class="lb">가위</span>
+          </button>
+          <button type="button" class="rps-btn" data-hand="rock" aria-label="바위 내기">
+            <img src="assets/rps_rock.png" width="272" height="312" alt="" />
+            <span class="lb">바위</span>
+          </button>
+          <button type="button" class="rps-btn" data-hand="paper" aria-label="보 내기">
+            <img src="assets/rps_paper.png" width="256" height="384" alt="" />
+            <span class="lb">보</span>
+          </button>
+        </div>
+
+        <button type="button" class="rps-reset" id="rpsReset">처음부터 다시</button>
+      </div>
+
+      <div class="rps-over" id="rpsOver" aria-live="polite">
+        <p class="rps-over-tag">FINAL RESULT</p>
+        <h3 id="rpsOverTitle">최종 승리!</h3>
+        <p class="rps-rec" id="rpsRec">3승 2패</p>
+
+        <p class="rps-pocas-lb">획득한 포카</p>
+        <div class="rps-pocas" id="rpsPocas"></div>
+
+        <p class="rps-inline-note" id="rpsInlineNote" hidden>📸 결과 이미지가 저장되었어요! 트윗에 사진을 첨부해 보세요</p>
+
+        <div class="rps-actions">
+          <button type="button" class="rps-act primary" id="rpsSave">공유 · 저장하기</button>
+          <button type="button" class="rps-act ghost" id="rpsAgain">다시 하기 (NEW GAME)</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="rps-note">※ 실제 1:1 가위바위보 이벤트는 12.20 팬콘 현장에서 진행돼요 · 에버라인 온라인 판매는 <span class="badge-sold">품절</span>이지만 미니게임은 계속 즐길 수 있어요.</p>
+    </div>
+
+    <div class="game-panel" id="panelLucky" role="tabpanel" aria-labelledby="tabLucky" hidden>
+      <p class="rps-lead panel-lead">
+        팬콘 럭키드로우 특전 <b>10종</b>을 미리 뽑아 보세요<br />
+        <b>현장 대면 당첨</b>은 골드 카드로 강조됩니다
+      </p>
+
+      <div class="ld-cab" id="ldGame">
+        <div class="ld-bar">
+          <div class="ld-setup">
+            <span class="ld-setup-lb">뽑기 수량</span>
+            <div class="ld-opts" id="ldOpts" role="group" aria-label="뽑기 수량 선택">
+              <button type="button" class="ld-opt" data-draws="1" aria-pressed="false">1장</button>
+              <button type="button" class="ld-opt on" data-draws="3" aria-pressed="true">3장</button>
+              <button type="button" class="ld-opt" data-draws="5" aria-pressed="false">5장</button>
+              <button type="button" class="ld-opt" data-draws="10" aria-pressed="false">10장</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ld-stage" id="ldStage">
+          <div class="ld-cap-wrap">
+            <div class="ld-flash" aria-hidden="true"></div>
+            <div class="ld-cap" id="ldCap" aria-hidden="true">
+              <div class="ld-cap-b"></div>
+              <div class="ld-cap-t"></div>
+              <span class="ld-clover">🍀</span>
+            </div>
+          </div>
+          <p class="ld-say" id="ldSay" aria-live="polite">뽑기 버튼을 눌러 주세요!</p>
+          <button type="button" class="ld-pull" id="ldPull">🍀 3장 뽑기</button>
+        </div>
+
+        <div class="ld-result" id="ldResult" aria-live="polite">
+          <p class="rps-over-tag">LUCKY DRAW RESULT</p>
+          <p class="ld-live-banner" id="ldBanner" hidden>✦ 현장 대면 이벤트 당첨! ✦</p>
+          <h3 class="ld-title" id="ldTitle">3장 뽑기 결과</h3>
+          <p class="ld-sub" id="ldSub"></p>
+          <div class="ld-prizes" id="ldPrizes"></div>
+          <p class="rps-inline-note" id="ldInlineNote" hidden>📸 결과 이미지가 저장되었어요! 트윗에 사진을 첨부해 보세요</p>
+          <div class="rps-actions">
+            <button type="button" class="rps-act primary" id="ldSave">공유 · 저장하기</button>
+            <button type="button" class="rps-act ghost" id="ldAgain">다시 뽑기</button>
+          </div>
+        </div>
+
+        <p class="ld-disclaim">※ 실제와 무관한 재미용 가상 확률입니다.</p>
+      </div>
+
+      <p class="rps-note">※ 실제 럭키드로우는 12.20 팬콘 현장에서 진행돼요 · 22,000원 / 회차별 1,000매.</p>
+    </div>
   </section>
 
   <!-- ================= 03 DISCOGRAPHY ================= -->
