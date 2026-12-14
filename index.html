@@ -688,6 +688,23 @@
   .md-notes li::before{content:"·";position:absolute;left:0;top:0;color:#C3CEDD;}
 
   /* ---------- lyrics ---------- */
+  .sing-tabs{
+    display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;
+  }
+  .sing-tab{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 13px;border-radius:99px;
+    border:1px solid var(--line);background:#FFFFFF;
+    color:#475569;font-size:12px;font-weight:700;letter-spacing:-0.01em;
+    cursor:pointer;font-family:inherit;
+    box-shadow:0 1px 2px rgba(30,41,59,.03);
+    transition:border-color .18s ease, color .18s ease, background .18s ease;
+  }
+  .sing-tab:hover{border-color:var(--blue-line);color:var(--blue);}
+  .sing-tab.on{
+    background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue);
+  }
+  .lyrics[hidden]{display:none;}
   .lyrics{
     margin-top:14px;
     border:1px solid var(--line);border-radius:var(--radius);
@@ -2244,7 +2261,13 @@
       <span class="kicker">02 · Sing Along</span>
     </div>
 
-    <article class="lyrics">
+    <div class="sing-tabs" role="tablist" aria-label="떼창곡 선택">
+      <button type="button" class="sing-tab on" role="tab" aria-selected="true" data-sing="after">After the Dream</button>
+      <button type="button" class="sing-tab" role="tab" aria-selected="false" data-sing="cartoon">CARTOON</button>
+      <button type="button" class="sing-tab" role="tab" aria-selected="false" data-sing="ii">i&amp;i</button>
+    </div>
+
+    <article class="lyrics" data-sing-panel="after">
       <div class="lyrics-head">
         <div class="t"><small>LYRICS</small>After the Dream</div>
         <div class="no">2ND EP [DAYDREAM]<br />Track 08</div>
@@ -2288,6 +2311,143 @@
           </a>
           <a class="listen-btn ytm" href="https://music.youtube.com/watch?v=2iJ_tbRQwIw" target="_blank" rel="noopener">
             <span class="dot" aria-hidden="true"></span>YouTube Music
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="lyrics" data-sing-panel="cartoon" hidden>
+      <div class="lyrics-head">
+        <div class="t"><small>LYRICS</small>CARTOON</div>
+        <div class="no">4TH DIGITAL SINGLE<br />[Omnibus] · Track 01</div>
+      </div>
+      <div class="lyrics-body">
+        <p>뭘 그려야 하지
+비워만 두었던 scene by scene
+떠올린 네 모습
+희미한 밑그림이 되곤 해</p>
+
+        <p>네 앞에서 거품처럼 흩어지는 speech bubbles
+한마디도 쉽게 하고 싶지 않아
+넌 나의 story, 넌 나의 줄거리
+내가 그려낼 이야기</p>
+
+        <p>한 칸의 하루, 한 칸 또 한 칸의 하루
+텅 빈 채 넘겨져 버린 몇 장의 어제
+여전히 내 방황이 아름다운 건
+나조차 놓아버린 날 끝내 놓지 않은 너 때문에</p>
+
+        <p>한 장의 한 해, 한 장 또 한 장의 한 해
+머리 위 아득한 나의 말풍선 속에
+그 여백을 다시 난 채워보려 해
+I'll paint us anew, just for you</p>
+
+        <p>어떤 색깔일까
+너를 칠해 볼 수만 있다면
+매일 다른 표정
+내 frame 안에 모두 담을래</p>
+
+        <p>점선으로 숨겨 놓은 사랑해 그 한마디
+엔딩으로 남겨 둔 입맞춤도
+모두 담을게, 좀 더 기다려 줘
+내가 널 찾을 수 있게</p>
+
+        <p>한 칸의 하루, 한 칸 또 한 칸의 하루
+텅 빈 채 넘겨져 버린 몇 장의 어제
+여전히 내 방황이 아름다운 건
+나조차 놓아버린 날 끝내 놓지 않은 너 때문에</p>
+
+        <p>한 장의 한 해, 한 장 또 한 장의 한 해
+머리 위 아득한 나의 말풍선 속에
+그 여백을 다시 난 채워보려 해
+I'll paint us anew, just for you</p>
+
+        <p>우리 둘, 신비한 경계를 넘어
+나는 언젠가 찢고 나갈게
+그렇게 내 곁에 머물러만 줘
+완결까지 널 가득 채울게
+Beyond the frames, we'll write our destiny</p>
+
+        <p>한 칸의 하루, 한 칸 또 한 칸의 하루
+텅 빈 채 넘겨져 버린 몇 장의 어제
+여전히 내 방황이 아름다운 건
+나조차 놓아버린 날 끝내 놓지 않은 너 때문에 이제 난
+I'll paint us anew, just for you</p>
+      </div>
+      <div class="lyrics-foot">
+        <span>가사 · 장한음, NV1 · ES NATION</span>
+        <div class="listen">
+          <a class="listen-btn am" href="https://music.apple.com/kr/album/cartoon/1848795798?i=1848795799" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>Apple Music
+          </a>
+          <a class="listen-btn ytm" href="https://www.youtube.com/playlist?list=OLAK5uy_nPzpgtKlIZdrM-PErya3iyTSRDuYfDiRE" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>YouTube
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="lyrics" data-sing-panel="ii" hidden>
+      <div class="lyrics-head">
+        <div class="t"><small>LYRICS</small>i&amp;i</div>
+        <div class="no">5TH DIGITAL SINGLE<br />[친구에게 떨릴 수는 없는 거잖아] · Track 02</div>
+      </div>
+      <div class="lyrics-body">
+        <p>거울 속에 나는 그냥 나였을 뿐이지
+뭐라고 불러야 할지도 모를 만큼 희미했지
+난 날 찾아낸 너로 불려질 거야
+모든 별이 그랬듯이</p>
+
+        <p>내게서 떨어져 있지 마
+편지 속 둘의 이름마저
+띄어쓰기조차 싫어</p>
+
+        <p>You're my i 또 다른 i
+너는 나의 이름
+수줍던 경계가
+번져버린 순간</p>
+
+        <p>i&amp;i, i&amp;i
+들을 수 있어
+나의 뜻은 너니까</p>
+
+        <p>가슴 속이 너로 정신없이 벅차올라
+난 옅은 허전함도 느낄 틈조차 못 느꼈나 봐
+산소인가 봐 넌 내 가슴 속을
+모두 볼 수 있으니까</p>
+
+        <p>아주 멀리서도 들리는 널
+기억에 꾹꾹 눌러써
+I found myself in your eyes</p>
+
+        <p>너라는 아이 또 다른 i
+너는 나의 이름
+우리 둘 사이가
+포개지던 그날</p>
+
+        <p>i&amp;i, i&amp;i
+들을 수 있니
+너의 뜻은 나니까</p>
+
+        <p>까만 하늘 숨을 이어가던
+점점 이 위태롭던 나의 작은 빛
+우리가 처음 우리가 되던 순간
+어둠은 다 태워버린 거야</p>
+
+        <p>i&amp;i, 너와 나
+너는 나의 이름
+수줍던 경계가
+번져버린 순간</p>
+
+        <p>Shout out i, Shout out i
+들을 수 있어
+나의 뜻은 너니까</p>
+      </div>
+      <div class="lyrics-foot">
+        <span>가사 · 장한음, NV1 · ES NATION</span>
+        <div class="listen">
+          <a class="listen-btn am" href="https://music.apple.com/kr/album/i-i/6786163675?i=6786163686" target="_blank" rel="noopener">
+            <span class="dot" aria-hidden="true"></span>Apple Music
           </a>
         </div>
       </div>
@@ -4230,6 +4390,26 @@
       e.preventDefault();
       var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
       show(next.getAttribute('data-game'), true);
+    });
+  });
+})();
+
+/* ---------- sing-along song tabs ---------- */
+(function () {
+  var tabs = document.querySelectorAll('.sing-tab');
+  var panels = document.querySelectorAll('[data-sing-panel]');
+  if (!tabs.length || !panels.length) return;
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var key = t.getAttribute('data-sing');
+      tabs.forEach(function (b) {
+        var on = b === t;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.hidden = (p.getAttribute('data-sing-panel') !== key);
+      });
     });
   });
 })();
