@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>2026 JANG HANEUM FAN-CON — Haneum's Birthday Dream</title>
-<meta name="description" content="2026 JANG HANEUM FAN-CON [Haneum's Birthday Dream] · 2026.12.20 (일) 큐브컨벤션센터 CCC스테이지. 공연 정보, 공식 공지, 공식 MD·에버라인 특전 판매, After the Dream 떼창 가사와 공식 응원법, 앨범 타임라인을 한 페이지에." />
+<meta name="description" content="2026 JANG HANEUM FAN-CON [Haneum's Birthday Dream] · 2026.12.20 (일) 큐브컨벤션센터 CCC스테이지. 공연 정보, 공식 공지, 12.20 현장 공식 MD 판매·현장 특전, 에버라인 특전, After the Dream 떼창 가사와 공식 응원법, 앨범 타임라인을 한 페이지에." />
 <meta name="theme-color" content="#FFFFFF" />
 
 <meta property="og:type" content="website" />
 <meta property="og:title" content="2026 JANG HANEUM FAN-CON — Haneum's Birthday Dream" />
-<meta property="og:description" content="2026.12.20 (일) 1회차 13:00 · 2회차 18:00 · 큐브컨벤션센터 CCC스테이지. 예매·공지·특전·떼창 가사·응원법·앨범 모아보기." />
+<meta property="og:description" content="2026.12.20 (일) 1회차 13:00 · 2회차 18:00 · 큐브컨벤션센터 CCC스테이지. 예매·공지·현장 MD 판매·현장 특전·떼창 가사·응원법·앨범 모아보기." />
 <meta property="og:image" content="https://haneum-daydream.github.io/birthday-dream/assets/poster.jpg" />
 <meta property="og:url" content="https://haneum-daydream.github.io/birthday-dream/" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -686,6 +686,83 @@
     font-size:10px;line-height:1.65;color:#94A3B8;letter-spacing:0;
   }
   .md-notes li::before{content:"·";position:absolute;left:0;top:0;color:#C3CEDD;}
+
+  /* ---------- official MD (on-site sale & special event) ---------- */
+  .md-onsite{box-shadow:0 22px 44px -32px rgba(37,99,235,.7);}
+
+  .md-times{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px;}
+  .md-times b{
+    display:inline-flex;align-items:center;
+    padding:3px 8px;border-radius:7px;
+    background:var(--blue-soft);border:1px solid var(--blue-line);
+    font-size:11px;font-weight:700;color:var(--ink);
+    font-variant-numeric:tabular-nums;letter-spacing:0;line-height:1.5;
+    white-space:nowrap;
+  }
+
+  .md-block-t{
+    margin:15px 2px 0;
+    font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.02em;
+  }
+  .md-block-t small{margin-left:5px;font-size:9.5px;font-weight:500;color:#94A3B8;letter-spacing:0;}
+
+  .md-list{
+    margin-top:7px;
+    border:1px solid var(--line);border-radius:12px;
+    background:#fff;overflow:hidden;
+  }
+  .md-list li{
+    display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:baseline;
+    padding:9px 12px;
+  }
+  .md-list li + li{border-top:1px solid var(--line-soft);}
+  .md-list .no{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:14px;font-weight:600;color:#B9D0EE;line-height:1.2;
+  }
+  .md-list .nm{
+    font-size:12.5px;font-weight:700;color:var(--ink);
+    letter-spacing:-0.02em;line-height:1.4;
+  }
+  .md-list .nm em{
+    display:block;margin-top:2px;font-style:normal;
+    font-size:8.5px;font-weight:700;letter-spacing:.08em;color:#94A3B8;text-transform:uppercase;
+  }
+  .md-list .pr{
+    font-size:12.5px;font-weight:700;color:var(--blue);
+    font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.4;
+  }
+  .md-list-foot{
+    margin:7px 2px 0;text-align:right;
+    font-size:10px;color:#94A3B8;letter-spacing:0;line-height:1.6;
+  }
+  .md-list-foot b{color:var(--muted);font-weight:700;}
+
+  .md-shots{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px;}
+  .md-shots .shot{
+    position:relative;display:block;width:100%;padding:0;
+    border:1px solid var(--line);border-radius:11px;background:#fff;
+    overflow:hidden;cursor:zoom-in;font-family:inherit;text-align:center;
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .md-shots .shot img{
+    width:100%;height:auto;aspect-ratio:3 / 4;object-fit:cover;object-position:50% 26%;
+  }
+  .md-shots .cap{
+    display:block;padding:6px 4px;
+    border-top:1px solid var(--line-soft);
+    font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:0;
+  }
+  @media (hover:hover){
+    .md-shots .shot:hover{border-color:var(--blue-line);box-shadow:0 8px 16px -12px rgba(37,99,235,.75);}
+  }
+
+  .md-sep{display:flex;align-items:center;gap:9px;margin:22px 2px 0;}
+  .md-sep::before,.md-sep::after{content:"";flex:1 1 auto;height:1px;background:var(--line);}
+  .md-sep span{
+    flex:none;font-size:9px;font-weight:700;letter-spacing:.14em;
+    color:#94A3B8;text-transform:uppercase;white-space:nowrap;
+  }
 
   /* ---------- lyrics ---------- */
   .sing-tabs{
@@ -2490,16 +2567,98 @@ I found myself in your eyes</p>
     </div>
   </section>
 
-  <!-- ================= 02 OFFICIAL MD (ONLINE PRE-ORDER) ================= -->
+  <!-- ================= 02 OFFICIAL MD (ON-SITE SALE · ONLINE PRE-ORDER) ================= -->
   <section class="sec" id="md">
     <div class="sec-head">
       <span class="kicker">Official MD · Everline Shop</span>
-      <h2>공식 MD 온라인 예약판매</h2>
+      <h2>공식 MD 현장 판매 &amp; 특전</h2>
       <p class="md-lead">
-        2026 JANG HANEUM FAN-CON [Haneum's Birthday Dream] <b>공식 MD 4종</b>이 에버라인샵에서 예약판매됩니다<br />
-        팬콘 현장 특전(1:1 가위바위보 · 럭키드로우)과는 별개의 온라인 판매 상품이에요
+        2026.12.20 (일) 팬콘 당일, <b>큐브컨벤션센터 3F MD 부스</b>에서 공식 MD <b>4종</b>을 현장 판매합니다<br />
+        3만 원 이상 구매 · 전 품목 1종씩 구매 시 <b>현장 특전</b> 증정 (에버라인 가위바위보·럭키드로우와는 별개)
       </p>
     </div>
+
+    <!-- on-site sale & special event -->
+    <div class="md-card md-onsite">
+      <div class="md-top">
+        <span class="tag">On-site Sale · 2026.12.20</span>
+        <span class="sale-status"><span class="dot-live" aria-hidden="true"></span>현장 판매</span>
+      </div>
+
+      <div class="md-when">
+        <div class="r">
+          <span class="k">판매 시간</span>
+          <span class="v">
+            2026.12.20 (일)
+            <span class="md-times"><b>1회차 11:00 ~ 13:00</b><b>2회차 16:00 ~ 18:00</b></span>
+            <small>MD 부스 운영 시간 · KST</small>
+          </span>
+        </div>
+        <div class="r">
+          <span class="k">장소</span>
+          <span class="v">
+            큐브컨벤션센터 3F <span class="nb">MD 부스</span>
+            <small>서울 마포구 상암산로 34</small>
+          </span>
+        </div>
+      </div>
+
+      <p class="md-block-t">현장 판매 품목 <small>온라인 예약판매와 동일한 4종</small></p>
+      <ul class="md-list">
+        <li><span class="no" aria-hidden="true">01</span><span class="nm">생일 아카이브 세트<em>Birthday Archive Set</em></span><span class="pr">21,000원</span></li>
+        <li><span class="no" aria-hidden="true">02</span><span class="nm">아크릴 포토 프롭<em>Acrylic Photo Prop</em></span><span class="pr">16,000원</span></li>
+        <li><span class="no" aria-hidden="true">03</span><span class="nm">카드 커버 스티커<em>Card Cover Sticker</em></span><span class="pr">8,000원</span></li>
+        <li><span class="no" aria-hidden="true">04</span><span class="nm">증명사진 홀더 세트<em>ID Photo Holder Set</em></span><span class="pr">18,000원</span></li>
+      </ul>
+      <p class="md-list-foot">전 품목 1종씩 구매 시 <b>63,000원</b> · SET 추첨 대상</p>
+
+      <div class="md-perk">
+        <p class="md-perk-t"><i aria-hidden="true">✦</i>On-site Special Event<i aria-hidden="true">✦</i></p>
+
+        <div class="md-perk-row">
+          <span class="k">금액 특전</span>
+          <p>
+            팬콘 현장에서 OFFICIAL MD <b>3만 원 이상</b> 구매 시<br />
+            미공개 포토카드 2종 중 <b>랜덤 1종</b> 증정
+            <small>예) 3만 원 이상 구매 시 1종 · 6만 원 이상 구매 시 2종 …</small>
+          </p>
+        </div>
+
+        <div class="md-perk-row">
+          <span class="k">SET 추첨</span>
+          <p>
+            OFFICIAL MD <b>전 품목 1종씩</b> 구매 시 추첨을 통해<br />
+            <b>친필 사인 폴라로이드</b> 1종 증정
+            <small>총 10명 · 상품 수령 후 현장 추첨 · 1회차에서 수량 소진 시 이벤트 마감</small>
+          </p>
+        </div>
+      </div>
+
+      <div class="md-shots">
+        <button type="button" class="shot" data-lb="assets/md_onsite_sale.jpg" data-cap="OFFICIAL MD On-site Sale" data-kicker="OFFICIAL MD" data-src="@everlineshop" aria-label="현장 판매 안내 이미지 크게 보기">
+          <img src="assets/md_onsite_sale.jpg" width="900" height="1200" alt="OFFICIAL MD 현장 판매 공지 — 2026.12.20, 4종 21,000원~" loading="lazy" />
+          <span class="cap">현장 판매 안내</span>
+        </button>
+        <button type="button" class="shot" data-lb="assets/md_onsite_event.jpg" data-cap="On-site Special Event" data-kicker="OFFICIAL MD" data-src="@everlineshop" aria-label="현장 특전 이벤트 이미지 크게 보기">
+          <img src="assets/md_onsite_event.jpg" width="900" height="1200" alt="현장 특전 이벤트 공지 — 미공개 포토카드 랜덤 증정, 친필 사인 폴라로이드 추첨" loading="lazy" />
+          <span class="cap">특전 이벤트</span>
+        </button>
+      </div>
+
+      <div class="md-acts">
+        <a class="src" href="https://x.com/EVERLINESHOP/status/2133457168670318758" target="_blank" rel="noopener">공지 원문 보기 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+
+      <ul class="md-notes">
+        <li>이벤트는 팬콘 당일 현장 판매분에 한해 적용됩니다.</li>
+        <li>증정 기준 금액은 1회 결제 건 기준으로 산정되며, 영수증 합산은 불가합니다.</li>
+        <li>폴라로이드는 한정 수량으로, 현장 준비 수량 소진 시 추첨이 종료됩니다.</li>
+        <li>폴라로이드는 전 품목 구매 고객을 대상으로 상품 수령 후 현장 추첨을 진행해 당첨 시 증정됩니다.</li>
+        <li>특전은 증정용으로 단독 교환·환불이 불가하며, 상품 취소·반품 시 특전을 함께 반환해야 합니다.</li>
+      </ul>
+    </div>
+
+    <div class="md-sep" role="presentation"><span>Online Pre-order · 2026.12.04 ~ 12.07</span></div>
 
     <div class="md-card">
       <div class="md-top">
