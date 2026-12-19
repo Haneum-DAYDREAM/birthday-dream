@@ -758,6 +758,103 @@
     .md-shots .shot:hover{border-color:var(--blue-line);box-shadow:0 8px 16px -12px rgba(37,99,235,.75);}
   }
 
+  /* ---------- on-site ticket sale (Everline) ---------- */
+  .tk-card{
+    margin-top:14px;
+    padding:16px 16px 15px;
+    border-radius:18px;
+    background:linear-gradient(160deg,var(--blue-soft) 0%, #FFFFFF 46%, var(--paper) 100%);
+    border:1px solid var(--blue-line);
+    box-shadow:0 20px 40px -34px rgba(37,99,235,.6);
+  }
+  .tk-title{
+    margin:10px 0 0;
+    font-size:15px;font-weight:700;color:var(--ink);
+    letter-spacing:-0.02em;line-height:1.4;
+  }
+  .tk-table{
+    margin-top:12px;
+    border:1px solid var(--line);border-radius:13px;
+    background:#fff;overflow:hidden;
+  }
+  .tk-row{
+    display:grid;grid-template-columns:86px 1fr 1fr;align-items:center;
+  }
+  .tk-row + .tk-row{border-top:1px solid var(--line-soft);}
+  .tk-row > span{padding:9px 6px;text-align:center;}
+  .tk-row > span:first-child{
+    padding-left:11px;text-align:left;
+    background:var(--blue-soft);
+    font-size:10.5px;font-weight:700;color:var(--ink);letter-spacing:0;
+  }
+  .tk-row.tk-head > span{
+    padding:7px 6px;
+    background:var(--ink);color:#fff;
+    font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  }
+  .tk-row.tk-head > span:first-child{
+    padding-left:11px;background:var(--blue-soft);color:var(--muted);
+  }
+  .tk-row .tk-v{
+    font-size:11.5px;font-weight:700;color:var(--ink);
+    font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap;
+  }
+  .tk-line{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin-top:12px;padding:10px 12px;
+    border:1px solid var(--line);border-radius:12px;background:#fff;
+  }
+  .tk-line .k{flex:none;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.02em;}
+  .tk-line .v{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;text-align:right;line-height:1.5;}
+  .tk-line .v b{color:var(--blue);}
+  .tk-block{margin-top:12px;}
+  .tk-block-t{
+    margin:0 2px 6px;
+    font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.02em;
+  }
+  .tk-rows{
+    border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;
+  }
+  .tk-rows li{
+    display:grid;grid-template-columns:84px 1fr;gap:8px;align-items:baseline;
+    padding:9px 12px;
+    font-size:11.5px;line-height:1.55;color:#334155;letter-spacing:0;
+  }
+  .tk-rows li + li{border-top:1px solid var(--line-soft);}
+  .tk-rows .nm{font-size:10.5px;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.55;}
+  .tk-rows .v b{color:var(--ink);font-weight:700;}
+  .tk-rows .v small{display:block;margin-top:1px;font-size:10px;font-weight:400;color:var(--muted);}
+  .tk-notes{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;}
+  .tk-notes li{
+    position:relative;padding-left:10px;
+    font-size:10.5px;line-height:1.65;color:var(--muted);letter-spacing:0;
+  }
+  .tk-notes li::before{content:"·";position:absolute;left:0;top:0;color:#C3CEDD;}
+  .tk-notes li.is-key{color:var(--ink);font-weight:700;}
+  .tk-notes li.is-key::before{color:var(--blue);}
+  .tk-shot{
+    position:relative;display:block;width:100%;margin-top:13px;padding:0;
+    border:1px solid var(--line);border-radius:12px;background:#fff;
+    overflow:hidden;cursor:zoom-in;font-family:inherit;text-align:center;
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .tk-shot img{width:100%;height:auto;}
+  .tk-shot .tk-zoom{
+    position:absolute;right:8px;top:8px;
+    width:24px;height:24px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.94);border:1px solid var(--line);
+    font-size:11px;line-height:1;color:var(--muted);
+  }
+  .tk-shot .cap{
+    display:block;padding:7px 6px;
+    border-top:1px solid var(--line-soft);
+    font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0;
+  }
+  @media (hover:hover){
+    .tk-shot:hover{border-color:var(--blue-line);box-shadow:0 8px 16px -12px rgba(37,99,235,.75);}
+  }
+
   .md-sep{display:flex;align-items:center;gap:9px;margin:22px 2px 0;}
   .md-sep::before,.md-sep::after{content:"";flex:1 1 auto;height:1px;background:var(--line);}
   .md-sep span{
@@ -1819,6 +1916,10 @@
     .md-info em{font-size:9.5px;}
     .md-perk{padding:11px 11px 12px;}
     .md-acts a{flex:1 1 100%;padding:10px 8px;font-size:13px;}
+    .tk-card{padding:14px 13px 13px;}
+    .tk-row{grid-template-columns:78px 1fr 1fr;}
+    .tk-row .tk-v{font-size:10.5px;}
+    .tk-rows li{grid-template-columns:76px 1fr;padding:8px 10px;}
   }
 </style>
 </head>
@@ -2715,12 +2816,73 @@ I found myself in your eyes</p>
             <span class="price">22,000원</span>
           </div>
           <p class="item-desc">
-            <b>구매 제한 없음</b> / 회차별 <b>1,000매</b> 선착순<br />
-            12.20 팬콘 현장 수령
+            <b>입장 전 부스 수령</b> / 회차별 <b>1,000매</b> 선착순<br />
+            티켓 부스 운영 <b>1회차 11:00~13:30</b> / <b>2회차 16:00~18:30</b>
           </p>
           <a class="buy" href="https://everlineshop.com/s/VYXPxwb" target="_blank" rel="noopener">구매 페이지 <span class="arrow" aria-hidden="true">↗</span></a>
         </li>
       </ul>
+    </div>
+
+    <!-- FAN-CON & LUCKY DRAW 티켓 현장 판매 안내 -->
+    <div class="tk-card" id="ticket-onsite">
+      <div class="md-top">
+        <span class="tag">On-site Ticket · 2026.12.20</span>
+        <span class="sale-status"><span class="dot-live" aria-hidden="true"></span>현장 판매</span>
+      </div>
+
+      <h3 class="tk-title">FAN-CON &amp; LUCKY DRAW 티켓 현장 판매 안내</h3>
+
+      <div class="tk-table" role="table" aria-label="티켓 현장 판매 시간표">
+        <div class="tk-row tk-head" role="row">
+          <span role="columnheader">구분</span>
+          <span role="columnheader">1회차</span>
+          <span role="columnheader">2회차</span>
+        </div>
+        <div class="tk-row" role="row">
+          <span role="rowheader">FAN-CON</span>
+          <span class="tk-v" role="cell">12:00 ~ 13:30</span>
+          <span class="tk-v" role="cell">17:00 ~ 18:30</span>
+        </div>
+        <div class="tk-row" role="row">
+          <span role="rowheader">LUCKY DRAW</span>
+          <span class="tk-v" role="cell">11:00 ~ 13:30</span>
+          <span class="tk-v" role="cell">16:00 ~ 18:30</span>
+        </div>
+      </div>
+
+      <div class="tk-line">
+        <span class="k">판매 장소</span>
+        <span class="v">큐브컨벤션센터 <b>티켓 부스</b></span>
+      </div>
+
+      <div class="tk-block">
+        <p class="tk-block-t">매수 제한</p>
+        <ul class="tk-rows">
+          <li><span class="nm">FAN-CON</span><span class="v">회차별 <b>1인 4매</b><small>온라인 구매 수량 포함</small></span></li>
+          <li><span class="nm">LUCKY DRAW</span><span class="v">회차별 <b>1,000매</b> 선착순 판매</span></li>
+        </ul>
+      </div>
+
+      <div class="tk-block">
+        <p class="tk-block-t">판매 금액</p>
+        <ul class="tk-rows">
+          <li><span class="nm">FAN-CON</span><span class="v"><b>Birth석 121,000원</b> · <b>Day석 99,000원</b></span></li>
+          <li><span class="nm">LUCKY DRAW</span><span class="v"><b>22,000원</b></span></li>
+        </ul>
+      </div>
+
+      <ul class="tk-notes">
+        <li>티켓은 온라인 판매 마감 후 잔여 수량에 한해 현장 판매를 진행하며, 온라인과 가격이 동일합니다. 티켓 부스 운영 시간 내 구매할 수 있습니다.</li>
+        <li>공연 당일에는 어떠한 사유로도 구매 취소·변경·환불이 불가합니다.</li>
+        <li class="is-key">체크 &amp; 신용카드 결제만 가능합니다. (현금 결제 불가)</li>
+      </ul>
+
+      <button type="button" class="tk-shot" data-lb="assets/ticket_onsite_sale.jpg" data-cap="FAN-CON &amp; LUCKY DRAW 티켓 현장 판매 안내" data-kicker="EVERLINE" data-src="@everlineshop" aria-label="FAN-CON &amp; LUCKY DRAW 티켓 현장 판매 안내 이미지 크게 보기">
+        <img src="assets/ticket_onsite_sale.jpg" width="1206" height="1496" alt="FAN-CON &amp; LUCKY DRAW 티켓 현장 판매 안내 공지 — 판매 시간, 판매 장소, 매수 제한, 판매 금액, 유의사항" loading="lazy" />
+        <span class="tk-zoom" aria-hidden="true">⤢</span>
+        <span class="cap">공지 이미지 크게 보기</span>
+      </button>
     </div>
   </section>
 
