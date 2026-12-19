@@ -325,6 +325,7 @@
   .sec{padding:34px 18px 32px;border-top:1px solid var(--line-soft);}
   .sec-perk{padding-top:26px;}
   .sec-perk .sale{margin-top:0;}
+  .sec-perk .frame + .sale{margin-top:14px;}
   .sec-head{margin-bottom:16px;}
   .kicker{
     display:block;
@@ -1046,29 +1047,51 @@
     margin:12px 0 0;font-size:9.5px;color:#B6C2D1;letter-spacing:.1em;
   }
 
-  /* ---------- mobile dock ---------- */
+  /* ---------- bottom tab bar (fixed) ---------- */
   .dock{
-    position:fixed;left:0;right:0;bottom:0;z-index:40;
-    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-    background:rgba(255,255,255,.9);
+    position:fixed;left:50%;bottom:0;z-index:40;
+    width:100%;max-width:480px;
+    transform:translateX(-50%);
+    padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.92);
     -webkit-backdrop-filter:saturate(180%) blur(16px);
     backdrop-filter:saturate(180%) blur(16px);
     border-top:1px solid var(--line);
-    transform:translateY(110%);
-    transition:transform .3s cubic-bezier(.22,.61,.36,1);
   }
-  .dock.show{transform:translateY(0);}
-  .dock-inner{
-    display:flex;align-items:center;gap:10px;
-    max-width:480px;margin:0 auto;
+  .dock-inner{display:flex;align-items:stretch;gap:4px;max-width:480px;margin:0 auto;}
+  .dock-tab{
+    flex:1;min-width:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:6px 4px 5px;border-radius:14px;
+    color:#64748B;
+    font-size:11px;font-weight:700;letter-spacing:-0.01em;line-height:1.3;
+    text-align:center;white-space:nowrap;
+    transition:color .18s ease, background .18s ease;
   }
-  .dock .t{flex:1;min-width:0;}
-  .dock .t b{display:block;font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;}
-  .dock .t span{display:block;font-size:10px;color:var(--muted);}
-  .dock .btn{margin:0;width:auto;padding:12px 16px;font-size:12.5px;flex:none;}
-
-  @media (min-width:640px){ .dock{display:none;} }
-  @media (max-width:639px){ .footer{padding-bottom:calc(30px + 68px + env(safe-area-inset-bottom));} }
+  .dock-tab .ic{
+    display:flex;align-items:center;justify-content:center;
+    width:40px;height:26px;border-radius:99px;
+    transition:background .18s ease;
+  }
+  .dock-tab svg{width:20px;height:20px;display:block;}
+  .dock-tab:active{background:var(--paper);}
+  .dock-tab.is-active{color:var(--blue);}
+  .dock-tab.is-active .ic{background:var(--blue-soft);}
+  @media (hover:hover){
+    .dock-tab:hover{color:var(--blue);}
+  }
+  @media (min-width:640px){
+    .dock{
+      bottom:14px;
+      width:calc(480px - 28px);
+      border:1px solid var(--line);
+      border-radius:20px;
+      box-shadow:0 20px 44px -24px rgba(30,41,59,.42), 0 2px 8px rgba(30,41,59,.05);
+      padding:6px 8px;
+    }
+  }
+  .footer{padding-bottom:calc(30px + 82px + env(safe-area-inset-bottom));}
+  @media (min-width:640px){ .footer{padding-bottom:112px;} }
 
   /* ---------- opening envelope ---------- */
   .opening{
@@ -1478,7 +1501,7 @@
     transition:opacity .24s ease, transform .24s ease;
   }
   .rps-toast.show{opacity:1;transform:translate(-50%,0);}
-  @media (min-width:640px){ .rps-toast{bottom:30px;} }
+  @media (min-width:640px){ .rps-toast{bottom:96px;} }
   .rps-inline-note{
     margin:14px 0 0;
     padding:9px 12px;
@@ -1986,20 +2009,6 @@
           <div class="txt">
             <span class="tag">DRESS CODE</span>
             <strong>WHITE ON WHITE <span>(PANTONE White)</span></strong>
-          </div>
-          <span class="go">공지 원문 <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-
-      <a class="frame" href="https://x.com/haneum_Official/status/2127602685180575768" target="_blank" rel="noopener">
-        <div class="frame-img">
-          <img src="assets/everline_event.jpg" width="900" height="1125" alt="에버라인 팬콘 특전 이벤트 공지 — 1:1 가위바위보, 럭키드로우" loading="lazy" />
-          <span class="seal">OFFICIAL</span>
-        </div>
-        <div class="frame-cap">
-          <div class="txt">
-            <span class="tag">EVERLINE EVENT</span>
-            <strong>에버라인 팬콘 특전 이벤트</strong>
           </div>
           <span class="go">공지 원문 <span aria-hidden="true">↗</span></span>
         </div>
@@ -2662,6 +2671,20 @@ I found myself in your eyes</p>
 
   <!-- ================= EVERLINE SPECIAL · FAN-CON PERK ================= -->
   <section class="sec sec-perk" id="perk">
+    <a class="frame" href="https://x.com/haneum_Official/status/2127602685180575768" target="_blank" rel="noopener">
+      <div class="frame-img">
+        <img src="assets/everline_event.jpg" width="900" height="1125" alt="에버라인 팬콘 특전 이벤트 공지 — 1:1 가위바위보, 럭키드로우" loading="lazy" />
+        <span class="seal">OFFICIAL</span>
+      </div>
+      <div class="frame-cap">
+        <div class="txt">
+          <span class="tag">EVERLINE EVENT</span>
+          <strong>에버라인 팬콘 특전 이벤트</strong>
+        </div>
+        <span class="go">공지 원문 <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+
     <div class="sale" id="everline">
       <div class="sale-top">
         <span class="sale-tag">Everline Special</span>
@@ -2810,16 +2833,23 @@ I found myself in your eyes</p>
 <!-- 결과 이미지 저장 토스트 -->
 <div class="rps-toast" id="rpsToast" role="status" aria-live="polite"></div>
 
-<!-- mobile sticky booking -->
-<div class="dock" id="dock">
+<!-- fixed bottom tab bar -->
+<nav class="dock" id="dock" aria-label="주요 섹션 바로가기">
   <div class="dock-inner">
-    <div class="t">
-      <b>2026 JANG HANEUM FAN-CON</b>
-      <span>12.20 (일) · 1회차 13:00 / 2회차 18:00</span>
-    </div>
-    <a class="btn btn-primary book-link" href="https://ticket.yes24.com/Perf/61179" target="_blank" rel="noopener">예매하기 <span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="dock-tab" href="#guide" data-tab="guide">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.8A1.8 1.8 0 0 1 5.8 6h12.4A1.8 1.8 0 0 1 20 7.8v2a2.2 2.2 0 0 0 0 4.4v2A1.8 1.8 0 0 1 18.2 18H5.8A1.8 1.8 0 0 1 4 16.2v-2a2.2 2.2 0 0 0 0-4.4z"/><path d="M13.6 6.2v1.6M13.6 10.9v2.2M13.6 16.2v1.6"/></svg></span>
+      <span class="dock-lb">공연정보</span>
+    </a>
+    <a class="dock-tab" href="#md" data-tab="md">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 8.4h12.4l.9 10.3a1.4 1.4 0 0 1-1.4 1.5H6.3a1.4 1.4 0 0 1-1.4-1.5z"/><path d="M9 8.4V7a3 3 0 0 1 6 0v1.4"/></svg></span>
+      <span class="dock-lb">MD 현장판매</span>
+    </a>
+    <a class="dock-tab" href="#singalong" data-tab="singalong">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 17.6V5.9l9-1.9v11.4"/><ellipse cx="6.9" cy="17.6" rx="2.6" ry="2.2"/><ellipse cx="15.9" cy="15.4" rx="2.6" ry="2.2"/></svg></span>
+      <span class="dock-lb">떼창곡</span>
+    </a>
   </div>
-</div>
+</nav>
 
 <script>
 (function () {
@@ -2841,8 +2871,7 @@ I found myself in your eyes</p>
     status: document.getElementById('saleStatus'),
     label:  document.getElementById('saleLabel'),
     big:    document.getElementById('saleBig'),
-    when:   document.getElementById('saleWhen'),
-    dock:   document.getElementById('dock')
+    when:   document.getElementById('saleWhen')
   };
 
   function tickShow(now) {
@@ -2908,13 +2937,34 @@ I found myself in your eyes</p>
   tick();
   setInterval(tick, 1000);
 
-  // sticky booking dock (mobile)
-  var onScroll = function () {
-    if (!el.dock) return;
-    el.dock.classList.toggle('show', window.scrollY > 620);
+  // fixed bottom tab bar: scroll-spy active tab (smooth jump is native anchor + scroll-margin-top)
+  var dockTabs = Array.prototype.slice.call(document.querySelectorAll('#dock .dock-tab'));
+  var dockSecs = dockTabs.map(function (t) { return document.querySelector(t.getAttribute('href')); });
+  function setDockActive() {
+    if (!dockTabs.length) return;
+    var line = 110; // reading line just below the top bar / quick nav
+    var active = -1;
+    for (var i = 0; i < dockSecs.length; i++) {
+      if (!dockSecs[i]) continue;
+      var r = dockSecs[i].getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) { active = i; break; }
+    }
+    for (var j = 0; j < dockTabs.length; j++) {
+      var on = j === active;
+      dockTabs[j].classList.toggle('is-active', on);
+      if (on) dockTabs[j].setAttribute('aria-current', 'location');
+      else dockTabs[j].removeAttribute('aria-current');
+    }
+  }
+  var dockRaf = 0;
+  var queueDock = function () {
+    if (dockRaf) return;
+    dockRaf = window.requestAnimationFrame(function () { dockRaf = 0; setDockActive(); });
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', queueDock, { passive: true });
+  window.addEventListener('resize', queueDock);
+  window.addEventListener('load', setDockActive);
+  setDockActive();
 
   /* ---------- booking links: YES24 mobile app / mobile web on phones ---------- */
   (function () {
